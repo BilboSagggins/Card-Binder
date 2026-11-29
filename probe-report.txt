@@ -1,22 +1,24 @@
-ok
-
-binder layout 4x3
-captured by itself after 1.5s; camera off: True
-results after 41.6s from opening the camera
-review: 9 cards found · 9 to check (tap them) · 1 new to your collection
-Matched in 39.4 s after you tapped Match · 147 collection cards ready-made · pockets 33.2 s on the processor · all cards 1 s · matcher loaded in 7.9 s
-pockets: 1: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
-2: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
-3: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 79% check (yours)
-4: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 86% check (yours)
-5: Zacian V [SWSH: Crown Zenith 095/159] 87% check (yours)
-6: empty
-7: empty
-8: empty
-9: Articuno [SV09: Journey Together 161/159] 81% check (yours)
-10: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
-11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
-12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 84% check (yours)
-errors: []
-
-
+token present: True
+pokemon expansions 863 highest id 4946
+4009 'cbb1c' Gem Pack Vol.1
+4162 'cbb2c' Gem Pack Vol.2
+4312 'cbb3c' Gem Pack Vol.3
+4469 'cbb4c' Gem Pack Vol.4
+4592 'cbb5c' Gem Pack Vol.5
+4782 'cbb6c' Gem Pack Vol.6
+4799 'dlr' Delta Reign
+4808 'bw' Extra Regulation Box
+4809 'm-p-cs' M-P Simplified Chinese Promos
+4821 'csv9.5-p' CSV9.5: Poké Ball Reverse
+4822 'csv9.5-m' CSV9.5: Master Ball Reverse
+4856 'mf' 30th Celebration Premium Deck Set
+4865 'm-p-id' M-P Asian Promos
+4868 'm7' Aura Seeker
+4869 'm7a' MEGA x MEGA Parade
+4897 'csv8-m' CSV8: Master Ball Reverse
+4898 'csv8-p' CSV8: Poké Ball Reverse
+4920 'flo' Flowing Fists
+4922 'csm2.1' CSM2.1: Golden Energy
+4927 'm26' McDonald's Collection 2026
+4943 'smf' Ultra Sun & Ultra Moon Premium Trainer Box
+4946 'mg' Mega Gengar ex & Mega Dragonite ex & Mega Feraligatr ex Special Deck Set
