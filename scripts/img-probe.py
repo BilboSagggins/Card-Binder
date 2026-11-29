@@ -1,4 +1,10 @@
-import subprocess
-print(subprocess.run('pip install -q playwright pillow 2>&1 | tail -1; python3 -m playwright install --with-deps chromium >/dev/null 2>&1; echo ok', shell=True, capture_output=True, text=True).stdout)
-r = subprocess.run(['python3', 'scripts/live_e2e.py'], capture_output=True, text=True); print(r.stdout[-6000:]); print(r.stderr[-2500:])
-# r 1795383974
+import json, os, urllib.request
+tok = os.environ.get('CARDTRADER_TOKEN', '').strip()
+print('token present:', bool(tok))
+req = urllib.request.Request('https://api.cardtrader.com/api/v2/expansions', headers={'Authorization': 'Bearer ' + tok, 'User-Agent': 'card-binder-price-sync'})
+exps = json.load(urllib.request.urlopen(req, timeout=90))
+pk = [e for e in exps if e.get('game_id') == 5]
+print('pokemon expansions', len(pk), 'highest id', max(e['id'] for e in pk))
+for e in sorted(pk, key=lambda e: e['id']):
+    if 'gem' in (e.get('name') or '').lower() or (e.get('code') or '').lower().startswith('cbb') or e['id'] > 4782:
+        print(e['id'], repr(e.get('code')), e.get('name'))
