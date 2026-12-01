@@ -1537,7 +1537,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-11-22.107';
+const APP_VERSION = '2026-11-30.101';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -6932,13 +6932,33 @@ function scSets(g) {
     const used = new Set();
     SET_GUIDE.forEach(([head, , sets]) => sets.forEach(([label, names]) => { const ids = names.map(n => byName[n]).filter(Boolean); if (ids.length) { ids.forEach(i => used.add(i)); out.push([ids.join(','), label, ids, head]); } }));
     Object.entries(L.groups).filter(([gid]) => !used.has(gid)).sort((a, b) => +b[0] - +a[0]).forEach(([gid, n]) => out.push([gid, n, [gid], 'More sets']));
+  } else if (g === 'pokemon-jp') {
+    // Japanese sets by era, from the set code before the colon (SV2a, S7R, SM10b, XY11-Bb, BW8, L2, ADV…)
+    const order = JP_ERAS.map(e => e[0]);
+    Object.entries(L.groups).map(([gid, n]) => [gid, n, [gid], jpEra(n)])
+      .sort((a, b) => order.indexOf(a[3]) - order.indexOf(b[3]) || +b[0] - +a[0]).forEach(x => out.push(x));
   } else Object.entries(L.groups).sort((a, b) => +b[0] - +a[0]).forEach(([gid, n]) => out.push([gid, n, [gid], '']));
   return out;
+}
+const JP_ERAS = [['Mega Evolution era', /^(M\d|M[A-Z]{1,3}$|m[A-Z]?$|MEGA)/], ['Scarlet & Violet era', /^(SV|Scarlet)/], ['Sword & Shield era', /^(S\d|S[A-Z]{1,3}$|s[A-Za-z]{1,3}\d*$|sp\d)/],
+  ['Sun & Moon era', /^(SM|sm)/], ['XY era', /^(XY|xy|CP\d)/], ['Black & White era', /^(BW|EBB|bw)/], ['HeartGold SoulSilver & Diamond Pearl era', /^(L\d|LL|DP|Pt|PtM)/], ['ADV & PCG era', /^(ADV|PCG)/], ['Other sets', /./]];
+function jpEra(name) { const code = String(name).includes(':') ? String(name).split(':')[0].trim() : ''; return (JP_ERAS.find(([, re]) => code && re.test(code)) || JP_ERAS[JP_ERAS.length - 1])[0]; }
+// "All sets of an era" choices: every set under one heading (English series, Japanese era) as one choice
+function scEras(sets) {
+  const by = new Map(); sets.forEach(([, , ids, head]) => { if (head && !['More sets', 'Other sets', 'Other'].includes(head)) { if (!by.has(head)) by.set(head, []); by.get(head).push(...ids); } });
+  return [...by].map(([head, ids]) => [ids.join(','), `All ${head.replace(/ Series$/, '')} sets`, ids, head]);
 }
 function scPaintCtrl(sets) {
   $('sc-games').innerHTML = SC_GAMES.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === SC.game}" onclick="SC.game='${k}';SC.set=null;SC.all=false;scSave();scRender()">${l}</button>`).join('');
   const sel = $('sc-set'); let h = `<option value="">All ${esc(SC_GAMES.find(x => x[0] === SC.game)[1])} sets</option>`, grp = null;
-  sets.forEach(([v, l, , head]) => { if (head !== grp) { if (grp !== null && grp !== '') h += '</optgroup>'; if (head) h += `<optgroup label="${esc(head)}">`; grp = head; } h += `<option value="${esc(v)}">${esc(l)}</option>`; });
+  const eras = new Map(scEras(sets).map(e => [e[3], e]));
+  sets.forEach(([v, l, , head]) => {
+    if (head !== grp) {
+      if (grp !== null && grp !== '') h += '</optgroup>'; if (head) h += `<optgroup label="${esc(head)}">`; grp = head;
+      const e = eras.get(head); if (e && e[2].length > 1) h += `<option value="${esc(e[0])}">★ ${esc(e[1])}</option>`;
+    }
+    h += `<option value="${esc(v)}">${esc(l)}</option>`;
+  });
   if (grp) h += '</optgroup>';
   sel.innerHTML = h; sel.value = SC.set; if (sel.value !== SC.set) { SC.set = ''; sel.value = ''; }
   $('sc-views').innerHTML = SC_VIEWS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === SC.view}" onclick="SC.view='${k}';SC.all=false;scSave();scRender()">${l}</button>`).join('');
@@ -6969,7 +6989,7 @@ async function scRender() {
     rows = rows.filter(r => r.old != null && Math.max(r.now, r.old) >= SC.min && Math.abs(r.now - r.old) >= 0.01 && (SC.view === 'up' ? r.now > r.old : r.now < r.old));
     rows.sort((a, b) => SC.view === 'up' ? ch(b) - ch(a) || (b.now - b.old) - (a.now - a.old) : ch(a) - ch(b) || (a.now - a.old) - (b.now - b.old));
   }
-  const setName = (SC.set ? (sets.find(x => x[0] === SC.set) || [, ''])[1] : `all ${SC_GAMES.find(x => x[0] === g)[1]} sets`) + (gen ? ` · Gen ${gen} Pokémon` : '');
+  const setName = (SC.set ? (sets.find(x => x[0] === SC.set) || scEras(sets).find(x => x[0] === SC.set) || [, ''])[1] : `all ${SC_GAMES.find(x => x[0] === g)[1]} sets`) + (gen ? ` · Gen ${gen} Pokémon` : '');
   const total = rows.reduce((a, r) => a + r.now, 0), cap = SC.all ? 500 : 100, shown = rows.slice(0, cap);
   const day = M && M.days && M.days[String(SC.win)];
   const since = day ? nwShort(nwDay(day)) : '';
