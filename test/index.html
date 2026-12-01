@@ -1474,7 +1474,7 @@
   <div id="np-grid" class="np-grid"></div>
   <div id="np-selbar" class="np-selbar" hidden>
     <div class="np-sel-t"><b id="np-sel-total"></b><span id="np-sel-sub"></span></div>
-    <button type="button" onclick="npSelectAll()">All needed</button><button type="button" onclick="npClearSel()">Clear</button>
+    <button type="button" onclick="npToTcgCart()" title="Put these cards in a TCGplayer cart">🛒</button><button type="button" onclick="npSelectAll()">All needed</button><button type="button" onclick="npClearSel()">Clear</button>
   </div>
 </div>
 <div id="drag-trash" aria-hidden="true"><span style="font-size:1.1rem">🗑️</span><span>Drop here to remove</span></div>
@@ -1537,7 +1537,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-11-30.103';
+const APP_VERSION = '2026-12-01.t1';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -7504,6 +7504,36 @@ function npHoldEnd() {
 function toggleNpSel(key) { if (!key) return; npSel.has(key) ? npSel.delete(key) : npSel.add(key); paintNpSel(); }
 function npSelectAll() { needCards().filter(x => x.c.status === 'needed').forEach(x => npSel.add(x.key)); paintNpSel(); }
 function npClearSel() { npSel.clear(); paintNpSel(); }
+// 🛒: the selected Need cards go to TCGplayer's Mass Entry page, filled in by product number ("1-596998||1-712659"), so one tap puts
+// them all in the cart; TCGplayer's own Cart Optimizer then picks the sellers (fewest packages, lowest price with shipping).
+// One link per product line; cards with no TCGplayer product (Chinese cards from CardTrader) are left out and named.
+const TCG_LINES = { pokemon: 'Pokemon', 'pokemon-jp': 'Pokemon Japan', onepiece: 'One Piece Card Game' };
+function npTcgLine(x) {
+  const g = x.c.game || gameOf(x.b);
+  return g === 'onepiece' ? 'onepiece' : (x.c.lang === 'ja' || g === 'pokemon-jp') ? 'pokemon-jp' : 'pokemon';
+}
+function npToTcgCart() {
+  const sel = needCards().filter(x => npSel.has(x.key));
+  if (!sel.length) return;
+  const groups = {}, missing = [];
+  sel.forEach(x => {
+    const c = x.c, pid = c.tcgPid || pidInUrl(c.url) || tcgPid(c.image);
+    if (!pid || c.ctId) { missing.push(c); return; }
+    const g = groups[npTcgLine(x)] = groups[npTcgLine(x)] || new Map();
+    g.set(pid, (g.get(pid) || 0) + 1);              // the same card needed twice = 2 copies
+  });
+  const link = (line, m) => `https://www.tcgplayer.com/massentry?productline=${encodeURIComponent(TCG_LINES[line])}&c=${encodeURIComponent([...m].map(([pid, q]) => q + '-' + pid).join('||'))}`;
+  const lines = Object.keys(groups);
+  if (lines.length === 1 && !missing.length) { window.open(link(lines[0], groups[lines[0]]), '_blank', 'noopener'); return; }
+  const n = m => [...m.values()].reduce((a, b) => a + b, 0);
+  sheet(`<h2 id="lb-sheet-title">🛒 TCGplayer cart</h2>
+    <p class="sub">Opens TCGplayer's Mass Entry with your cards filled in. Tap Add to Cart there, then <b>Cart Optimizer</b> in your cart to cut sellers and shipping.${lines.length > 1 ? ' One list per game.' : ''}</p>
+    ${lines.map(l => `<a class="lb-btn" style="display:block;text-align:center;text-decoration:none;margin:.35rem 0" target="_blank" rel="noopener" href="${link(l, groups[l])}">${lbEsc(TCG_LINES[l])} · ${n(groups[l])} card${n(groups[l]) === 1 ? '' : 's'}</a>`).join('')}
+    ${missing.length ? `<p class="sub" style="margin-top:.5rem">No TCGplayer listing, left out: ${missing.map(c => lbEsc(c.name + (c.number ? ' ' + c.number : ''))).join(', ')}</p>` : ''}
+    <div class="lb-row"><button type="button" class="lb-btn quiet" id="tc-no">Close</button></div>`);
+  $('tc-no').onclick = closeSheet;
+  $('lb-sheet').onclick = e => { if (e.target === $('lb-sheet')) closeSheet(); };
+}
 function paintNpSel() {
   const all = needCards(), have = new Set(all.map(x => x.key));
   [...npSel].forEach(k => { if (!have.has(k)) npSel.delete(k); });      // cards that left the list
