@@ -1,35 +1,59 @@
 ok
 
-5
-
-===== scripts/scan_e2e.py
-cards [('517045', 'Charizard ex', '199/165'), ('590027', 'Pikachu ex', '238/191'), ('610516', 'Umbreon ex', '161/131')]
---- Charizard ex 199/165: 7.4s | status: ✅ Found it: Charizard ex (yours). It's first below. Tap it to add (lookalikes and other printings follow).
-   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 0 MB', '🔎 Matching the card…', 'DONE']
-   top results: ['Charizard ex SV: Scarlet & Violet 151 · 199/165 $298.87 ➕ Pick (OWNED)', 'Charizard ex SV: Scarlet & Violet 151 · 183/165 $29.72 ➕ Pick (OWNED)', 'Charizard ex JP SV2a: Pokemon Card 151 · 201/165 $328.47 ➕ Pick (OWNED)']
-   log: ['scan live 1 Charizard ex 199/165 0.896 gap 0.058']
-   camera off: True | errors: []
-   closed ok, camera off: True
---- Pikachu ex 238/191: 11.6s | status: ✅ Found it: Pikachu ex. It's first below. Tap it to add (lookalikes and other printings follow).
-   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 0 MB', '🔎 Matching the card…', 'Looks like Pikachu ex… hold still, away from glare', 'Hold still…', 'Looks like Pikachu ex… hold still, away from glare', 'DONE']
-   top results: ['Pikachu ex SV08: Surging Sparks · 238/191 $210.39 ➕ Pick (OWNED)', 'Pikachu ex SV08: Surging Sparks · 057/191 $5.04 ➕ Pick (OWNED)', 'Pikachu ex Prize Pack Series Cards · 057/191 $25.11 ➕ Pick (OWNED)']
-   log: ['scan live 1 Pikachu ex 238/191 0.918 gap 0.004', 'scan live 2 Pikachu ex 238/191 0.918 gap 0.004', 'scan live 3 Pikachu ex 238/191 0.918 gap 0.004']
-   camera off: True | errors: []
-   closed ok, camera off: True
---- Umbreon ex 161/131: 6.8s | status: ✅ Found it: Umbreon ex. It's first below. Tap it to add (lookalikes and other printings follow).
-   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 165 MB', '🔎 Matching the card…', 'DONE']
-   top results: ['Umbreon ex SV: Prismatic Evolutions · 161/131 $1017.85 ➕ Pick (OWNED)', 'Umbreon ex CN CSV9.5: Terastal Gathering · 239/208 $176.84 ➕ Pick (OWNED)', 'Shadow Rider Calyrex V (Full Art) SWSH06: Chilling Reign · 171/198 $5.28 ➕ Pick (OWNED)']
-   log: ['scan live 1 Umbreon ex 161/131 0.916 gap 0.051']
-   camera off: True | errors: []
-   closed ok, camera off: True
 
 
-===== scripts/live_e2e.py
+===== old
 binder layout 4x3
-captured by itself after 1.4s; camera off: True
-results after 28.2s from opening the camera
+captured by itself after 1.5s; camera off: True
+results after 37.6s from opening the camera
+review: 9 cards found · 9 to check (tap them) · 1 new to your collection
+Matched in 35.4 s after you tapped Match · 147 collection cards ready-made · pockets 33.7 s on the processor · all cards 1 s · matcher loaded in 3.4 s
+alts: 1: Miraidon ex 028 86.9 | Reshiram V 024/195 86.1 | Yveltal ex 053/088 86.1
+2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 87.4Y | Moltres & Zapdos & Articuno GX 44/68 86.7 | Gouging Fire ex 038/162 85.6
+3: Legendary Pyroduct - 094/103 (Left) 094/103 80 | Beast Energy Prism Star 117/131 79.9 | Treasure Energy 165/203 79.3
+4: N's Zekrom - 031 (Pokemon Center Exclusive) 031 87.4 | Moltres & Zapdos & Articuno GX 44/68 87.3 | M Gyarados EX (Full Art) 115/122 87.3
+5: Yveltal EX (144 Full Art) 144/146 86.8 | M Gyarados EX (Full Art) 115/122 86.7 | Scizor EX (Full Art) 119/122 86.7
+6: Jamming Tower 243/182 62.9Y | Ancient Mew 1 62.2Y | Charizard V 018/159 62.1Y
+7: Ancient Mew 1 61.6Y | Jamming Tower 243/182 58.9Y | Mew ex - 205/165 (151 Metal Card) 205/165 58Y
+8: Ancient Mew 1 60.3Y | Pikachu (Pokemon Day 2026) 051/162 57.2Y | Jamming Tower 243/182 57.2Y
+9: Articuno 161/159 80.6Y | Articuno 25/83 80.4 | Raikou & Suicune Legend (Bottom) 93/95 79.6
+10: Unfezant (81 Delta) 81/108 87.4 | Manectric 089/084 87.3 | Kingdra EX (Full Art) 122/124 86.9
+11: Team Rocket's Moltres ex 229/182 87.2 | Legendary Pyroduct - 094/103 (Left) 094/103 86.4 | Heatmor 026/202 85.3
+12: Pidgeot EX (Full Art) 104/108 84.9 | Arceus V - 122/172 (Metal Card) 122/172 84.6 | Ho-Oh EX (Full Art) 121/122 84Y
+pockets: 1: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
+2: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
+3: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 79% check (yours)
+4: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 86% check (yours)
+5: Zacian V [SWSH: Crown Zenith 095/159] 87% check (yours)
+6: empty
+7: empty
+8: empty
+9: Articuno [SV09: Journey Together 161/159] 81% check (yours)
+10: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
+11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
+12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 84% check (yours)
+errors: []
+
+
+
+===== new
+binder layout 4x3
+captured by itself after 1.6s; camera off: True
+results after 37.9s from opening the camera
 review: 9 cards found · 9 to check (tap them) · 3 new to your collection
-Matched in 26.3 s after you tapped Match · 147 collection cards ready-made · pockets 24.4 s on the processor · all cards 0.7 s · matcher loaded in 3.6 s
+Matched in 35.6 s after you tapped Match · 147 collection cards ready-made · pockets 33.8 s on the processor · all cards 1 s · matcher loaded in 3.5 s
+alts: 1: Miraidon ex 028 86.9 | Reshiram V 024/195 86.1 | Yveltal ex 053/088 86.1
+2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 87.4Y | Moltres & Zapdos & Articuno GX 44/68 86.7 | Gouging Fire ex 038/162 85.6
+3: Legendary Pyroduct - 094/103 (Left) 094/103 80 | Beast Energy Prism Star 117/131 79.9 | Treasure Energy 165/203 79.3
+4: N's Zekrom - 031 (Pokemon Center Exclusive) 031 87.4 | Moltres & Zapdos & Articuno GX 44/68 87.3 | M Gyarados EX (Full Art) 115/122 87.3
+5: Yveltal EX (144 Full Art) 144/146 86.8 | M Gyarados EX (Full Art) 115/122 86.7 | Scizor EX (Full Art) 119/122 86.7
+6: Jamming Tower 243/182 62.9Y | Ancient Mew 1 62.2Y | Charizard V 018/159 62.1Y
+7: Ancient Mew 1 61.6Y | Jamming Tower 243/182 58.9Y | Mew ex - 205/165 (151 Metal Card) 205/165 58Y
+8: Ancient Mew 1 60.3Y | Pikachu (Pokemon Day 2026) 051/162 57.2Y | Jamming Tower 243/182 57.2Y
+9: Articuno 161/159 80.6Y | Articuno 25/83 80.4 | Raikou & Suicune Legend (Bottom) 93/95 79.6
+10: Unfezant (81 Delta) 81/108 87.4 | Manectric 089/084 87.3 | Kingdra EX (Full Art) 122/124 86.9
+11: Team Rocket's Moltres ex 229/182 87.2 | Legendary Pyroduct - 094/103 (Left) 094/103 86.4 | Heatmor 026/202 85.3
+12: Pidgeot EX (Full Art) 104/108 84.9 | Arceus V - 122/172 (Metal Card) 122/172 84.6 | Ho-Oh EX (Full Art) 121/122 84Y
 pockets: 1: Miraidon ex [SV: Scarlet & Violet Promo Cards 028] 87% check (NEW)
 2: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 85% check (yours)
 3: Legendary Pyroduct - 094/103 (Left) [ME06: Delta Reign 094/103] 80% check (NEW)
