@@ -1,10 +1,7 @@
-import json, os, urllib.request
-tok = os.environ.get('CARDTRADER_TOKEN', '').strip()
-print('token present:', bool(tok))
-req = urllib.request.Request('https://api.cardtrader.com/api/v2/expansions', headers={'Authorization': 'Bearer ' + tok, 'User-Agent': 'card-binder-price-sync'})
-exps = json.load(urllib.request.urlopen(req, timeout=90))
-pk = [e for e in exps if e.get('game_id') == 5]
-print('pokemon expansions', len(pk), 'highest id', max(e['id'] for e in pk))
-for e in sorted(pk, key=lambda e: e['id']):
-    if 'gem' in (e.get('name') or '').lower() or (e.get('code') or '').lower().startswith('cbb') or e['id'] > 4782:
-        print(e['id'], repr(e.get('code')), e.get('name'))
+import subprocess
+sh = lambda c: print(subprocess.run(c, shell=True, capture_output=True, text=True).stdout[-3000:])
+sh('pip install -q playwright pillow 2>&1 | tail -1; python3 -m playwright install --with-deps chromium >/dev/null 2>&1; echo ok')
+# the whole live site (prices, fingerprints) with the test copy's page on top
+sh('rm -rf site && git clone -q --depth 1 https://github.com/BilboSagggins/Card-Binder.git site && cd site && git fetch -q --depth 1 origin welcome-screen && git show FETCH_HEAD:index.html > index.html && grep -c scLiveStart index.html')
+r = subprocess.run(['python3', 'scripts/scan_e2e.py'], capture_output=True, text=True); print(r.stdout[-8000:]); print(r.stderr[-2500:])
+# r 2
