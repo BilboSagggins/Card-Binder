@@ -5180,26 +5180,38 @@ async function phMatch() {
 // "Check" unless the best match clearly beats the next one (printings of the same card are close, so those get checked)
 // a card you don't own replaces your own closest card only when it's clearly closer (tested on the Sky Legends page)
 const PH_SURE_GAP = 0.02, PH_SURE_MIN = 0.7, PH_OWN_EDGE = 0.02;
-/* The whole page together: each card you own is used for at most as many pockets as you have copies (one, usually). Pockets are
-   settled best match first, so a card that looks like several pockets (one lookalike winning again and again) keeps only the pocket
-   it fits best, and the others go to their next closest card. A pocket that lost its first choice this way is always one to check. */
+/* The whole page together. Two things stop one lookalike card from taking pocket after pocket:
+   - a card that scores well against every pocket on the page is a generic lookalike, not a match: part of its average score over
+     the page's pockets is taken off (on Kyle's Sky Legends test page this removed the Zacian V that kept turning up, 6 → 7 of 9);
+   - each card you own is used for at most as many pockets as you have copies (one, usually), best fit first, and the other pockets
+     go to their next closest card. A pocket that lost its first choice either way is always one to check. */
+const PH_HUB = 0.6;
 function phAssign(per) {
   const items = (COLLECTIONS[collKey()] || {}).items || {}, left = {};
-  const room = x => !x.collId || (left[x.collId] ?? Math.max(1, +(items[x.collId] || {}).qty || 1)) > 0;
-  const out = new Array(per.length);
-  const order = per.map((p, i) => i).filter(i => !per[i].empty).sort((a, b) => per[b].scored[0].score - per[a].scored[0].score);
-  per.forEach((p, i) => { if (p.empty) out[i] = { empty: true, sure: true }; });
-  for (const i of order) {
-    const { scored, mine } = per[i], avail = scored.filter(room), myAvail = mine.filter(room);
-    if (!avail.length) { out[i] = { empty: false, card: scored[0].card, collId: null, score: scored[0].score, sure: false }; continue; }
+  const copies = id => Math.max(1, +(items[id] || {}).qty || 1);
+  const room = x => !x.collId || (left[x.collId] ?? copies(x.collId)) > 0;
+  const live = per.map((p, i) => i).filter(i => !per[i].empty);
+  // each card's average score over the page's card pockets (a card not among a pocket's closest counts as that pocket's lowest)
+  const hub = new Map();
+  if (live.length >= 3) {
+    const floor = {}; live.forEach(i => { floor[i] = per[i].scored.at(-1).score; });
+    const tab = new Map(); live.forEach(i => per[i].scored.forEach(x => { const k = phCardKey(x.card); if (!tab.has(k)) tab.set(k, {}); tab.get(k)[i] = x.score; }));
+    tab.forEach((v, k) => hub.set(k, live.reduce((a, i) => a + (v[i] ?? floor[i]), 0) / live.length));
+  }
+  const adj = x => x.score - PH_HUB * (hub.get(phCardKey(x.card)) || 0);
+  live.forEach(i => { const p = per[i]; p.first = p.scored[0]; p.ranked = p.scored.map(x => ({ x, a: adj(x) })).sort((u, v) => v.a - u.a); });
+  const out = per.map(p => p.empty ? { empty: true, sure: true } : null);
+  for (const i of live.sort((u, v) => per[v].ranked[0].a - per[u].ranked[0].a)) {
+    const avail = per[i].ranked.filter(r => room(r.x));
+    if (!avail.length) { const x = per[i].first; out[i] = { card: x.card, collId: null, score: x.score, sure: false }; continue; }
     // your own card wins a near tie (a page of your binder is mostly your collection)
-    let top = avail[0];
-    if (!top.collId && myAvail[0] && myAvail[0].score >= top.score - PH_OWN_EDGE) top = myAvail[0];
-    if (top.collId) left[top.collId] = (left[top.collId] ?? Math.max(1, +(items[top.collId] || {}).qty || 1)) - 1;
-    const next = scored.find(x => x !== top && phCardKey(x.card) !== phCardKey(top.card)), gap = next ? top.score - next.score : 1;
-    const bumped = phCardKey(avail[0].card) !== phCardKey(scored[0].card);
+    let top = avail[0]; const myTop = avail.find(r => r.x.collId);
+    if (!top.x.collId && myTop && myTop.a >= top.a - PH_OWN_EDGE) top = myTop;
+    if (top.x.collId) left[top.x.collId] = (left[top.x.collId] ?? copies(top.x.collId)) - 1;
+    const next = avail.find(r => r !== top && phCardKey(r.x.card) !== phCardKey(top.x.card)), gap = next ? top.a - next.a : 1;
+    const moved = phCardKey(top.x.card) !== phCardKey(per[i].first.card);
     // a card that isn't yours is always one to check: among every card, near-identical printings and lookalikes are close
-    out[i] = { card: top.card, collId: top.collId, score: top.score, sure: !bumped && !!top.collId && gap >= PH_SURE_GAP && top.score >= PH_SURE_MIN };
+    out[i] = { card: top.x.card, collId: top.x.collId, score: top.x.score, sure: !moved && !!top.x.collId && gap >= PH_SURE_GAP && top.x.score >= PH_SURE_MIN };
   }
   return out;
 }
