@@ -5191,10 +5191,11 @@ function phAssign(per) {
   const copies = id => Math.max(1, +(items[id] || {}).qty || 1);
   const room = x => !x.collId || (left[x.collId] ?? copies(x.collId)) > 0;
   const live = per.map((p, i) => i).filter(i => !per[i].empty);
-  // each card's average score over the page's card pockets (a card not among a pocket's closest counts as that pocket's lowest)
+  // each card's average score over the page's card pockets (a card not among a pocket's closest counts as the 40th closest)
   const hub = new Map();
   if (live.length >= 3) {
-    const floor = {}; live.forEach(i => { floor[i] = per[i].scored.at(-1).score; });
+    // (your cards are scored against every pocket; other cards only where they're among the 40 closest, so the floor is the 40th)
+    const floor = {}; live.forEach(i => { const o = per[i].scored.filter(x => !x.collId); floor[i] = o.length ? o.at(-1).score : per[i].scored.at(-1).score; });
     const tab = new Map(); live.forEach(i => per[i].scored.forEach(x => { const k = phCardKey(x.card); if (!tab.has(k)) tab.set(k, {}); tab.get(k)[i] = x.score; }));
     tab.forEach((v, k) => hub.set(k, live.reduce((a, i) => a + (v[i] ?? floor[i]), 0) / live.length));
   }
