@@ -1,4 +1,6 @@
-import asyncio, time, subprocess, os
+import asyncio, time, subprocess, os, sys
+OUTNAME = sys.argv[1] if len(sys.argv) > 1 else 'dump-live.json'
+MODE = sys.argv[2] if len(sys.argv) > 2 else 'live'
 from PIL import Image
 from playwright.async_api import async_playwright
 # a fake camera "filming" the sample page held inside the frame (portrait 1440 x 1920, like a phone)
@@ -31,15 +33,29 @@ async def main():
         await pg.evaluate("document.querySelector('.lb-scene .bk[data-user=\"kyle\"]').click()"); await pg.wait_for_function("typeof S !== 'undefined' && S.loadedFor", timeout=60000)
         print('binder layout', await pg.evaluate("S.layout"))
         await pg.evaluate("openPhotoPage()"); await pg.wait_for_timeout(500)
-        t0 = time.time(); await pg.evaluate("phLiveStart()")
-        await pg.wait_for_timeout(700); await pg.screenshot(path='site-live.png')
-        await pg.wait_for_function("document.getElementById('ph-live').hidden", timeout=30000)
-        print(f'captured by itself after {time.time() - t0:.1f}s; camera off: {await pg.evaluate("!LIVE.stream")}')
+        t0 = time.time()
+        if MODE == 'sample':
+            await pg.evaluate("phTrySample()"); await pg.wait_for_function("!document.getElementById('ph-align').hidden", timeout=30000); await pg.evaluate("phMatch()")
+        else:
+            await pg.evaluate("phLiveStart()")
+            await pg.wait_for_timeout(700); await pg.screenshot(path='site-live.png')
+            await pg.wait_for_function("document.getElementById('ph-live').hidden", timeout=30000)
+            print(f'captured by itself after {time.time() - t0:.1f}s; camera off: {await pg.evaluate("!LIVE.stream")}')
         await pg.wait_for_function("!document.getElementById('ph-review').hidden || !document.getElementById('ph-align').hidden", timeout=900000)
         print(f'results after {time.time() - t0:.1f}s from opening the camera')
         print('review:', await pg.evaluate("document.getElementById('ph-review-t').innerText"))
         print('alts:', await pg.evaluate("PH.cells.map((c, i) => (i + 1) + ': ' + (c.alts || []).slice(0, 3).map(a => a.card.name + ' ' + a.card.number + ' ' + Math.round(a.score * 1000) / 10 + (a.collId ? 'Y' : '')).join(' | ')).join('\\n')"))
         print('pockets:', await pg.evaluate("PH.pick.map((p, i) => (i + 1) + ': ' + (p.empty ? 'empty' : p.card.name + ' [' + p.card.set + ' ' + p.card.number + '] ' + Math.round(p.score * 100) + '% ' + (p.sure ? 'sure' : 'check') + (p.collId ? ' (yours)' : ' (NEW)'))).join('\\n')"))
+
+        DUMP = """(async () => { const out = []; const game = S.game;
+          for (let i = 0; i < PH.cells.length; i++) { const e = PH.cells[i].emb; if (!e) { out.push(null); continue; }
+            const style = await phStyle(e);
+            const mine = PH.cands.map((x, j) => PH.embs[j] ? [phCardKey(x.card), x.card.name, x.card.number, x.card.set, x.collId, +(phDot(e, PH.embs[j]) - (style[(phEmbList(x.card) || [])[0]] || 0)).toFixed(4)] : null).filter(Boolean);
+            const own = new Set(mine.map(m => m[0]));
+            const others = (await phAllCands(e, game, 60, style)).filter(x => !own.has(phCardKey(x.card))).map(x => [phCardKey(x.card), x.card.name, x.card.number, x.card.set, null, +x.score.toFixed(4)]);
+            out.push({ mine, others, emptyFull: 0 }); }
+          return JSON.stringify(out); })()"""
+        open(OUTNAME, 'w').write(await pg.evaluate(DUMP))
         await pg.screenshot(path='site-review.png')
         print('errors:', [l for l in logs if 'rror' in l][:6])
         await b.close()
