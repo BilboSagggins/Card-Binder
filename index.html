@@ -1194,6 +1194,12 @@
       </div>
       <!-- Card scanner: a photo is read on the phone (Tesseract) and matched to the price lists by name and number -->
       <div id="scan-panel" class="hidden flex-col gap-3">
+        <button type="button" id="scan-live-btn" class="ph-live-btn" style="margin:0" onclick="scLiveStart()"><span>📹</span>Scan live<small>Hold the card in the frame. It reads by itself, no photo to take.</small></button>
+        <div id="scan-live" hidden>
+          <div id="scan-live-box" class="ph-live"><video id="scan-video" playsinline muted autoplay></video><canvas id="scan-guide"></canvas>
+            <div class="ph-live-t"><span id="scan-live-t">Starting the camera…</span><i class="ph-live-bar"><b id="scan-live-fill"></b></i></div></div>
+          <div class="lb-row" style="margin-top:.6rem"><button type="button" class="lb-btn quiet" onclick="scLiveStop(true)">Cancel</button><button type="button" class="lb-btn quiet" id="scan-torch" hidden onclick="scTorch()">🔦 Light</button><button type="button" class="lb-btn" id="scan-use" onclick="scLiveUse()">Show matches</button></div>
+        </div>
         <div class="scan-btns">
           <label class="scan-btn"><input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanFile(this)"><span>📷</span>Take photo</label>
           <label class="scan-btn alt"><input type="file" accept="image/*" class="hidden" onchange="scanFile(this)"><span>🖼️</span>Choose photo</label>
@@ -3470,7 +3476,7 @@ function openSearch(p, s) {
   resetCustom(); $('coll-q').value = ''; paintPkLang(); setMode(mode); setStatus(addStatus); $('s-modal').classList.remove('hidden');
 }
 
-const closeSearch = () => { $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; slabAdd = false; picks = []; paintPickBar(); };
+const closeSearch = () => { if (SCL.stream) scLiveStop(); $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; slabAdd = false; picks = []; paintPickBar(); };
 
 function setStatus(st) {
   addStatus = st;
@@ -6154,8 +6160,9 @@ function loadTess() {
 // A greyscale canvas of the photo (done by hand so every phone gets the same): sized to a long side of `base`,
 // enlarged by `scale`, from `top` (0–1) down to the bottom
 function scanCanvas(img, base, scale, top = 0) {
-  const k = Math.min(1, base / Math.max(img.naturalWidth, img.naturalHeight));
-  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k), sy = Math.round(h * top), sh = h - sy;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;   // a photo or a camera frame
+  const k = Math.min(1, base / Math.max(iw, ih));
+  const w = Math.round(iw * k), h = Math.round(ih * k), sy = Math.round(h * top), sh = h - sy;
   const c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(sh * scale);
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
   x.drawImage(img, 0, sy / k, w / k, sh / k, 0, 0, c.width, c.height);
@@ -6261,6 +6268,117 @@ async function scanFile(input) {
     $('scan-num').value = num ? (num.op || `${num.n}${num.tot ? '/' + num.tot : ''}`) : '';
     await scanLookup(true);
   } catch (e) { status('⚠️ ' + (e.message || 'Something went wrong reading the photo.')); }
+}
+/* 📹 Scan live: the camera stays on with a card-shaped frame. Whenever the card in the frame is sharp and the phone still, that
+   frame is read (two quick passes: whole card for the name, bottom enlarged for the number) and the reads of the last few frames are
+   pooled, so a word missed on one is caught on the next. As soon as the name and the full number agree on one card, the camera
+   stops and the matches show; "Show matches" shows the best so far. Moving to a different card starts the pool again. */
+const SCL = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, texts: [], frame: null, rect: null, tries: 0, torch: false };
+const SCL_PASSES = [{ base: 1400, scale: 1, top: 0, psm: '11' }, { base: 1200, scale: 2, top: 0.65, psm: '6' }];
+function scLiveRect(vw, vh) {   // a card (63 × 88 mm), as big as fits in 80% of the picture
+  const a = 63 / 88; let h = vh * 0.8, w = h * a; if (w > vw * 0.8) { w = vw * 0.8; h = w / a; }
+  return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+}
+async function scLiveStart() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('This browser can\'t use the camera here. Use Take photo instead.', 'error');
+  $('scan-live').hidden = false; $('scan-live-btn').hidden = true; $('scan-view').classList.add('hidden');
+  $('scan-live-t').textContent = 'Starting the camera…'; $('scan-live-fill').style.width = '0'; $('results').innerHTML = '';
+  loadTess().catch(() => {});   // the reader gets ready while the camera starts
+  try {
+    SCL.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
+  } catch (e) { scLiveStop(true); return toast(e && e.name === 'NotAllowedError' ? 'The camera wasn\'t allowed. Allow it in the browser\'s site settings, or use Take photo.' : 'Couldn\'t start the camera. Use Take photo instead.', 'error'); }
+  const v = $('scan-video'); v.srcObject = SCL.stream;
+  await new Promise(r => { if (v.readyState >= 1) r(); else v.onloadedmetadata = () => r(); });
+  try { await v.play(); } catch (e) {}
+  const track = SCL.stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+  try { if (caps.focusMode && caps.focusMode.includes('continuous')) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+  $('scan-torch').hidden = !caps.torch; SCL.torch = false; $('scan-torch').textContent = '🔦 Light';
+  const box = $('scan-live-box'); box.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+  box.style.maxWidth = `min(34rem, calc(55vh * ${v.videoWidth / v.videoHeight}))`;   // keeps the results in view on a tall phone
+  Object.assign(SCL, { rect: scLiveRect(v.videoWidth, v.videoHeight), prev: null, sharpMax: 0, steady: 0, busy: false, texts: [], frame: null, tries: 0 });
+  scDrawGuide(false);
+  const tick = t => {
+    if (!SCL.stream) return;
+    if ($('s-modal').classList.contains('hidden') || $('scan-panel').classList.contains('hidden')) return scLiveStop();   // search closed or another tab
+    SCL.raf = requestAnimationFrame(tick); if (t - SCL.last < 120) return; SCL.last = t; scLiveCheck();
+  };
+  SCL.raf = requestAnimationFrame(tick);
+}
+function scLiveStop(back) {
+  cancelAnimationFrame(SCL.raf); SCL.raf = 0;
+  if (SCL.stream) { SCL.stream.getTracks().forEach(t => t.stop()); SCL.stream = null; }
+  const v = $('scan-video'); if (v) v.srcObject = null;
+  if ($('scan-live')) { $('scan-live').hidden = true; $('scan-live-btn').hidden = false; }
+  if (back && $('results') && !$('results').children.length) setMode('scan');
+}
+async function scTorch() {
+  const track = SCL.stream && SCL.stream.getVideoTracks()[0]; if (!track) return;
+  SCL.torch = !SCL.torch; try { await track.applyConstraints({ advanced: [{ torch: SCL.torch }] }); } catch (e) {}
+  $('scan-torch').textContent = SCL.torch ? '🔦 Light off' : '🔦 Light';
+}
+function scDrawGuide(ok) {
+  const v = $('scan-video'), cv = $('scan-guide'), r = SCL.rect; if (!r) return;
+  cv.width = v.videoWidth; cv.height = v.videoHeight;
+  const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, cv.width, cv.height); g.clearRect(r.x, r.y, r.w, r.h);
+  g.strokeStyle = ok ? '#22d3ee' : '#facc15'; g.lineWidth = Math.max(3, cv.width / 180); g.strokeRect(r.x, r.y, r.w, r.h);
+}
+function scLiveCheck() {
+  const v = $('scan-video'), r = SCL.rect; if (!r || !v.videoWidth) return;
+  const W = 72, H = Math.round(W * r.h / r.w), c = scLiveCheck.c || (scLiveCheck.c = document.createElement('canvas'));
+  c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(v, r.x, r.y, r.w, r.h, 0, 0, W, H);
+  const px = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+  for (let i = 0, j = 0; i < gray.length; i++, j += 4) gray[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+  let sharp = 0, n = 0;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; sharp += Math.abs(4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - W] - gray[i + W]); n++; }
+  sharp /= n;
+  let move = 99; if (SCL.prev && SCL.prev.length === gray.length) { move = 0; for (let i = 0; i < gray.length; i++) move += Math.abs(gray[i] - SCL.prev[i]); move /= gray.length; }
+  SCL.prev = gray; SCL.sharpMax = Math.max(SCL.sharpMax * 0.995, sharp);
+  if (move > 25 && SCL.texts.length) { SCL.texts = []; SCL.tries = 0; }   // a different card: start over
+  const still = move < 6, focused = sharp >= SCL.sharpMax * 0.75 && sharp > 3;
+  SCL.steady = still && focused ? SCL.steady + 1 : 0;
+  if (SCL.busy) return;
+  $('scan-live-t').textContent = !still ? 'Hold the card still in the frame…' : !focused ? 'Focusing… move a little closer or farther' : 'Hold still…';
+  $('scan-live-fill').style.width = Math.min(100, SCL.steady / 3 * 100) + '%';
+  if (SCL.steady <= 1) scDrawGuide(SCL.steady > 0);
+  if (SCL.steady >= 3) scLiveRead();
+}
+// Read the card in the frame (a little margin around it), at full camera size
+async function scLiveRead() {
+  const v = $('scan-video'), r = SCL.rect; SCL.busy = true;
+  const m = 0.04, x = Math.max(0, r.x - r.w * m), y = Math.max(0, r.y - r.h * m), w = Math.min(v.videoWidth - x, r.w * (1 + 2 * m)), h = Math.min(v.videoHeight - y, r.h * (1 + 2 * m));
+  const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); c.getContext('2d').drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
+  SCL.frame = c; SCL.tries++;
+  try {
+    $('scan-live-t').textContent = tessWorker ? `🔎 Reading the card…${SCL.tries > 1 ? ` (look ${SCL.tries})` : ''}` : '⏳ Getting the card reader ready (first time only)…';
+    const wk = await loadTess();
+    for (const ps of SCL_PASSES) {
+      if (!SCL.stream) return;
+      await wk.setParameters({ tessedit_pageseg_mode: ps.psm });
+      const res = await wk.recognize(scanCanvas(c, ps.base, ps.scale, ps.top)); SCL.texts.push(res.data.text || '');
+    }
+    SCL.texts = SCL.texts.slice(-8);   // the last four looks
+    const best = (await scanMatches(parseScan(SCL.texts.join('\n')), '', ''))[0];
+    if (!SCL.stream) return;
+    if (best && best.numScore >= 3 && best.nameScore >= 2) { if (navigator.vibrate) navigator.vibrate(30); return scLiveUse(); }
+    const nm = best && best.nameScore >= 2 ? String(best.L.p[best.pid][1]).replace(/\s+-\s+.*$/, '') : '';
+    $('scan-live-t').textContent = nm ? `Maybe ${nm}… tilt away from glare so the number at the bottom shows` : 'Keep the whole card in the frame, number at the bottom clear…';
+  } catch (e) { $('scan-live-t').textContent = '⚠️ ' + (e.message || 'Couldn\'t read the card.'); }
+  finally { SCL.busy = false; SCL.steady = 0; }
+}
+// Stop the camera and show the matches from everything read so far
+async function scLiveUse() {
+  const frame = SCL.frame, texts = SCL.texts.slice();
+  scLiveStop();
+  if (!frame && !texts.length) return setMode('scan');
+  if (frame) $('scan-img').src = frame.toDataURL('image/jpeg', 0.85);
+  $('scan-view').classList.remove('hidden'); $('scan-name').value = ''; $('scan-num').value = '';
+  scanRead = parseScan(texts.join('\n'));
+  const num = scanRead.nums[0];
+  $('scan-num').value = num ? (num.op || `${num.n}${num.tot ? '/' + num.tot : ''}`) : '';
+  $('results').innerHTML = '';
+  await scanLookup(true);
 }
 async function scanLookup(auto) {
   const status = m => { $('scan-status').textContent = m; };
