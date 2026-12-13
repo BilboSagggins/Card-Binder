@@ -1,24 +1,25 @@
-token present: True
-pokemon expansions 863 highest id 4946
-4009 'cbb1c' Gem Pack Vol.1
-4162 'cbb2c' Gem Pack Vol.2
-4312 'cbb3c' Gem Pack Vol.3
-4469 'cbb4c' Gem Pack Vol.4
-4592 'cbb5c' Gem Pack Vol.5
-4782 'cbb6c' Gem Pack Vol.6
-4799 'dlr' Delta Reign
-4808 'bw' Extra Regulation Box
-4809 'm-p-cs' M-P Simplified Chinese Promos
-4821 'csv9.5-p' CSV9.5: Poké Ball Reverse
-4822 'csv9.5-m' CSV9.5: Master Ball Reverse
-4856 'mf' 30th Celebration Premium Deck Set
-4865 'm-p-id' M-P Asian Promos
-4868 'm7' Aura Seeker
-4869 'm7a' MEGA x MEGA Parade
-4897 'csv8-m' CSV8: Master Ball Reverse
-4898 'csv8-p' CSV8: Poké Ball Reverse
-4920 'flo' Flowing Fists
-4922 'csm2.1' CSM2.1: Golden Energy
-4927 'm26' McDonald's Collection 2026
-4943 'smf' Ultra Sun & Ultra Moon Premium Trainer Box
-4946 'mg' Mega Gengar ex & Mega Dragonite ex & Mega Feraligatr ex Special Deck Set
+ok
+
+2
+
+cards [('517045', 'Charizard ex', '199/165'), ('590027', 'Pikachu ex', '238/191'), ('610516', 'Umbreon ex', '161/131')]
+Charizard ex: not done after 96s; using Show matches
+--- Charizard ex 199/165: 95.7s | status: Couldn't read enough of the card. Type its name or number above and tap Look up, or try another photo.
+   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 4)', 'Hold still…', '🔎 Reading the card… (look 5)', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 6)']
+   top results: ['No matching cards yet.']
+   camera off: True | errors: []
+   closed ok, camera off: True
+Pikachu ex: not done after 94s; using Show matches
+--- Pikachu ex 238/191: 94.4s | status: Best 30 matches — tap the right card to add it. Not right? Fix the name or number and tap Look up.
+   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 4)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 5)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 6)']
+   top results: ['SP Energy JP Garchomp vs Charizard SP Deck Kit (Charizard) · 016/016 $2.49 ➕ Pick (OWNED)', 'SP Energy JP Infernape vs Gallade SP Deck Kit (Infernape) · 018/018 $2.10 ➕ Pick (OWNED)', 'SP Energy JP Pt2: Bonds to the End of Time · 085/090 $0.49 ➕ Pick (OWNED)']
+   camera off: True | errors: ['Error in boxClipToRectangle: box outside rectangle', 'Error in pixScanForForeground: invalid box', 'Error in boxClipToRectangle: box outside rectangle', 'Error in pixScanForForeground: invalid box']
+   closed ok, camera off: True
+Umbreon ex: not done after 95s; using Show matches
+--- Umbreon ex 161/131: 94.6s | status: Best 12 matches — tap the right card to add it. Not right? Fix the name or number and tap Look up.
+   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Hold still…', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 4)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 5)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 6)']
+   top results: ['Maxie JP Magma VS Aqua: Two Ambitions · 074/080 $5.25 ➕ Pick (OWNED)', 'Maxie - 2004 (Tsuguyoshi Yamato) World Championship Decks · 73/95 $1.00 ➕ Pick (OWNED)', 'Maxie EX Team Magma vs Team Aqua · 73/95 $5.59 ➕ Pick (OWNED)']
+   camera off: True | errors: []
+   closed ok, camera off: True
+
+
