@@ -1194,7 +1194,7 @@
       </div>
       <!-- Card scanner: a photo is read on the phone (Tesseract) and matched to the price lists by name and number -->
       <div id="scan-panel" class="hidden flex-col gap-3">
-        <button type="button" id="scan-live-btn" class="ph-live-btn" style="margin:0" onclick="scLiveStart()"><span>📹</span>Scan live<small>Hold the card in the frame. It reads by itself, no photo to take.</small></button>
+        <button type="button" id="scan-live-btn" class="ph-live-btn" style="margin:0" onclick="scLiveStart()"><span>📹</span>Scan live<small>Hold the card in the frame. It finds the card by itself, no photo to take.</small></button>
         <div id="scan-live" hidden>
           <div id="scan-live-box" class="ph-live"><video id="scan-video" playsinline muted autoplay></video><canvas id="scan-guide"></canvas>
             <div class="ph-live-t"><span id="scan-live-t">Starting the camera…</span><i class="ph-live-bar"><b id="scan-live-fill"></b></i></div></div>
@@ -6270,11 +6270,11 @@ async function scanFile(input) {
   } catch (e) { status('⚠️ ' + (e.message || 'Something went wrong reading the photo.')); }
 }
 /* 📹 Scan live: the camera stays on with a card-shaped frame. Whenever the card in the frame is sharp and the phone still, that
-   frame is read (two quick passes: whole card for the name, bottom enlarged for the number) and the reads of the last few frames are
-   pooled, so a word missed on one is caught on the next. As soon as the name and the full number agree on one card, the camera
-   stops and the matches show; "Show matches" shows the best so far. Moving to a different card starts the pool again. */
-const SCL = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, texts: [], frame: null, rect: null, tries: 0, torch: false };
-const SCL_PASSES = [{ base: 1400, scale: 1, top: 0, psm: '11' }, { base: 1200, scale: 2, top: 0.65, psm: '6' }];
+   frame is matched by its picture, with the Photo page's matcher (your collection's cards and every card of the game). The last
+   few looks are pooled, so one glare-spoiled look doesn't decide it. As soon as one card is clearly closest, the camera stops and
+   the matches show; "Show matches" shows the best so far. Moving to a different card starts the pool again. */
+const SCL = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, rect: null, tries: 0, torch: false };
+const SCL_SURE = 0.72, SCL_GAP = 0.03;
 function scLiveRect(vw, vh) {   // a card (63 × 88 mm), as big as fits in 80% of the picture
   const a = 63 / 88; let h = vh * 0.8, w = h * a; if (w > vw * 0.8) { w = vw * 0.8; h = w / a; }
   return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
@@ -6283,7 +6283,7 @@ async function scLiveStart() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('This browser can\'t use the camera here. Use Take photo instead.', 'error');
   $('scan-live').hidden = false; $('scan-live-btn').hidden = true; $('scan-view').classList.add('hidden');
   $('scan-live-t').textContent = 'Starting the camera…'; $('scan-live-fill').style.width = '0'; $('results').innerHTML = '';
-  loadTess().catch(() => {});   // the reader gets ready while the camera starts
+  if (navigator.onLine !== false) phPrepare();   // the picture matcher and your collection's fingerprints get ready while the camera starts
   try {
     SCL.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
   } catch (e) { scLiveStop(true); return toast(e && e.name === 'NotAllowedError' ? 'The camera wasn\'t allowed. Allow it in the browser\'s site settings, or use Take photo.' : 'Couldn\'t start the camera. Use Take photo instead.', 'error'); }
@@ -6295,7 +6295,7 @@ async function scLiveStart() {
   $('scan-torch').hidden = !caps.torch; SCL.torch = false; $('scan-torch').textContent = '🔦 Light';
   const box = $('scan-live-box'); box.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
   box.style.maxWidth = `min(34rem, calc(55vh * ${v.videoWidth / v.videoHeight}))`;   // keeps the results in view on a tall phone
-  Object.assign(SCL, { rect: scLiveRect(v.videoWidth, v.videoHeight), prev: null, sharpMax: 0, steady: 0, busy: false, texts: [], frame: null, tries: 0 });
+  Object.assign(SCL, { rect: scLiveRect(v.videoWidth, v.videoHeight), prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, tries: 0 });
   scDrawGuide(false);
   const tick = t => {
     if (!SCL.stream) return;
@@ -6335,7 +6335,7 @@ function scLiveCheck() {
   sharp /= n;
   let move = 99; if (SCL.prev && SCL.prev.length === gray.length) { move = 0; for (let i = 0; i < gray.length; i++) move += Math.abs(gray[i] - SCL.prev[i]); move /= gray.length; }
   SCL.prev = gray; SCL.sharpMax = Math.max(SCL.sharpMax * 0.995, sharp);
-  if (move > 25 && SCL.texts.length) { SCL.texts = []; SCL.tries = 0; }   // a different card: start over
+  if (move > 25 && SCL.embs.length) { SCL.embs = []; SCL.hits = null; SCL.tries = 0; }   // a different card: start over
   const still = move < 6, focused = sharp >= SCL.sharpMax * 0.75 && sharp > 3;
   SCL.steady = still && focused ? SCL.steady + 1 : 0;
   if (SCL.busy) return;
@@ -6344,41 +6344,48 @@ function scLiveCheck() {
   if (SCL.steady <= 1) scDrawGuide(SCL.steady > 0);
   if (SCL.steady >= 3) scLiveRead();
 }
-// Read the card in the frame (a little margin around it), at full camera size
+// Match the card in the frame by its picture (the same two looks as a binder pocket: whole card and its top 60%)
 async function scLiveRead() {
   const v = $('scan-video'), r = SCL.rect; SCL.busy = true;
-  const m = 0.04, x = Math.max(0, r.x - r.w * m), y = Math.max(0, r.y - r.h * m), w = Math.min(v.videoWidth - x, r.w * (1 + 2 * m)), h = Math.min(v.videoHeight - y, r.h * (1 + 2 * m));
-  const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); c.getContext('2d').drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
+  const m = 0.02, x = r.x + r.w * m, y = r.y + r.h * m, w = r.w * (1 - 2 * m), h = r.h * (1 - 2 * m), k = Math.min(1, 448 / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
   SCL.frame = c; SCL.tries++;
   try {
-    $('scan-live-t').textContent = tessWorker ? `🔎 Reading the card…${SCL.tries > 1 ? ` (look ${SCL.tries})` : ''}` : '⏳ Getting the card reader ready (first time only)…';
-    const wk = await loadTess();
-    for (const ps of SCL_PASSES) {
-      if (!SCL.stream) return;
-      await wk.setParameters({ tessedit_pageseg_mode: ps.psm });
-      const res = await wk.recognize(scanCanvas(c, ps.base, ps.scale, ps.top)); SCL.texts.push(res.data.text || '');
-    }
-    SCL.texts = SCL.texts.slice(-8);   // the last four looks
-    const best = (await scanMatches(parseScan(SCL.texts.join('\n')), '', ''))[0];
+    if (!phModel) $('scan-live-t').textContent = PH.dl ? `⏳ Getting the picture matcher ready (first time only): ${(PH.dl[0] / 1048576).toFixed(0)} of ${(PH.dl[1] / 1048576).toFixed(0)} MB` : '⏳ Getting the picture matcher ready…';
+    const prep = phPrepare(); await PH.modelP; const { cands, embs, missing } = await prep;
     if (!SCL.stream) return;
-    if (best && best.numScore >= 3 && best.nameScore >= 2) { if (navigator.vibrate) navigator.vibrate(30); return scLiveUse(); }
-    const nm = best && best.nameScore >= 2 ? String(best.L.p[best.pid][1]).replace(/\s+-\s+.*$/, '') : '';
-    $('scan-live-t').textContent = nm ? `Maybe ${nm}… tilt away from glare so the number at the bottom shows` : 'Keep the whole card in the frame, number at the bottom clear…';
-  } catch (e) { $('scan-live-t').textContent = '⚠️ ' + (e.message || 'Couldn\'t read the card.'); }
+    $('scan-live-t').textContent = `🔎 Matching the card…${SCL.tries > 1 ? ` (look ${SCL.tries})` : ''}`;
+    const [full, top] = await phEmbedMany([c, phTop(c)]);
+    SCL.embs.push(phNorm(full.map((t, d) => t + top[d]))); SCL.embs = SCL.embs.slice(-3);
+    const q = phNorm(SCL.embs[0].map((_, d) => SCL.embs.reduce((a, e) => a + e[d], 0)));   // the last three looks together
+    const style = await phStyle(q), skip = new Set(missing);
+    const mine = cands.map((cx, j) => ({ ...cx, score: !skip.has(j) && embs[j] ? phDot(q, embs[j]) - (style[(phEmbList(cx.card) || [])[0]] || 0) : -9 })).filter(cx => cx.score > -9);
+    const own = new Set(mine.map(cx => phCardKey(cx.card)));
+    const others = (await phAllCands(q, S.game, 40, style).catch(() => [])).filter(cx => !own.has(phCardKey(cx.card)));
+    const scored = [...mine, ...others].sort((a, b) => b.score - a.score);
+    if (!SCL.stream || !scored.length) return;
+    let best = scored[0]; const myBest = mine.slice().sort((a, b) => b.score - a.score)[0];
+    if (!best.collId && myBest && myBest.score >= best.score - PH_OWN_EDGE) best = myBest;   // your own copy wins a near tie
+    SCL.hits = [best, ...scored.filter(cx => cx !== best)].slice(0, 24);
+    const next = scored.find(cx => cx !== best && phCardKey(cx.card) !== phCardKey(best.card)), gap = next ? best.score - next.score : 1;
+    console.log('scan live', SCL.tries, best.card.name, best.card.number, best.score.toFixed(3), 'gap', gap.toFixed(3));
+    if ((best.score >= SCL_SURE && gap >= SCL_GAP) || (SCL.embs.length >= 3 && best.score >= SCL_SURE - 0.04)) { if (navigator.vibrate) navigator.vibrate(30); return scLiveUse(true); }
+    $('scan-live-t').textContent = `Looks like ${best.card.name}… hold still, away from glare`;
+  } catch (e) { $('scan-live-t').textContent = '⚠️ ' + (navigator.onLine === false ? 'The picture matcher needs signal the first time it\'s used.' : errText(e)); }
   finally { SCL.busy = false; SCL.steady = 0; }
 }
-// Stop the camera and show the matches from everything read so far
-async function scLiveUse() {
-  const frame = SCL.frame, texts = SCL.texts.slice();
+// Stop the camera and show the matches from the looks so far, closest first
+async function scLiveUse(sure) {
+  const frame = SCL.frame, hits = SCL.hits;
   scLiveStop();
-  if (!frame && !texts.length) return setMode('scan');
+  if (!hits || !hits.length) { if (frame) toast('No match yet. Hold the card in the frame a moment longer.'); return setMode('scan'); }
   if (frame) $('scan-img').src = frame.toDataURL('image/jpeg', 0.85);
   $('scan-view').classList.remove('hidden'); $('scan-name').value = ''; $('scan-num').value = '';
-  scanRead = parseScan(texts.join('\n'));
-  const num = scanRead.nums[0];
-  $('scan-num').value = num ? (num.op || `${num.n}${num.tot ? '/' + num.tot : ''}`) : '';
+  $('scan-status').textContent = sure ? `✅ Found it: ${hits[0].card.name}${hits[0].collId ? ' (yours)' : ''}. It's first below. Tap it to add (lookalikes and other printings follow).`
+    : 'Closest cards first. Tap the right one to add it, or type the name or number above and tap Look up.';
   $('results').innerHTML = '';
-  await scanLookup(true);
+  pending = { items: hits, shown: 0, make: async h => h.card };
+  await loadBatch(false);
 }
 async function scanLookup(auto) {
   const status = m => { $('scan-status').textContent = m; };
