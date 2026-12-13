@@ -38,6 +38,7 @@ async def main():
         await pg.wait_for_function("!document.getElementById('ph-review').hidden || !document.getElementById('ph-align').hidden", timeout=900000)
         print(f'results after {time.time() - t0:.1f}s from opening the camera')
         print('review:', await pg.evaluate("document.getElementById('ph-review-t').innerText"))
+        print('alts:', await pg.evaluate("PH.cells.map((c, i) => (i + 1) + ': ' + (c.alts || []).slice(0, 3).map(a => a.card.name + ' ' + a.card.number + ' ' + Math.round(a.score * 1000) / 10 + (a.collId ? 'Y' : '')).join(' | ')).join('\\n')"))
         print('pockets:', await pg.evaluate("PH.pick.map((p, i) => (i + 1) + ': ' + (p.empty ? 'empty' : p.card.name + ' [' + p.card.set + ' ' + p.card.number + '] ' + Math.round(p.score * 100) + '% ' + (p.sure ? 'sure' : 'check') + (p.collId ? ' (yours)' : ' (NEW)'))).join('\\n')"))
         await pg.screenshot(path='site-review.png')
         print('errors:', [l for l in logs if 'rror' in l][:6])
