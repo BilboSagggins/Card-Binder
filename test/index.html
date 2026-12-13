@@ -1195,6 +1195,12 @@
       </div>
       <!-- Card scanner: a photo is read on the phone (Tesseract) and matched to the price lists by name and number -->
       <div id="scan-panel" class="hidden flex-col gap-3">
+        <button type="button" id="scan-live-btn" class="ph-live-btn" style="margin:0" onclick="scLiveStart()"><span>📹</span>Scan live<small>Hold the card in the frame. It finds the card by itself, no photo to take.</small></button>
+        <div id="scan-live" hidden>
+          <div id="scan-live-box" class="ph-live"><video id="scan-video" playsinline muted autoplay></video><canvas id="scan-guide"></canvas>
+            <div class="ph-live-t"><span id="scan-live-t">Starting the camera…</span><i class="ph-live-bar"><b id="scan-live-fill"></b></i></div></div>
+          <div class="lb-row" style="margin-top:.6rem"><button type="button" class="lb-btn quiet" onclick="scLiveStop(true)">Cancel</button><button type="button" class="lb-btn quiet" id="scan-torch" hidden onclick="scTorch()">🔦 Light</button><button type="button" class="lb-btn" id="scan-use" onclick="scLiveUse()">Show matches</button></div>
+        </div>
         <div class="scan-btns">
           <label class="scan-btn"><input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanFile(this)"><span>📷</span>Take photo</label>
           <label class="scan-btn alt"><input type="file" accept="image/*" class="hidden" onchange="scanFile(this)"><span>🖼️</span>Choose photo</label>
@@ -1537,7 +1543,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-13.t1';
+const APP_VERSION = '2026-12-13.t4';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -3471,7 +3477,7 @@ function openSearch(p, s) {
   resetCustom(); $('coll-q').value = ''; paintPkLang(); setMode(mode); setStatus(addStatus); $('s-modal').classList.remove('hidden');
 }
 
-const closeSearch = () => { $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; slabAdd = false; picks = []; paintPickBar(); };
+const closeSearch = () => { if (SCL.stream) scLiveStop(); $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; slabAdd = false; picks = []; paintPickBar(); };
 
 function setStatus(st) {
   addStatus = st;
@@ -5221,7 +5227,7 @@ async function phMatch() {
     console.log('Photo page timing', PH.timing);
     phMsg('Looking among all cards too…', 98);
     const t3 = performance.now(), game = S.game;
-    PH.pick = await Promise.all(pe.map(async (v, i) => {
+    const per = await Promise.all(pe.map(async (v, i) => {
       const e = v.card, style = await phStyle(e);
       const mine = PH.cands.map((x, j) => ({ ...x, score: PH.embs[j] ? phDot(e, PH.embs[j]) - (style[(phEmbList(x.card) || [])[0]] || 0) : -9 })).filter(x => x.score > -9).sort((a, b) => b.score - a.score);
       const empty = phDot(v.full, PH_EMPTY_TXT) > phDot(v.full, PH_CARD_TXT);     // judged on the whole pocket
@@ -5230,14 +5236,9 @@ async function phMatch() {
       const others = empty ? [] : (await phAllCands(e, game, 40, style).catch(() => [])).filter(x => !own.has(phCardKey(x.card)));
       const scored = [...mine, ...others].sort((a, b) => b.score - a.score);
       PH.cells[i].emb = e; PH.cells[i].alts = scored.slice(0, 8);
-      if (empty || !scored.length) return { empty: true, sure: !!empty };
-      // your own card wins a near tie (a page of your binder is mostly your collection)
-      let top = scored[0];
-      if (!top.collId && mine[0] && mine[0].score >= top.score - PH_OWN_EDGE) top = mine[0];
-      const next = scored.find(x => x !== top), gap = next ? top.score - next.score : 1;
-      // a card that isn't yours is always one to check: among every card, near-identical printings and lookalikes are close
-      return { card: top.card, collId: top.collId, score: top.score, sure: !!top.collId && gap >= PH_SURE_GAP && top.score >= PH_SURE_MIN };
+      return { empty: empty || !scored.length, mine, scored };
     }));
+    PH.pick = phAssign(per);
     PH.timing.allCards = phSecs(performance.now() - t3);
     phStep('review'); phRenderReview();
   } catch (e) {
@@ -5248,6 +5249,42 @@ async function phMatch() {
 // "Check" unless the best match clearly beats the next one (printings of the same card are close, so those get checked)
 // a card you don't own replaces your own closest card only when it's clearly closer (tested on the Sky Legends page)
 const PH_SURE_GAP = 0.02, PH_SURE_MIN = 0.7, PH_OWN_EDGE = 0.02;
+/* The whole page together. Two things stop one lookalike card from taking pocket after pocket:
+   - a card that scores well against every pocket on the page is a generic lookalike, not a match: part of its average score over
+     the page's pockets is taken off (on Kyle's Sky Legends test page this removed the Zacian V that kept turning up, 6 → 7 of 9);
+   - each card you own is used for at most as many pockets as you have copies (one, usually), best fit first, and the other pockets
+     go to their next closest card. A pocket that lost its first choice either way is always one to check. */
+const PH_HUB = 0.6;
+function phAssign(per) {
+  const items = (COLLECTIONS[collKey()] || {}).items || {}, left = {};
+  const copies = id => Math.max(1, +(items[id] || {}).qty || 1);
+  const room = x => !x.collId || (left[x.collId] ?? copies(x.collId)) > 0;
+  const live = per.map((p, i) => i).filter(i => !per[i].empty);
+  // each card's average score over the page's card pockets (a card not among a pocket's closest counts as the 40th closest)
+  const hub = new Map();
+  if (live.length >= 3) {
+    // (your cards are scored against every pocket; other cards only where they're among the 40 closest, so the floor is the 40th)
+    const floor = {}; live.forEach(i => { const o = per[i].scored.filter(x => !x.collId); floor[i] = o.length ? o.at(-1).score : per[i].scored.at(-1).score; });
+    const tab = new Map(); live.forEach(i => per[i].scored.forEach(x => { const k = phCardKey(x.card); if (!tab.has(k)) tab.set(k, {}); tab.get(k)[i] = x.score; }));
+    tab.forEach((v, k) => hub.set(k, live.reduce((a, i) => a + (v[i] ?? floor[i]), 0) / live.length));
+  }
+  const adj = x => x.score - PH_HUB * (hub.get(phCardKey(x.card)) || 0);
+  live.forEach(i => { const p = per[i]; p.first = p.scored[0]; p.ranked = p.scored.map(x => ({ x, a: adj(x) })).sort((u, v) => v.a - u.a); });
+  const out = per.map(p => p.empty ? { empty: true, sure: true } : null);
+  for (const i of live.sort((u, v) => per[v].ranked[0].a - per[u].ranked[0].a)) {
+    const avail = per[i].ranked.filter(r => room(r.x));
+    if (!avail.length) { const x = per[i].first; out[i] = { card: x.card, collId: null, score: x.score, sure: false }; continue; }
+    // your own card wins a near tie (a page of your binder is mostly your collection)
+    let top = avail[0]; const myTop = avail.find(r => r.x.collId);
+    if (!top.x.collId && myTop && myTop.a >= top.a - PH_OWN_EDGE) top = myTop;
+    if (top.x.collId) left[top.x.collId] = (left[top.x.collId] ?? copies(top.x.collId)) - 1;
+    const next = avail.find(r => r !== top && phCardKey(r.x.card) !== phCardKey(top.x.card)), gap = next ? top.a - next.a : 1;
+    const moved = phCardKey(top.x.card) !== phCardKey(per[i].first.card);
+    // a card that isn't yours is always one to check: among every card, near-identical printings and lookalikes are close
+    out[i] = { card: top.x.card, collId: top.x.collId, score: top.x.score, sure: !moved && !!top.x.collId && gap >= PH_SURE_GAP && top.x.score >= PH_SURE_MIN };
+  }
+  return out;
+}
 function phRenderReview() {
   const g = $('ph-grid'); g.style.gridTemplateColumns = `repeat(${PH.cols}, minmax(0, 1fr))`;
   g.innerHTML = PH.pick.map((p, i) => `<button type="button" class="ph-cell${p.empty ? ' empty' : p.sure ? '' : ' check'}" data-i="${i}">
@@ -6124,8 +6161,9 @@ function loadTess() {
 // A greyscale canvas of the photo (done by hand so every phone gets the same): sized to a long side of `base`,
 // enlarged by `scale`, from `top` (0–1) down to the bottom
 function scanCanvas(img, base, scale, top = 0) {
-  const k = Math.min(1, base / Math.max(img.naturalWidth, img.naturalHeight));
-  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k), sy = Math.round(h * top), sh = h - sy;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;   // a photo or a camera frame
+  const k = Math.min(1, base / Math.max(iw, ih));
+  const w = Math.round(iw * k), h = Math.round(ih * k), sy = Math.round(h * top), sh = h - sy;
   const c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(sh * scale);
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
   x.drawImage(img, 0, sy / k, w / k, sh / k, 0, 0, c.width, c.height);
@@ -6231,6 +6269,124 @@ async function scanFile(input) {
     $('scan-num').value = num ? (num.op || `${num.n}${num.tot ? '/' + num.tot : ''}`) : '';
     await scanLookup(true);
   } catch (e) { status('⚠️ ' + (e.message || 'Something went wrong reading the photo.')); }
+}
+/* 📹 Scan live: the camera stays on with a card-shaped frame. Whenever the card in the frame is sharp and the phone still, that
+   frame is matched by its picture, with the Photo page's matcher (your collection's cards and every card of the game). The last
+   few looks are pooled, so one glare-spoiled look doesn't decide it. As soon as one card is clearly closest, the camera stops and
+   the matches show; "Show matches" shows the best so far. Moving to a different card starts the pool again. */
+const SCL = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, rect: null, tries: 0, torch: false };
+const SCL_SURE = 0.72, SCL_GAP = 0.03;
+function scLiveRect(vw, vh) {   // a card (63 × 88 mm), as big as fits in 80% of the picture
+  const a = 63 / 88; let h = vh * 0.8, w = h * a; if (w > vw * 0.8) { w = vw * 0.8; h = w / a; }
+  return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+}
+async function scLiveStart() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('This browser can\'t use the camera here. Use Take photo instead.', 'error');
+  $('scan-live').hidden = false; $('scan-live-btn').hidden = true; $('scan-view').classList.add('hidden');
+  $('scan-live-t').textContent = 'Starting the camera…'; $('scan-live-fill').style.width = '0'; $('results').innerHTML = '';
+  if (navigator.onLine !== false) phPrepare();   // the picture matcher and your collection's fingerprints get ready while the camera starts
+  try {
+    SCL.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
+  } catch (e) { scLiveStop(true); return toast(e && e.name === 'NotAllowedError' ? 'The camera wasn\'t allowed. Allow it in the browser\'s site settings, or use Take photo.' : 'Couldn\'t start the camera. Use Take photo instead.', 'error'); }
+  const v = $('scan-video'); v.srcObject = SCL.stream;
+  await new Promise(r => { if (v.readyState >= 1) r(); else v.onloadedmetadata = () => r(); });
+  try { await v.play(); } catch (e) {}
+  const track = SCL.stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+  try { if (caps.focusMode && caps.focusMode.includes('continuous')) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+  $('scan-torch').hidden = !caps.torch; SCL.torch = false; $('scan-torch').textContent = '🔦 Light';
+  const box = $('scan-live-box'); box.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+  box.style.maxWidth = `min(34rem, calc(55vh * ${v.videoWidth / v.videoHeight}))`;   // keeps the results in view on a tall phone
+  Object.assign(SCL, { rect: scLiveRect(v.videoWidth, v.videoHeight), prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, tries: 0 });
+  scDrawGuide(false);
+  const tick = t => {
+    if (!SCL.stream) return;
+    if ($('s-modal').classList.contains('hidden') || $('scan-panel').classList.contains('hidden')) return scLiveStop();   // search closed or another tab
+    SCL.raf = requestAnimationFrame(tick); if (t - SCL.last < 120) return; SCL.last = t; scLiveCheck();
+  };
+  SCL.raf = requestAnimationFrame(tick);
+}
+function scLiveStop(back) {
+  cancelAnimationFrame(SCL.raf); SCL.raf = 0;
+  if (SCL.stream) { SCL.stream.getTracks().forEach(t => t.stop()); SCL.stream = null; }
+  const v = $('scan-video'); if (v) v.srcObject = null;
+  if ($('scan-live')) { $('scan-live').hidden = true; $('scan-live-btn').hidden = false; }
+  if (back && $('results') && !$('results').children.length) setMode('scan');
+}
+async function scTorch() {
+  const track = SCL.stream && SCL.stream.getVideoTracks()[0]; if (!track) return;
+  SCL.torch = !SCL.torch; try { await track.applyConstraints({ advanced: [{ torch: SCL.torch }] }); } catch (e) {}
+  $('scan-torch').textContent = SCL.torch ? '🔦 Light off' : '🔦 Light';
+}
+function scDrawGuide(ok) {
+  const v = $('scan-video'), cv = $('scan-guide'), r = SCL.rect; if (!r) return;
+  cv.width = v.videoWidth; cv.height = v.videoHeight;
+  const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, cv.width, cv.height); g.clearRect(r.x, r.y, r.w, r.h);
+  g.strokeStyle = ok ? '#22d3ee' : '#facc15'; g.lineWidth = Math.max(3, cv.width / 180); g.strokeRect(r.x, r.y, r.w, r.h);
+}
+function scLiveCheck() {
+  const v = $('scan-video'), r = SCL.rect; if (!r || !v.videoWidth) return;
+  const W = 72, H = Math.round(W * r.h / r.w), c = scLiveCheck.c || (scLiveCheck.c = document.createElement('canvas'));
+  c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(v, r.x, r.y, r.w, r.h, 0, 0, W, H);
+  const px = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+  for (let i = 0, j = 0; i < gray.length; i++, j += 4) gray[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+  let sharp = 0, n = 0;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; sharp += Math.abs(4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - W] - gray[i + W]); n++; }
+  sharp /= n;
+  let move = 99; if (SCL.prev && SCL.prev.length === gray.length) { move = 0; for (let i = 0; i < gray.length; i++) move += Math.abs(gray[i] - SCL.prev[i]); move /= gray.length; }
+  SCL.prev = gray; SCL.sharpMax = Math.max(SCL.sharpMax * 0.995, sharp);
+  if (move > 25 && SCL.embs.length) { SCL.embs = []; SCL.hits = null; SCL.tries = 0; }   // a different card: start over
+  const still = move < 6, focused = sharp >= SCL.sharpMax * 0.75 && sharp > 3;
+  SCL.steady = still && focused ? SCL.steady + 1 : 0;
+  if (SCL.busy) return;
+  $('scan-live-t').textContent = !still ? 'Hold the card still in the frame…' : !focused ? 'Focusing… move a little closer or farther' : 'Hold still…';
+  $('scan-live-fill').style.width = Math.min(100, SCL.steady / 3 * 100) + '%';
+  if (SCL.steady <= 1) scDrawGuide(SCL.steady > 0);
+  if (SCL.steady >= 3) scLiveRead();
+}
+// Match the card in the frame by its picture (the same two looks as a binder pocket: whole card and its top 60%)
+async function scLiveRead() {
+  const v = $('scan-video'), r = SCL.rect; SCL.busy = true;
+  const m = 0.02, x = r.x + r.w * m, y = r.y + r.h * m, w = r.w * (1 - 2 * m), h = r.h * (1 - 2 * m), k = Math.min(1, 448 / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
+  SCL.frame = c; SCL.tries++;
+  try {
+    if (!phModel) $('scan-live-t').textContent = PH.dl ? `⏳ Getting the picture matcher ready (first time only): ${(PH.dl[0] / 1048576).toFixed(0)} of ${(PH.dl[1] / 1048576).toFixed(0)} MB` : '⏳ Getting the picture matcher ready…';
+    const prep = phPrepare(); await PH.modelP; const { cands, embs, missing } = await prep;
+    if (!SCL.stream) return;
+    $('scan-live-t').textContent = `🔎 Matching the card…${SCL.tries > 1 ? ` (look ${SCL.tries})` : ''}`;
+    const [full, top] = await phEmbedMany([c, phTop(c)]);
+    SCL.embs.push(phNorm(full.map((t, d) => t + top[d]))); SCL.embs = SCL.embs.slice(-3);
+    const q = phNorm(SCL.embs[0].map((_, d) => SCL.embs.reduce((a, e) => a + e[d], 0)));   // the last three looks together
+    const style = await phStyle(q), skip = new Set(missing);
+    const mine = cands.map((cx, j) => ({ ...cx, score: !skip.has(j) && embs[j] ? phDot(q, embs[j]) - (style[(phEmbList(cx.card) || [])[0]] || 0) : -9 })).filter(cx => cx.score > -9);
+    const own = new Set(mine.map(cx => phCardKey(cx.card)));
+    const others = (await phAllCands(q, S.game, 40, style).catch(() => [])).filter(cx => !own.has(phCardKey(cx.card)));
+    const scored = [...mine, ...others].sort((a, b) => b.score - a.score);
+    if (!SCL.stream || !scored.length) return;
+    let best = scored[0]; const myBest = mine.slice().sort((a, b) => b.score - a.score)[0];
+    if (!best.collId && myBest && myBest.score >= best.score - PH_OWN_EDGE) best = myBest;   // your own copy wins a near tie
+    SCL.hits = [best, ...scored.filter(cx => cx !== best)].slice(0, 24);
+    const next = scored.find(cx => cx !== best && phCardKey(cx.card) !== phCardKey(best.card)), gap = next ? best.score - next.score : 1;
+    console.log('scan live', SCL.tries, best.card.name, best.card.number, best.score.toFixed(3), 'gap', gap.toFixed(3));
+    if ((best.score >= SCL_SURE && gap >= SCL_GAP) || (SCL.embs.length >= 3 && best.score >= SCL_SURE - 0.04)) { if (navigator.vibrate) navigator.vibrate(30); return scLiveUse(true); }
+    $('scan-live-t').textContent = `Looks like ${best.card.name}… hold still, away from glare`;
+  } catch (e) { $('scan-live-t').textContent = '⚠️ ' + (navigator.onLine === false ? 'The picture matcher needs signal the first time it\'s used.' : errText(e)); }
+  finally { SCL.busy = false; SCL.steady = 0; }
+}
+// Stop the camera and show the matches from the looks so far, closest first
+async function scLiveUse(sure) {
+  const frame = SCL.frame, hits = SCL.hits;
+  scLiveStop();
+  if (!hits || !hits.length) { if (frame) toast('No match yet. Hold the card in the frame a moment longer.'); return setMode('scan'); }
+  if (frame) $('scan-img').src = frame.toDataURL('image/jpeg', 0.85);
+  $('scan-view').classList.remove('hidden'); $('scan-name').value = ''; $('scan-num').value = '';
+  $('scan-status').textContent = sure ? `✅ Found it: ${hits[0].card.name}${hits[0].collId ? ' (yours)' : ''}. It's first below. Tap it to add (lookalikes and other printings follow).`
+    : 'Closest cards first. Tap the right one to add it, or type the name or number above and tap Look up.';
+  $('results').innerHTML = '';
+  pending = { items: hits, shown: 0, make: async h => h.card };
+  await loadBatch(false);
 }
 async function scanLookup(auto) {
   const status = m => { $('scan-status').textContent = m; };
