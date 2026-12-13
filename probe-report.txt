@@ -3,9 +3,9 @@ ok
 
 ===== sample
 binder layout 4x3
-results after 37.3s from opening the camera
-review: 9 cards found · 8 to check (tap them) · 4 new to your collection
-Matched in 36.1 s after you tapped Match · 147 collection cards ready-made · pockets 32.2 s on the processor · all cards 1.1 s · matcher loaded in 4.4 s
+results after 26.9s from opening the camera
+review: 9 cards found · 9 to check (tap them) · 9 new to your collection
+Matched in 25.8 s after you tapped Match · 147 collection cards ready-made · pockets 24.2 s on the processor · all cards 0.9 s · matcher loaded in 2.4 s
 alts: 1: Moltres & Zapdos & Articuno GX 44/68 86.5 | Yveltal ex 053/088 86.1 | Xerneas ex 179 86
 2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 89.2Y | Moltres & Zapdos & Articuno GX 44/68 87.9 | Arceus V - 122/172 (Metal Card) 122/172 87.5
 3: Treasure Energy 165/203 79 | Raikou & Suicune Legend 067/080 78.6 | Moltres & Zapdos & Articuno GX (Secret) 69/68 78.3Y
@@ -18,27 +18,27 @@ alts: 1: Moltres & Zapdos & Articuno GX 44/68 86.5 | Yveltal ex 053/088 86.1 | X
 10: Unfezant (81 Delta) 81/108 86.4 | Manectric 089/084 85.6 | Talonflame 111/145 85.2
 11: Team Rocket's Moltres ex 229/182 87.3 | Moltres - 014/094 (Cosmos Holo) 014/094 87 | Moltres 014/094 86.9
 12: Pidgeot EX (Full Art) 104/108 83.7 | Arceus V - 122/172 (Metal Card) 122/172 82.7 | Ho-Oh EX (Full Art) 121/122 82.6Y
-pockets: 1: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
-2: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 89% check (yours)
+pockets: 1: Darkrai EX (Full Art) [XY - BREAKpoint 118/122] 86% check (NEW)
+2: Kyurem EX (86 Full Art) [XY - Ancient Origins 86/98] 86% check (NEW)
 3: Treasure Energy [SWSH07: Evolving Skies 165/203] 79% check (NEW)
-4: Miraidon [SV05: Temporal Forces 121/162] 87% check (NEW)
-5: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 86% check (yours)
+4: Black Kyurem EX (145 Full Art) [Boundaries Crossed 145/149] 86% check (NEW)
+5: Flygon ex [SV08: Surging Sparks 222/191] 86% check (NEW)
 6: empty
 7: empty
 8: empty
-9: Articuno [SV09: Journey Together 161/159] 84% sure (yours)
+9: Articuno [Generations 25/83] 77% check (NEW)
 10: Unfezant (81 Delta) [XY - Roaring Skies 81/108] 86% check (NEW)
 11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
-12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 83% check (yours)
+12: Pidgeot EX (Full Art) [XY - Evolutions 104/108] 84% check (NEW)
 errors: []
 
 
 ===== live
 binder layout 4x3
-captured by itself after 1.4s; camera off: True
-results after 36.4s from opening the camera
-review: 9 cards found · 9 to check (tap them) · 3 new to your collection
-Matched in 33.8 s after you tapped Match · 147 collection cards ready-made · pockets 31.2 s on the processor · all cards 1.4 s · matcher loaded in 4.3 s
+captured by itself after 1.3s; camera off: True
+results after 27.1s from opening the camera
+review: 9 cards found · 9 to check (tap them) · 9 new to your collection
+Matched in 25 s after you tapped Match · 147 collection cards ready-made · pockets 24.2 s on the processor · all cards 0.8 s · matcher loaded in 2.6 s
 alts: 1: Miraidon ex 028 86.9 | Reshiram V 024/195 86.1 | Yveltal ex 053/088 86.1
 2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 87.4Y | Moltres & Zapdos & Articuno GX 44/68 86.7 | Gouging Fire ex 038/162 85.6
 3: Legendary Pyroduct - 094/103 (Left) 094/103 80 | Beast Energy Prism Star 117/131 79.9 | Treasure Energy 165/203 79.3
@@ -52,17 +52,17 @@ alts: 1: Miraidon ex 028 86.9 | Reshiram V 024/195 86.1 | Yveltal ex 053/088 86.
 11: Team Rocket's Moltres ex 229/182 87.2 | Legendary Pyroduct - 094/103 (Left) 094/103 86.4 | Heatmor 026/202 85.3
 12: Pidgeot EX (Full Art) 104/108 84.9 | Arceus V - 122/172 (Metal Card) 122/172 84.6 | Ho-Oh EX (Full Art) 121/122 84Y
 pockets: 1: Miraidon ex [SV: Scarlet & Violet Promo Cards 028] 87% check (NEW)
-2: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 85% check (yours)
-3: Legendary Pyroduct - 094/103 (Left) [ME06: Delta Reign 094/103] 80% check (NEW)
-4: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
-5: Zamazenta V [SWSH: Crown Zenith 098/159] 85% check (yours)
+2: Kyurem EX (86 Full Art) [XY - Ancient Origins 86/98] 86% check (NEW)
+3: Raikou & Suicune Legend [L2: Revival Legends 067/080] 79% check (NEW)
+4: Thundurus EX (98 Full Art) [XY - Roaring Skies 98/108] 87% check (NEW)
+5: M Manectric EX - 24a/119 [Alternate Art Promos 024a/119] 87% check (NEW)
 6: empty
 7: empty
 8: empty
-9: Articuno [SV09: Journey Together 161/159] 81% check (yours)
-10: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
+9: Articuno [Generations 25/83] 80% check (NEW)
+10: Unfezant (81 Delta) [XY - Roaring Skies 81/108] 87% check (NEW)
 11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
-12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 84% check (yours)
+12: Pidgeot EX (Full Art) [XY - Evolutions 104/108] 85% check (NEW)
 errors: []
 
 
