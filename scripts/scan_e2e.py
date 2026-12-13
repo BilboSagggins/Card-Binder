@@ -1,5 +1,5 @@
 import asyncio, json, time, subprocess, urllib.request, io
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageFilter, ImageEnhance, ImageDraw
 from playwright.async_api import async_playwright
 # the live card scanner with a fake camera "filming" one card held in the frame (portrait 1440 x 1920, like a phone)
 P = json.load(open('site/prices/pokemon.json'))['p']
@@ -21,7 +21,12 @@ def make_cam(pid, i):
     if w > VW * 0.8: w = VW * 0.8; h = w * 88 / 63
     # a little smaller than the frame and slightly soft, like a real phone picture of a card on a table
     s = 0.94; cw, ch = int(w * s), int(h * s)
-    frame = Image.new('RGB', (VW, VH), (38, 34, 30)); frame.paste(im.resize((cw, ch)), ((VW - cw) // 2, (VH - ch) // 2))
+    card = im.resize((cw, ch)); card = ImageEnhance.Contrast(card).enhance(0.8); card = ImageEnhance.Brightness(card).enhance(0.9)
+    glare = Image.new('L', card.size, 0); ImageDraw.Draw(glare).ellipse((cw * .15, ch * .05, cw * .7, ch * .35), fill=110); glare = glare.filter(ImageFilter.GaussianBlur(60))
+    card = Image.composite(Image.new('RGB', card.size, (255, 255, 255)), card, glare)
+    frame = Image.new('RGB', (VW, VH), (38, 34, 30)); frame.paste(card, ((VW - cw) // 2 + 25, (VH - ch) // 2 - 20))
+    frame = frame.rotate(3, resample=Image.BICUBIC, fillcolor=(38, 34, 30)).filter(ImageFilter.GaussianBlur(2))
+    b = io.BytesIO(); frame.save(b, 'JPEG', quality=55); frame = Image.open(b).convert('RGB')
     frame.save(f'scan-frame-{i}.jpg', quality=80)
     Y = frame.convert('YCbCr'); yy, cb, cr = Y.split(); cb = cb.resize((VW // 2, VH // 2)); cr = cr.resize((VW // 2, VH // 2))
     with open(f'/tmp/card{i}.y4m', 'wb') as f:
@@ -38,7 +43,7 @@ async def one(p, i, pid, nm, num):
     await pg.evaluate("openSearch(0, 0); setMode('scan')"); await pg.wait_for_timeout(400)
     t0 = time.time(); await pg.evaluate("scLiveStart()")
     seen = []
-    for _ in range(300):
+    for _ in range(400):
         await pg.wait_for_timeout(300)
         t = await pg.evaluate("document.getElementById('scan-live').hidden ? 'DONE' : document.getElementById('scan-live-t').textContent")
         if not seen or seen[-1] != t: seen.append(t)
@@ -51,7 +56,7 @@ async def one(p, i, pid, nm, num):
     top = await pg.evaluate("[...document.querySelectorAll('#results > *')].slice(0, 3).map(e => e.innerText.replace(/\\s+/g, ' ').slice(0, 90))")
     print(f'--- {nm} {num}: {took:.1f}s | status: {await pg.evaluate("document.getElementById(\'scan-status\').textContent")}')
     print('   steps:', seen[:12]); print('   top results:', top)
-    print('   camera off:', await pg.evaluate("!SCL.stream"), '| errors:', [l for l in logs if 'rror' in l][:4])
+    print('   log:', [l for l in logs if l.startswith('scan live')][:6]); print('   camera off:', await pg.evaluate("!SCL.stream"), '| errors:', [l for l in logs if 'rror' in l][:4])
     if i == 0: await pg.screenshot(path='scan-results.png')
     await pg.evaluate("closeSearch()"); print('   closed ok, camera off:', await pg.evaluate("!SCL.stream"))
     await b.close()
