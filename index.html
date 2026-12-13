@@ -5158,7 +5158,7 @@ async function phMatch() {
     console.log('Photo page timing', PH.timing);
     phMsg('Looking among all cards too…', 98);
     const t3 = performance.now(), game = S.game;
-    PH.pick = await Promise.all(pe.map(async (v, i) => {
+    const per = await Promise.all(pe.map(async (v, i) => {
       const e = v.card, style = await phStyle(e);
       const mine = PH.cands.map((x, j) => ({ ...x, score: PH.embs[j] ? phDot(e, PH.embs[j]) - (style[(phEmbList(x.card) || [])[0]] || 0) : -9 })).filter(x => x.score > -9).sort((a, b) => b.score - a.score);
       const empty = phDot(v.full, PH_EMPTY_TXT) > phDot(v.full, PH_CARD_TXT);     // judged on the whole pocket
@@ -5167,14 +5167,9 @@ async function phMatch() {
       const others = empty ? [] : (await phAllCands(e, game, 40, style).catch(() => [])).filter(x => !own.has(phCardKey(x.card)));
       const scored = [...mine, ...others].sort((a, b) => b.score - a.score);
       PH.cells[i].emb = e; PH.cells[i].alts = scored.slice(0, 8);
-      if (empty || !scored.length) return { empty: true, sure: !!empty };
-      // your own card wins a near tie (a page of your binder is mostly your collection)
-      let top = scored[0];
-      if (!top.collId && mine[0] && mine[0].score >= top.score - PH_OWN_EDGE) top = mine[0];
-      const next = scored.find(x => x !== top), gap = next ? top.score - next.score : 1;
-      // a card that isn't yours is always one to check: among every card, near-identical printings and lookalikes are close
-      return { card: top.card, collId: top.collId, score: top.score, sure: !!top.collId && gap >= PH_SURE_GAP && top.score >= PH_SURE_MIN };
+      return { empty: empty || !scored.length, mine, scored };
     }));
+    PH.pick = phAssign(per);
     PH.timing.allCards = phSecs(performance.now() - t3);
     phStep('review'); phRenderReview();
   } catch (e) {
@@ -5185,6 +5180,29 @@ async function phMatch() {
 // "Check" unless the best match clearly beats the next one (printings of the same card are close, so those get checked)
 // a card you don't own replaces your own closest card only when it's clearly closer (tested on the Sky Legends page)
 const PH_SURE_GAP = 0.02, PH_SURE_MIN = 0.7, PH_OWN_EDGE = 0.02;
+/* The whole page together: each card you own is used for at most as many pockets as you have copies (one, usually). Pockets are
+   settled best match first, so a card that looks like several pockets (one lookalike winning again and again) keeps only the pocket
+   it fits best, and the others go to their next closest card. A pocket that lost its first choice this way is always one to check. */
+function phAssign(per) {
+  const items = (COLLECTIONS[collKey()] || {}).items || {}, left = {};
+  const room = x => !x.collId || (left[x.collId] ?? Math.max(1, +(items[x.collId] || {}).qty || 1)) > 0;
+  const out = new Array(per.length);
+  const order = per.map((p, i) => i).filter(i => !per[i].empty).sort((a, b) => per[b].scored[0].score - per[a].scored[0].score);
+  per.forEach((p, i) => { if (p.empty) out[i] = { empty: true, sure: true }; });
+  for (const i of order) {
+    const { scored, mine } = per[i], avail = scored.filter(room), myAvail = mine.filter(room);
+    if (!avail.length) { out[i] = { empty: false, card: scored[0].card, collId: null, score: scored[0].score, sure: false }; continue; }
+    // your own card wins a near tie (a page of your binder is mostly your collection)
+    let top = avail[0];
+    if (!top.collId && myAvail[0] && myAvail[0].score >= top.score - PH_OWN_EDGE) top = myAvail[0];
+    if (top.collId) left[top.collId] = (left[top.collId] ?? Math.max(1, +(items[top.collId] || {}).qty || 1)) - 1;
+    const next = scored.find(x => x !== top && phCardKey(x.card) !== phCardKey(top.card)), gap = next ? top.score - next.score : 1;
+    const bumped = phCardKey(avail[0].card) !== phCardKey(scored[0].card);
+    // a card that isn't yours is always one to check: among every card, near-identical printings and lookalikes are close
+    out[i] = { card: top.card, collId: top.collId, score: top.score, sure: !bumped && !!top.collId && gap >= PH_SURE_GAP && top.score >= PH_SURE_MIN };
+  }
+  return out;
+}
 function phRenderReview() {
   const g = $('ph-grid'); g.style.gridTemplateColumns = `repeat(${PH.cols}, minmax(0, 1fr))`;
   g.innerHTML = PH.pick.map((p, i) => `<button type="button" class="ph-cell${p.empty ? ' empty' : p.sure ? '' : ' check'}" data-i="${i}">
