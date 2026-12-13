@@ -1,25 +1,47 @@
 ok
 
-2
+5
 
+===== scripts/scan_e2e.py
 cards [('517045', 'Charizard ex', '199/165'), ('590027', 'Pikachu ex', '238/191'), ('610516', 'Umbreon ex', '161/131')]
-Charizard ex: not done after 96s; using Show matches
---- Charizard ex 199/165: 95.7s | status: Couldn't read enough of the card. Type its name or number above and tap Look up, or try another photo.
-   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 4)', 'Hold still…', '🔎 Reading the card… (look 5)', 'Keep the whole card in the frame, number at the bottom clear…', '🔎 Reading the card… (look 6)']
-   top results: ['No matching cards yet.']
+--- Charizard ex 199/165: 7.4s | status: ✅ Found it: Charizard ex (yours). It's first below. Tap it to add (lookalikes and other printings follow).
+   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 0 MB', '🔎 Matching the card…', 'DONE']
+   top results: ['Charizard ex SV: Scarlet & Violet 151 · 199/165 $298.87 ➕ Pick (OWNED)', 'Charizard ex SV: Scarlet & Violet 151 · 183/165 $29.72 ➕ Pick (OWNED)', 'Charizard ex JP SV2a: Pokemon Card 151 · 201/165 $328.47 ➕ Pick (OWNED)']
+   log: ['scan live 1 Charizard ex 199/165 0.896 gap 0.058']
    camera off: True | errors: []
    closed ok, camera off: True
-Pikachu ex: not done after 94s; using Show matches
---- Pikachu ex 238/191: 94.4s | status: Best 30 matches — tap the right card to add it. Not right? Fix the name or number and tap Look up.
-   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 4)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 5)', 'Maybe SP Energy… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 6)']
-   top results: ['SP Energy JP Garchomp vs Charizard SP Deck Kit (Charizard) · 016/016 $2.49 ➕ Pick (OWNED)', 'SP Energy JP Infernape vs Gallade SP Deck Kit (Infernape) · 018/018 $2.10 ➕ Pick (OWNED)', 'SP Energy JP Pt2: Bonds to the End of Time · 085/090 $0.49 ➕ Pick (OWNED)']
-   camera off: True | errors: ['Error in boxClipToRectangle: box outside rectangle', 'Error in pixScanForForeground: invalid box', 'Error in boxClipToRectangle: box outside rectangle', 'Error in pixScanForForeground: invalid box']
-   closed ok, camera off: True
-Umbreon ex: not done after 95s; using Show matches
---- Umbreon ex 161/131: 94.6s | status: Best 12 matches — tap the right card to add it. Not right? Fix the name or number and tap Look up.
-   steps: ['Hold still…', '⏳ Getting the card reader ready (first time only)…', 'Hold still…', '🔎 Reading the card… (look 2)', 'Hold still…', '🔎 Reading the card… (look 3)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 4)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 5)', 'Maybe Maxie… tilt away from glare so the number at the bottom shows', '🔎 Reading the card… (look 6)']
-   top results: ['Maxie JP Magma VS Aqua: Two Ambitions · 074/080 $5.25 ➕ Pick (OWNED)', 'Maxie - 2004 (Tsuguyoshi Yamato) World Championship Decks · 73/95 $1.00 ➕ Pick (OWNED)', 'Maxie EX Team Magma vs Team Aqua · 73/95 $5.59 ➕ Pick (OWNED)']
+--- Pikachu ex 238/191: 11.6s | status: ✅ Found it: Pikachu ex. It's first below. Tap it to add (lookalikes and other printings follow).
+   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 0 MB', '🔎 Matching the card…', 'Looks like Pikachu ex… hold still, away from glare', 'Hold still…', 'Looks like Pikachu ex… hold still, away from glare', 'DONE']
+   top results: ['Pikachu ex SV08: Surging Sparks · 238/191 $210.39 ➕ Pick (OWNED)', 'Pikachu ex SV08: Surging Sparks · 057/191 $5.04 ➕ Pick (OWNED)', 'Pikachu ex Prize Pack Series Cards · 057/191 $25.11 ➕ Pick (OWNED)']
+   log: ['scan live 1 Pikachu ex 238/191 0.918 gap 0.004', 'scan live 2 Pikachu ex 238/191 0.918 gap 0.004', 'scan live 3 Pikachu ex 238/191 0.918 gap 0.004']
    camera off: True | errors: []
    closed ok, camera off: True
+--- Umbreon ex 161/131: 6.8s | status: ✅ Found it: Umbreon ex. It's first below. Tap it to add (lookalikes and other printings follow).
+   steps: ['Hold still…', '⏳ Getting the picture matcher ready (first time only): 0 of 165 MB', '🔎 Matching the card…', 'DONE']
+   top results: ['Umbreon ex SV: Prismatic Evolutions · 161/131 $1017.85 ➕ Pick (OWNED)', 'Umbreon ex CN CSV9.5: Terastal Gathering · 239/208 $176.84 ➕ Pick (OWNED)', 'Shadow Rider Calyrex V (Full Art) SWSH06: Chilling Reign · 171/198 $5.28 ➕ Pick (OWNED)']
+   log: ['scan live 1 Umbreon ex 161/131 0.916 gap 0.051']
+   camera off: True | errors: []
+   closed ok, camera off: True
+
+
+===== scripts/live_e2e.py
+binder layout 4x3
+captured by itself after 1.4s; camera off: True
+results after 28.2s from opening the camera
+review: 9 cards found · 9 to check (tap them) · 3 new to your collection
+Matched in 26.3 s after you tapped Match · 147 collection cards ready-made · pockets 24.4 s on the processor · all cards 0.7 s · matcher loaded in 3.6 s
+pockets: 1: Miraidon ex [SV: Scarlet & Violet Promo Cards 028] 87% check (NEW)
+2: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 85% check (yours)
+3: Legendary Pyroduct - 094/103 (Left) [ME06: Delta Reign 094/103] 80% check (NEW)
+4: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
+5: Zamazenta V [SWSH: Crown Zenith 098/159] 85% check (yours)
+6: empty
+7: empty
+8: empty
+9: Articuno [SV09: Journey Together 161/159] 81% check (yours)
+10: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
+11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
+12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 84% check (yours)
+errors: []
 
 
