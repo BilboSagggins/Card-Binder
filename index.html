@@ -1182,6 +1182,16 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.rc-why { margin: -.35rem .2rem .7rem; font: 600 .68rem/1.4 Inter, system-ui, sans-serif; color: var(--mut); }
+.rc-card { width: 7rem; }
+.rc-card .hm-ci { box-shadow: 0 8px 20px rgba(124,107,255,.18), 0 0 0 1px rgba(179,168,255,.18); }
+.rc-r { display: block; margin-top: .15rem; font: 700 .58rem/1.25 Inter, system-ui, sans-serif; color: var(--ac-l); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rc-sheet { text-align: center; }
+.rc-big { display: block; width: min(13rem, 60vw); aspect-ratio: 2.5 / 3.5; object-fit: cover; margin: .2rem auto .9rem; border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.55); background: var(--s2); }
+.rc-price { margin: .5rem 0 .3rem; font: 800 1.35rem/1 Sora, Inter, system-ui, sans-serif; color: var(--own); }
+.rc-price small { font: 600 .66rem Inter, system-ui, sans-serif; color: var(--mut); }
+.rc-list { list-style: none; margin: .6rem 0 .9rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.rc-list li { padding: .35rem .65rem; border-radius: 99px; background: rgba(124,107,255,.14); border: 1px solid rgba(124,107,255,.3); color: #ddd8ff; font: 700 .66rem/1.2 Inter, system-ui, sans-serif; }
 .lock-note { display: table !important; margin: 0 auto .55rem !important; padding: .35rem .75rem !important; border-radius: 99px !important; background: rgba(251,191,36,.1) !important; border: 1px solid rgba(251,191,36,.3) !important; color: #fcd34d !important; font: 700 .64rem/1.2 Inter, system-ui, sans-serif !important; }
 .lock-note[hidden] { display: none !important; }
 .tabbar .nw-alert { font-size: .5rem !important; padding: .14rem .3rem !important; top: .18rem !important; right: calc(50% - 1.55rem) !important; box-shadow: 0 0 0 2px rgba(17,20,31,.9); }
@@ -4360,6 +4370,7 @@ async function renderHome() {
       ${act('openTradePage()', '⚖️', 'Trade')}
       ${act('openShareSheet()', '🔗', 'Share', !mine)}
     </section>
+    <section class="hm-sec" id="hm-rec" hidden></section>
     <section class="hm-sec" id="hm-movers" hidden></section>
     ${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
       <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}
@@ -4373,7 +4384,130 @@ async function renderHome() {
     <section class="hm-sec" id="hm-news" hidden></section>
     <p class="hm-foot">Prices are TCGplayer market prices, updated daily. Changes compare each card you own with its price 1, 7 and 30 days ago.</p>`;
   hmMoves(owned, total);
+  hmRecs(owned, need);
   hmNews();
+}
+/* ===== For you: cards like the ones you collect, that you don't have yet =====
+   A taste profile from every card in this binder (owned, and Need cards count a little more since you want them): the Pokémon
+   (found by name against the Pokédex, so "Team Rocket's Mewtwo ex" and "Moltres & Zapdos & Articuno GX" count their Pokémon),
+   the trainer whose card it is ("Misty's Psyduck"), the rarity, the set's era and the price range you usually collect in.
+   Every card in the daily price list that you don't have is scored against that, with a bonus for new sets and for cards
+   rising this week; at most two per Pokémon and three per set, so the list stays varied. Each pick says why it was chosen. */
+const RC = { off: 0, ranked: null, key: '', prof: null };
+let RC_DEX = null;
+function rcSpecies(name) {
+  if (S.game === 'onepiece') return [String(name || '').replace(/\s+-\s+.*$/, '').replace(/\s*\([^)]*\)/g, '').trim()].filter(Boolean);
+  if (!RC_DEX) { RC_DEX = new Map(); DEX.forEach(n => { const k = n.replace(/-/g, ' '); RC_DEX.set(k, k.replace(/\b\w/g, c => c.toUpperCase())); }); RC_DEX.set('nidoran', 'Nidoran'); }
+  const w = genNorm(name).trim().split(' '), out = [];
+  for (let i = 0; i < w.length; i++) for (const len of [3, 2, 1]) { const sp = RC_DEX.get(w.slice(i, i + len).join(' ')); if (sp) { if (!out.includes(sp)) out.push(sp); i += len - 1; break; } }
+  return out;
+}
+const rcTrainer = name => { const m = String(name || '').match(/^(.+?)['’]s\s/); return m ? m[1].trim() : ''; };
+const RC_SKIP = /^(Common|Uncommon|Code Card|None|—)$/i;
+function rcHidden() { try { return new Set(JSON.parse(localStorage.getItem('cardBinder.rcHide.' + currentUser) || '[]')); } catch (e) { return new Set(); } }
+function rcHide(pid) { try { const h = [...rcHidden(), String(pid)].slice(-400); localStorage.setItem('cardBinder.rcHide.' + currentUser, JSON.stringify(h)); } catch (e) {} RC.ranked = null; }
+async function hmRecs(owned, need) {
+  const sec = $('hm-rec'); if (!sec) return;
+  const lists = S.game === 'onepiece' ? ['onepiece'] : ['pokemon'].concat([...owned, ...need].filter(x => x.c.lang === 'ja').length >= 5 ? ['pokemon-jp'] : []);
+  const key = currentUser + '|' + lists + '|' + [...owned, ...need].length;
+  if (!RC.ranked || RC.key !== key) {
+    const got = {}; await Promise.all(lists.map(async l => { got[l] = { L: await loadTcgList(l).catch(() => null), m: await loadMoves(l).catch(() => null) }; }));
+    if ($('home-page').hidden) return;
+    RC.ranked = rcRank([...owned.map(x => ({ ...x, w: 1 })), ...need.map(x => ({ ...x, w: 1.3 }))], got); RC.key = key; RC.off = 0;
+  }
+  if (!RC.ranked.length) { sec.hidden = true; return; }
+  rcPaint();
+}
+function rcRank(mine, got) {
+  const sp = {}, tr = {}, rar = {}, sets = {}, yrs = {}, prices = [], have = new Set(), haveNN = new Set();
+  const setInfo = {}; Object.values(got).forEach(g => { const L = g.L; if (!L) return; (L.sets || []).forEach(x => { setInfo[x[0]] = { name: x[1], date: x[2] }; }); });
+  mine.forEach(({ c, w }) => {
+    const pid = hmPid(c); if (pid) have.add(String(pid));
+    haveNN.add((String(c.name || '').replace(/\s+-\s+.*$/, '') + '|' + c.number).toLowerCase());
+    const ss = rcSpecies(c.name); ss.forEach(x => { sp[x] = (sp[x] || 0) + w / ss.length; });
+    const t = rcTrainer(c.name); if (t) tr[t] = (tr[t] || 0) + w;
+    if (c.rarity && !RC_SKIP.test(c.rarity)) rar[c.rarity] = (rar[c.rarity] || 0) + w;
+    if (c.set) sets[c.set] = (sets[c.set] || 0) + w;
+    const e = pid && Object.values(got).map(g => g.L && g.L.p && g.L.p[pid]).find(Boolean), si = e && setInfo[e[3]];
+    if (si && si.date) { const y = +si.date.slice(0, 4); yrs[y] = (yrs[y] || 0) + w; }
+    if (c.status !== 'needed' && +c.price > 0) prices.push(+c.price);
+  });
+  prices.sort((a, b) => a - b);
+  const q = f => prices.length ? prices[Math.min(prices.length - 1, Math.floor(f * prices.length))] : 0;
+  const lo = Math.max(2, q(0.2) * 0.5), hi = Math.max(40, q(0.9) * 1.6);
+  const mx = o => Math.max(1e-9, ...Object.values(o)), mSp = mx(sp), mTr = mx(tr), mRar = mx(rar), mYr = mx(yrs);
+  RC.prof = { sp: Object.entries(sp).sort((a, b) => b[1] - a[1]), tr: Object.entries(tr).sort((a, b) => b[1] - a[1]), rar: Object.entries(rar).sort((a, b) => b[1] - a[1]), lo, hi };
+  const hidden = rcHidden(), now = Date.now(), out = [];
+  Object.entries(got).forEach(([list, g]) => {
+    const L = g.L; if (!L || !L.p) return; const mv = g.m && g.m.p;
+    for (const pid in L.p) {
+      const e = L.p[pid], price = e[0]; if (!(price >= lo && price <= hi) || have.has(pid) || hidden.has(pid)) continue;
+      if (RC_SKIP.test(e[4] || '') && !(rar[e[4]] > 2)) continue;
+      if (/code card|jumbo|oversized/i.test(e[1])) continue;
+      const ss = rcSpecies(e[1]), t = rcTrainer(e[1]);
+      const fs = ss.reduce((a, x) => Math.max(a, (sp[x] || 0) / mSp), 0), ft = t && tr[t] ? tr[t] / mTr : 0;
+      if (!fs && !ft) continue;   // only cards tied to something you collect
+      if (haveNN.has((String(e[1]).replace(/\s+-\s+.*$/, '') + '|' + e[2]).toLowerCase())) continue;
+      const fr = e[4] && rar[e[4]] ? rar[e[4]] / mRar : 0, si = setInfo[e[3]] || {}, yr = si.date ? +si.date.slice(0, 4) : 0, fy = yr && yrs[yr] ? yrs[yr] / mYr : 0;
+      const age = si.date ? (now - Date.parse(si.date)) / 864e5 : 9999, fresh = age >= 0 && age <= 150;
+      const old7 = mv && mv[pid] && mv[pid][1], rise = old7 ? (price - old7) / old7 : 0;
+      const score = 3 * fs + 1.3 * ft + 1.4 * fr + 0.45 * fy + (fresh ? 0.7 : 0) + (rise >= 0.08 ? 0.5 : 0) + Math.log10(price + 1) * 0.25;
+      const why = [];
+      const top = ss.filter(x => sp[x]).sort((a, b) => sp[b] - sp[a])[0];
+      if (top) why.push(`You have ${Math.round(sp[top])} ${top}`);
+      if (ft) why.push(`You collect ${t}'s cards`);
+      if (fresh) why.push(`New · ${si.name || ''}`);
+      if (rise >= 0.08) why.push(`▲ ${Math.round(rise * 100)}% this week`);
+      if (fr >= 0.35) why.push(`${e[4]}, like ${Math.round(rar[e[4]])} of yours`);
+      out.push({ pid, list, e, score, why, sps: ss, set: si.name || '', date: si.date || '' });
+    }
+  });
+  out.sort((a, b) => b.score - a.score);
+  const perSp = {}, perSet = {}, pick = [];
+  for (const r of out) {
+    const k = r.sps[0] || r.e[1], st = r.e[3];
+    if ((perSp[k] || 0) >= 2 || (perSet[st] || 0) >= 3) continue;
+    perSp[k] = (perSp[k] || 0) + 1; perSet[st] = (perSet[st] || 0) + 1; pick.push(r);
+    if (pick.length >= 60) break;
+  }
+  return pick;
+}
+function rcPaint() {
+  const sec = $('hm-rec'), R = RC.ranked, n = 8; if (!sec || !R) return;
+  if (RC.off >= R.length) RC.off = 0;
+  const show = R.slice(RC.off, RC.off + n), P = RC.prof || { sp: [], tr: [], rar: [] };
+  const likes = [...P.sp.slice(0, 2).map(([k]) => k), ...P.tr.slice(0, 1).map(([k]) => k + "'s cards"), ...P.rar.slice(0, 1).map(([k]) => k + 's')].filter(Boolean);
+  sec.hidden = false;
+  sec.innerHTML = `<div class="hm-h"><h3>✨ For you</h3>${R.length > n ? `<button type="button" class="hm-link" onclick="RC.off += ${n}; rcPaint()">More ideas ↻</button>` : ''}</div>
+    <p class="rc-why">${likes.length ? `Because you collect ${esc(likes.slice(0, -1).join(', '))}${likes.length > 1 ? ' and ' : ''}${esc(likes.at(-1))}` : 'Picked from what is in your binder'}</p>
+    <div class="hm-row">${show.map((r, k) => `<button type="button" class="hm-card rc-card" onclick="rcOpen(${RC.off + k})"><span class="hm-ci"><img src="${tcgImg(r.pid, true)}" alt="" loading="lazy"></span>
+      <b>${esc(r.e[1].replace(/\s+-\s+.*$/, ''))}</b><i>${fmt(r.e[0])}</i><small class="rc-r">${esc(r.why[0] || '')}</small></button>`).join('')}</div>`;
+}
+function rcOpen(k) {
+  const r = RC.ranked && RC.ranked[k]; if (!r) return;
+  const e = r.e, mine = !peerUser;
+  sheet(`<div class="rc-sheet"><img class="rc-big" src="${tcgImg(r.pid)}" alt="">
+    <h2 id="lb-sheet-title">${esc(e[1])}</h2>
+    <p class="sub">${esc(r.set)}${e[2] ? ' · ' + esc(e[2]) : ''}${e[4] ? ' · ' + esc(e[4]) : ''}</p>
+    <p class="rc-price">${fmt(e[0])} <small>TCGplayer market</small></p>
+    <ul class="rc-list">${r.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+    <div class="lb-row" style="flex-wrap:wrap">
+      ${mine ? `<button type="button" class="lb-btn primary" id="rc-add">＋ Add to Need list</button>` : ''}
+      <a class="lb-btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.tcgplayer.com/product/${r.pid}">TCGplayer ↗</a>
+      <button type="button" class="lb-btn quiet" id="rc-hide">Not for me</button>
+    </div></div>`);
+  $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
+  $('rc-hide').onclick = () => { rcHide(r.pid); closeSheet(); RC.ranked.splice(k, 1); rcPaint(); toast('Got it, it won\'t be suggested again'); };
+  if ($('rc-add')) $('rc-add').onclick = () => {
+    const L = { p: { [r.pid]: e }, groups: { [e[3]]: r.set } }, card = cardFromTcg(r.pid, S.game === 'onepiece' ? 'onepiece' : 'pokemon', L);
+    if (r.list === 'pokemon-jp') card.lang = 'ja';
+    const pages = getPagesArray(), n = cap(); let at = null;
+    for (let p = 0; p < pages.length && !at; p++) { if (pages[p].locked) continue; const i = pages[p].cards.findIndex(c => !c); if (i >= 0) at = [p, i]; }
+    if (!at) { pages.push({ title: `Page ${pages.length + 1}`, cards: Array(n).fill(null) }); at = [pages.length - 1, 0]; }
+    pages[at[0]].cards[at[1]] = { ...card, status: 'needed' };
+    saveActivePages(pages); render(); closeSheet();
+    RC.ranked.splice(k, 1); RC.key = ''; toast(`${e[1]} is on your Need list · page ${at[0] + 1}`);
+  };
 }
 const hmSparkSlot = () => '<span id="hm-spark"></span>';
 function hmOpen(p, s) { closeHome(); paintTabs(); S.cur = p; render(); openInspect(p, s); }
