@@ -4404,6 +4404,7 @@ function rcSpecies(name) {
 }
 const rcTrainer = name => { const m = String(name || '').match(/^(.+?)['’]s\s/); return m ? m[1].trim() : ''; };
 const RC_SKIP = /^(Common|Uncommon|Code Card|None|—)$/i;
+const RC_GROUP = /miscellaneous|promo|blister|exclusive|prize pack|league|championship|trainer kit|deck|collection|box|pop series|mcdonald|trick or trade/i;
 function rcHidden() { try { return new Set(JSON.parse(localStorage.getItem('cardBinder.rcHide.' + currentUser) || '[]')); } catch (e) { return new Set(); } }
 function rcHide(pid) { try { const h = [...rcHidden(), String(pid)].slice(-400); localStorage.setItem('cardBinder.rcHide.' + currentUser, JSON.stringify(h)); } catch (e) {} RC.ranked = null; }
 async function hmRecs(owned, need) {
@@ -4445,20 +4446,22 @@ function rcRank(mine, got) {
       if (RC_SKIP.test(e[4] || '') && !(rar[e[4]] > 2)) continue;
       if (/code card|jumbo|oversized/i.test(e[1])) continue;
       const ss = rcSpecies(e[1]), t = rcTrainer(e[1]);
-      const fs = ss.reduce((a, x) => Math.max(a, (sp[x] || 0) / mSp), 0), ft = t && tr[t] ? tr[t] / mTr : 0;
+      const fs = ss.reduce((a, x) => Math.max(a, (sp[x] || 0) >= 2 ? sp[x] / mSp : 0), 0), ft = t && tr[t] >= 2 ? tr[t] / mTr : 0;   // something you have at least two of
       if (!fs && !ft) continue;   // only cards tied to something you collect
       if (haveNN.has((String(e[1]).replace(/\s+-\s+.*$/, '') + '|' + e[2]).toLowerCase())) continue;
-      const fr = e[4] && rar[e[4]] ? rar[e[4]] / mRar : 0, si = setInfo[e[3]] || {}, yr = si.date ? +si.date.slice(0, 4) : 0, fy = yr && yrs[yr] ? yrs[yr] / mYr : 0;
-      const age = si.date ? (now - Date.parse(si.date)) / 864e5 : 9999, fresh = age >= 0 && age <= 150;
+      const fr = e[4] && rar[e[4]] ? rar[e[4]] / mRar * (/promo/i.test(e[4]) ? 0.35 : 1) : 0, si = setInfo[e[3]] || {}, yr = si.date ? +si.date.slice(0, 4) : 0, fy = yr && yrs[yr] ? yrs[yr] / mYr : 0;
+      // a new expansion (catch-all groups like "Miscellaneous Cards & Products" or promo lines carry odd dates)
+      const age = si.date ? (now - Date.parse(si.date)) / 864e5 : 9999, fresh = age >= 0 && age <= 150 && !RC_GROUP.test(si.name || '');
+      const odd = /\[(staff|w stamped)|prerelease|championship|stamped|jumbo|\(error\)/i.test(e[1]) ? 0.9 : 0;
       const old7 = mv && mv[pid] && mv[pid][1], rise = old7 ? (price - old7) / old7 : 0;
-      const score = 3 * fs + 1.3 * ft + 1.4 * fr + 0.45 * fy + (fresh ? 0.7 : 0) + (rise >= 0.08 ? 0.5 : 0) + Math.log10(price + 1) * 0.25;
+      const score = 3 * fs + 1.3 * ft + 1.4 * fr + 0.45 * fy + (fresh ? 0.7 : 0) + (rise >= 0.08 ? 0.5 : 0) + Math.log10(price + 1) * 0.25 - odd;
       const why = [];
       const top = ss.filter(x => sp[x]).sort((a, b) => sp[b] - sp[a])[0];
       if (top) why.push(`You have ${Math.round(sp[top])} ${top}`);
       if (ft) why.push(`You collect ${t}'s cards`);
       if (fresh) why.push(`New · ${si.name || ''}`);
       if (rise >= 0.08) why.push(`▲ ${Math.round(rise * 100)}% this week`);
-      if (fr >= 0.35) why.push(`${e[4]}, like ${Math.round(rar[e[4]])} of yours`);
+      if (fr >= 0.35 && !/promo/i.test(e[4])) why.push(`${e[4]}, like ${Math.round(rar[e[4]])} of yours`);
       out.push({ pid, list, e, score, why, sps: ss, set: si.name || '', date: si.date || '' });
     }
   });
