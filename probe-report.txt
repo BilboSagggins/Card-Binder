@@ -6,30 +6,30 @@ version.json
 
 
 recs: profile: {"sp":[["Charizard",13.3],["Mew",10.600000000000001],["Moltres",7.566666666666666],["Lugia",7.499999999999999],["Mewtwo",6.6],["Zapdos",6.266666666666667],["Articuno",5.966666666666666],["Pikachu",5.8999999999999995]],"tr":[["Misty",7.199999999999999],["Team Rocket",4.6]],"rar":[["Promo",27.000000000000007],["Ultra Rare",24.60000000000001],["Special Illustration Rare",9.2],["Illustration Rare",7],["Secret Rare",5.8999999999999995]],"lo":11.16,"hi":506.704}
-Charizard - 19/113 (Cosmos Holo) 019/113 $159.19 [Miscellaneous Cards & Products] Promo :: You have 13 Charizard / New · Miscellaneous Cards & Products / Promo, like 27 of yours
-Charizard - 1/99 (Cracked Ice Holo) 001/099 $149.69 [Miscellaneous Cards & Products] Promo :: You have 13 Charizard / New · Miscellaneous Cards & Products / Promo, like 27 of yours
-Ancient Mew (Japanese Exclusive Print) 1 $415.55 [Miscellaneous Cards & Products] Promo :: You have 11 Mew / New · Miscellaneous Cards & Products / Promo, like 27 of yours
-Reshiram & Charizard GX SM201 $167.13 [SM Promos] Promo :: You have 13 Charizard / Promo, like 27 of yours
+Charizard G Lv.X 143 $447.01 [Supreme Victors] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
 Reshiram & Charizard GX (Full Art) 194/214 $104.13 [SM - Unbroken Bonds] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
-Mew XY192 $137.6 [XY Promos] Promo :: You have 11 Mew / Promo, like 27 of yours
-Moltres - 14/99 (Cosmos Holo) 014/099 $12.19 [Blister Exclusives] Promo :: You have 8 Moltres / New · Blister Exclusives / Promo, like 27 of yours
-Mewtwo & Mew GX SM191 $365.4 [SM Promos] Promo :: You have 11 Mew / Promo, like 27 of yours
+Mega Charizard X ex 109/094 $20.25 [ME02: Phantasmal Flames] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
+Reshiram & Charizard GX 20/214 $57.75 [SM - Unbroken Bonds] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
+Mew ex - 2006 (Jason Klaczynski) 88/92 $28.24 [World Championship Decks] Ultra Rare :: You have 11 Mew / ▲ 12% this week / Ultra Rare, like 25 of yours
+Mew EX - 2013 (Ian Whiton) 46/124 $17.18 [World Championship Decks] Ultra Rare :: You have 11 Mew / ▲ 12% this week / Ultra Rare, like 25 of yours
 Mewtwo & Mew GX (Full Art) 222/236 $233.13 [SM - Unified Minds] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
+Mewtwo & Mew GX 71/236 $160.98 [SM - Unified Minds] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
 Lugia EX (Team Plasma) 108/135 $178.29 [Plasma Storm] Ultra Rare :: You have 7 Lugia / ▲ 8% this week / Ultra Rare, like 25 of yours
-Zapdos - 41/99 (Cosmos Holo) 041/099 $11.93 [Blister Exclusives] Promo :: You have 6 Zapdos / New · Blister Exclusives / Promo, like 27 of yours
-Articuno - 27/99 (Cosmos Holo) 027/099 $12.43 [Blister Exclusives] Promo :: You have 6 Articuno / New · Blister Exclusives / Promo, like 27 of yours
-Misty's Psyduck [W Stamped] 054/132 $163.72 [WoTC Promo] Promo :: You have 4 Psyduck / You collect Misty's cards / Promo, like 27 of yours
 Lugia Legend (Bottom) 114/123 $369.99 [HeartGold SoulSilver] Ultra Rare :: You have 7 Lugia / ▲ 10% this week / Ultra Rare, like 25 of yours
-Galarian Moltres SWSH284 $15.33 [SWSH: Sword & Shield Promo Cards] Promo :: You have 8 Moltres / ▲ 12% this week / Promo, like 27 of yours
+Galarian Moltres V 097/198 $52.3 [Prize Pack Series Cards] Ultra Rare :: You have 8 Moltres / ▲ 26% this week / Ultra Rare, like 25 of yours
 Pikachu ex 150/128 $36.16 [ME: 30th Celebration] Special Illustration Rare :: You have 6 Pikachu / New · ME: 30th Celebration / ▲ 13% this week
-Pikachu DP16 $240 [Diamond and Pearl Promos] Promo :: You have 6 Pikachu / ▲ 100% this week / Promo, like 27 of yours
-Zapdos - SM159 (Prerelease) [Staff] SM159 $400 [SM Promos] Promo :: You have 6 Zapdos / Promo, like 27 of yours
-Articuno EX (Team Plasma) 25/135 $57.02 [Plasma Storm] Ultra Rare :: You have 6 Articuno / Ultra Rare, like 25 of yours
-Misty's Determination - 104/122 (Regional Championships) [Staff] 104/122 $148.9 [League & Championship Cards] Promo :: You collect Misty's cards / Promo, like 27 of yours
-Celebi ex (Holo) 017/017 $181.18 [POP Series 2] Ultra Rare :: You have 1 Celebi / New · POP Series 2 / Ultra Rare, like 25 of yours
-Celebi ex (Non-Holo) 017/017 $136.38 [POP Series 2] Ultra Rare :: You have 1 Celebi / New · POP Series 2 / Ultra Rare, like 25 of yours
-Rayquaza EX (Shiny) XY69 $244.65 [XY Promos] Promo :: You have 4 Rayquaza / Promo, like 27 of yours
-Misty's Determination - 104/122 (Regional Championships) 104/122 $16.13 [League & Championship Cards] Promo :: You collect Misty's cards / Promo, like 27 of yours
+Team Rocket's Zapdos (EB Games Exclusive) 070/182 $101.08 [Miscellaneous Cards & Products] Promo :: You have 6 Zapdos / You collect Team Rocket's cards
+Moltres EX (Team Plasma) 14/135 $24.4 [Plasma Storm] Ultra Rare :: You have 8 Moltres / Ultra Rare, like 25 of yours
+Zapdos EX (Team Plasma) 48/135 $36.85 [Plasma Storm] Ultra Rare :: You have 6 Zapdos / Ultra Rare, like 25 of yours
+Pikachu & Zekrom GX (Full Art) 162/181 $181.32 [SM - Team Up] Ultra Rare :: You have 6 Pikachu / Ultra Rare, like 25 of yours
+Rocket's Articuno ex 96/109 $450 [EX Team Rocket Returns] Ultra Rare :: You have 6 Articuno / Ultra Rare, like 25 of yours
+Galarian Articuno V 058/198 $26.23 [Prize Pack Series Cards] Ultra Rare :: You have 6 Articuno / Ultra Rare, like 25 of yours
+Slowpoke & Psyduck GX (Alternate Full Art) 218/236 $438 [SM - Unified Minds] Ultra Rare :: You have 4 Psyduck / Ultra Rare, like 25 of yours
+Rayquaza C Lv.X 146 $300 [Supreme Victors] Ultra Rare :: You have 4 Rayquaza / Ultra Rare, like 25 of yours
+Rayquaza EX (104 Full Art) 104/108 $336.32 [XY - Roaring Skies] Ultra Rare :: You have 4 Rayquaza / Ultra Rare, like 25 of yours
+Team Rocket's Handiwork (Full Art) 124/124 $26.96 [XY - Fates Collide] Ultra Rare :: You collect Team Rocket's cards / Ultra Rare, like 25 of yours
+Psyduck - 28/149 (Build-A-Bear Workshop Exclusive) 028/149 $202.26 [Miscellaneous Cards & Products] Promo :: You have 4 Psyduck
+Misty's Psyduck [W Stamped] 054/132 $163.72 [WoTC Promo] Promo :: You have 4 Psyduck / You collect Misty's cards
 home text: Home
     
       Kyle
@@ -48,14 +48,14 @@ home text: Home
     ✨ For youMore ideas ↻
     Because you collect Charizard, Mew, Misty's cards and Promos
     
-      Charizard$159.19You have 13 Charizard
-      Charizard$149.69You have 13 Charizard
-      Ancient Mew (Japanese Exclusive Print)$415.55You have 11 Mew
-      Reshiram & Charizard GX$167.13You have 13 Charizard
+      Charizard G Lv.X$447.01You have 13 Charizard
       Reshiram & Charizard GX (Full Art)$104.13You have 13 Charizard
-      Mew$137.60You have 11 Mew
-      Moltres$12.19You have 8 Moltres
-      Mewtwo & Mew GX$365.40You have 11 Mew
+      Mega Charizard X ex$20.25You have 13 Charizard
+      Reshiram & Charizard GX$57.75You have 13 Charizard
+      Mew ex$28.24You have 11 Mew
+      Mew EX$17.18You have 11 Mew
+      Mewtwo & Mew GX (Full Art)$233.13You have 11 Mew
+      Mewtwo & Mew GX$160.98You have 11 Mew
     Biggest moverslast 7 days
     
     Lugia$110.11 → $116.72+$6.61▲ 6%
@@ -70,7 +70,7 @@ home text: Home
       Pikachu EX$639.591Mega Charizard X ex$503.532Mew EX (Full Art)$342.503Blastoise EX$330.174Charizard EX$326.325Team Rocket's Mewtwo ex$316.696Venusaur EX$312.047Charizard ex$305.318Charizard V$257.529Charizard (Celebrations Metal Card)$251.7810
     Need listOpen ›
       
-        32card
+        32car
 errors: []
 
 
