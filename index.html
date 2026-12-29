@@ -1214,6 +1214,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.lock-note { display: table !important; margin: 0 auto .55rem !important; padding: .35rem .75rem !important; border-radius: 99px !important; background: rgba(251,191,36,.1) !important; border: 1px solid rgba(251,191,36,.3) !important; color: #fcd34d !important; font: 700 .64rem/1.2 Inter, system-ui, sans-serif !important; }
+.lock-note[hidden] { display: none !important; }
+.tabbar .nw-alert { font-size: .5rem !important; padding: .14rem .3rem !important; top: .18rem !important; right: calc(50% - 1.55rem) !important; box-shadow: 0 0 0 2px rgba(17,20,31,.9); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -1844,7 +1847,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-29.v2a';
+const APP_VERSION = '2026-12-29.v2b';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -4468,7 +4471,7 @@ async function hmMoves(owned, total) {
   const up = movers.filter(m => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 4), down = movers.filter(m => m.d < 0).sort((a, b) => a.d - b.d).slice(0, 4);
   const sec = $('hm-movers'); if (!up.length && !down.length) { sec.hidden = true; return; }
   const mv = m => `<button type="button" class="hm-mv" onclick="hmOpen(${m.pi},${m.si})"><span class="hm-ci">${m.c.image ? `<img src="${esc(m.c.image)}" alt="" loading="lazy">` : ''}</span>
-    <span class="hm-mvt"><b>${esc(m.c.name)}</b><small>${fmt(m.was)} → ${fmt(m.now)}</small></span><span class="hm-mvd ${m.d > 0 ? 'up' : 'down'}">${hmMoney(m.d, true)}<i>${(m.d / m.was * 100).toFixed(0)}%</i></span></button>`;
+    <span class="hm-mvt"><b>${esc(m.c.name)}</b><small>${fmt(m.was)} → ${fmt(m.now)}</small></span><span class="hm-mvd ${m.d > 0 ? 'up' : 'down'}">${hmMoney(m.d, true)}<i>${m.d > 0 ? '▲' : '▼'} ${Math.abs(m.d / m.was * 100).toFixed(0)}%</i></span></button>`;
   sec.hidden = false;
   sec.innerHTML = `<div class="hm-h"><h3>Biggest movers</h3><span>${HM.win === 1 ? 'since yesterday' : 'last ' + HM.win + ' days'}</span></div>
     ${up.length ? `<div class="hm-mvs">${up.map(mv).join('')}</div>` : ''}${down.length ? `<div class="hm-mvs">${down.map(mv).join('')}</div>` : ''}`;
@@ -4477,8 +4480,9 @@ async function hmNews() {
   if (typeof loadNews !== 'function') return;
   const d = await loadNews().catch(() => null); const sec = $('hm-news'); if (!d || !sec || $('home-page').hidden) return;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const live = typeof nwLiveRaffles === 'function' ? nwLiveRaffles().filter(r => nwPick(r.game)) : [];
-  const soon = (d.releases || []).filter(r => nwPick(r.game) && nwDay(r.date) >= today).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(0, 3);
+  const live = typeof nwLiveRaffles === 'function' ? nwLiveRaffles().filter(r => !r.game || r.game === S.game || (S.game === 'pokemon' && r.game === 'pokemon-jp')) : [];
+  const mineG = g => !g || g === S.game || (S.game === 'pokemon' && g === 'pokemon-jp');
+  const soon = (d.releases || []).filter(r => mineG(r.game) && nwDay(r.date) >= today).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(0, 3);
   if (!live.length && !soon.length) return;
   sec.hidden = false;
   sec.innerHTML = `<div class="hm-h"><h3>Coming up</h3><button type="button" class="hm-link" onclick="openNewsPage()">All news ›</button></div>
