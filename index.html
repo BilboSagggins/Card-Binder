@@ -4452,7 +4452,7 @@ function rcRank(mine, got) {
       const fr = e[4] && rar[e[4]] ? rar[e[4]] / mRar * (/promo/i.test(e[4]) ? 0.35 : 1) : 0, si = setInfo[e[3]] || {}, yr = si.date ? +si.date.slice(0, 4) : 0, fy = yr && yrs[yr] ? yrs[yr] / mYr : 0;
       // a new expansion (catch-all groups like "Miscellaneous Cards & Products" or promo lines carry odd dates)
       const age = si.date ? (now - Date.parse(si.date)) / 864e5 : 9999, fresh = age >= 0 && age <= 150 && !RC_GROUP.test(si.name || '');
-      const odd = /\[(staff|w stamped)|prerelease|championship|stamped|jumbo|\(error\)/i.test(e[1]) ? 0.9 : 0;
+      const odd = /\[(staff|w stamped)|prerelease|championship|stamped|jumbo|\(error\)/i.test(e[1]) || /world championship/i.test(si.name || '') ? 0.9 : 0;
       const old7 = mv && mv[pid] && mv[pid][1], rise = old7 ? (price - old7) / old7 : 0;
       const score = 3 * fs + 1.3 * ft + 1.4 * fr + 0.45 * fy + (fresh ? 0.7 : 0) + (rise >= 0.08 ? 0.5 : 0) + Math.log10(price + 1) * 0.25 - odd;
       const why = [];
