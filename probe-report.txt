@@ -22,14 +22,14 @@ home text: Home
     
     Biggest moverslast 7 days
     
-    Lugia$110.11 → $116.72+$6.616%
-    Moltres & Zapdos & Articuno GX$137.16 → $142.06+$4.904%
-    Mew ex - 205/165 (151 Metal Card)$21.05 → $24.23+$3.1815%
-    Charizard ex$301.39 → $304.31+$2.921%
-    Mega Charizard X ex$521.01 → $505.10−$15.91-3%
-    Charizard (Celebrations Metal Card)$257.45 → $251.78−$5.67-2%
-    Squirtle$93.82 → $90.87−$2.95-3%
-    Mew ex$63.51 → $60.69−$2.82-4%
+    Lugia$110.11 → $116.72+$6.61▲ 6%
+    Moltres & Zapdos & Articuno GX$137.16 → $142.06+$4.90▲ 4%
+    Mew ex - 205/165 (151 Metal Card)$21.05 → $24.23+$3.18▲ 15%
+    Charizard ex$301.39 → $304.31+$2.92▲ 1%
+    Mega Charizard X ex$521.01 → $505.10−$15.91▼ 3%
+    Charizard (Celebrations Metal Card)$257.45 → $251.78−$5.67▼ 2%
+    Squirtle$93.82 → $90.87−$2.95▼ 3%
+    Mew ex$63.51 → $60.69−$2.82▼ 4%
     Most valuable$3585.45 in your top 10
       Pikachu EX$639.591Mega Charizard X ex$503.532Mew EX (Full Art)$342.503Blastoise EX$330.174Charizard EX$326.325Team Rocket's Mewtwo ex$316.696Venusaur EX$312.047Charizard ex$305.318Charizard V$257.529Charizard (Celebrations Metal Card)$251.7810
     Need listOpen ›
@@ -39,8 +39,8 @@ home text: Home
     PagesTap one to go there
       🔒 Page 112/12 · $2073.24🔒 Page 211/12 · $204.38🔒 Page 312/12 · $1816.50🔒 Page 412/12 · $593.54🔒 Page 512/12 · $1230.47Page 612/12 · $0.00Page 812/12 · $66.16Page 82/12 · $0.00Page 90/12 · $0.00
     Coming upAll news ›
-    Jan15Story Booster 02In 17 daysJan15Miscellaneous Cards & ProductsIn 17 daysJan22Starter Deck 13: The Saiyan Raised on EarthIn 24 days
-    2Store lotteries open or opening soonTap to see where to ent
+    Jan15Miscellaneous Cards & ProductsIn 17 daysJan29Miscellaneous Cards & ProductsIn 31 daysFeb6ME07: Flowing FistsIn 39 days
+    1Store lottery open or opening soonTap to see where to ente
 errors: []
 
 
