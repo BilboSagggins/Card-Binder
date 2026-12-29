@@ -1214,6 +1214,15 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.rc-chips { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1rem .6rem; padding: 0 1rem; scrollbar-width: none; }
+.rc-chips::-webkit-scrollbar { display: none; }
+.rc-chips button { appearance: none; flex: none; padding: .45rem .7rem; border-radius: 99px; background: var(--s1); border: 1px solid var(--line2); color: #c9cfdd; font: 700 .68rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+.rc-chips button small { font-weight: 600; color: var(--mut); margin-left: .15rem; }
+.rc-chips button.on { background: rgba(124,107,255,.22); border-color: rgba(179,168,255,.7); color: #fff; }
+.rc-chips button.on small { color: #d6d0ff; }
+.rc-none { margin: .2rem .2rem .4rem; padding: .9rem; border-radius: 16px; background: var(--s1); border: 1px dashed var(--line2); font: 600 .72rem/1.4 Inter, system-ui, sans-serif; color: var(--mut); text-align: center; }
+.rc-in { display: flex; align-items: center; gap: .35rem; flex: 1; font: 700 .8rem Inter, system-ui, sans-serif; color: var(--mut); }
+.rc-in input { width: 100%; min-width: 0; padding: .65rem .7rem; border-radius: 12px; background: #0b0e17; border: 1px solid var(--line2); color: #fff; font: 700 .95rem Inter, system-ui, sans-serif; }
 .rc-why { margin: -.35rem .2rem .7rem; font: 600 .68rem/1.4 Inter, system-ui, sans-serif; color: var(--mut); }
 .rc-card { width: 7rem; }
 .rc-card .hm-ci { box-shadow: 0 8px 20px rgba(124,107,255,.18), 0 0 0 1px rgba(179,168,255,.18); }
@@ -1858,7 +1867,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-29.v2d';
+const APP_VERSION = '2026-12-29.v2e';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -4462,7 +4471,22 @@ async function renderHome() {
    the trainer whose card it is ("Misty's Psyduck"), the rarity, the set's era and the price range you usually collect in.
    Every card in the daily price list that you don't have is scored against that, with a bonus for new sets and for cards
    rising this week; at most two per Pokémon and three per set, so the list stays varied. Each pick says why it was chosen. */
-const RC = { off: 0, ranked: null, key: '', prof: null };
+const RC = { off: 0, ranked: null, key: '', prof: null, args: null };
+// the price range for suggestions: null = your usual range (worked out from the cards you own), else [min, max] (max Infinity = no top)
+const RC_RANGES = [[null, 'Your usual'], [[0, 25], 'Under $25'], [[25, 100], '$25–100'], [[100, 300], '$100–300'], [[300, Infinity], '$300+']];
+function rcRange() { try { const v = JSON.parse(localStorage.getItem('cardBinder.rcRange.' + currentUser) || 'null'); return Array.isArray(v) ? [+v[0] || 0, v[1] == null ? Infinity : +v[1]] : null; } catch (e) { return null; } }
+function rcSetRange(r) {
+  try { localStorage.setItem('cardBinder.rcRange.' + currentUser, JSON.stringify(r ? [r[0], r[1] === Infinity ? null : r[1]] : null)); } catch (e) {}
+  RC.ranked = null; RC.range = r; if (RC.args) hmRecs(...RC.args);
+}
+function rcCustom() {
+  const r = rcRange() || [RC.prof ? Math.round(RC.prof.lo) : 0, RC.prof ? Math.round(RC.prof.hi) : 100];
+  sheet(`<h2 id="lb-sheet-title">Price range</h2><p class="sub">Suggestions between these prices (TCGplayer market). Leave the top empty for no limit.</p>
+    <div class="lb-row" style="align-items:center"><label class="rc-in">From $<input id="rc-lo" type="number" inputmode="decimal" min="0" value="${r[0]}"></label><label class="rc-in">to $<input id="rc-hi" type="number" inputmode="decimal" min="0" value="${r[1] === Infinity ? '' : r[1]}" placeholder="no limit"></label></div>
+    <div class="lb-row"><button type="button" class="lb-btn quiet" id="rc-cx">Cancel</button><button type="button" class="lb-btn primary" id="rc-ok">Show cards</button></div>`);
+  $('rc-cx').onclick = closeSheet;
+  $('rc-ok').onclick = () => { let lo = Math.max(0, +$('rc-lo').value || 0), hiV = $('rc-hi').value.trim(), hi = hiV === '' ? Infinity : Math.max(0, +hiV || 0); if (hi < lo) [lo, hi] = [hi, lo]; closeSheet(); rcSetRange([lo, hi]); };
+}
 let RC_DEX = null;
 function rcSpecies(name) {
   if (S.game === 'onepiece') return [String(name || '').replace(/\s+-\s+.*$/, '').replace(/\s*\([^)]*\)/g, '').trim()].filter(Boolean);
@@ -4478,14 +4502,14 @@ function rcHidden() { try { return new Set(JSON.parse(localStorage.getItem('card
 function rcHide(pid) { try { const h = [...rcHidden(), String(pid)].slice(-400); localStorage.setItem('cardBinder.rcHide.' + currentUser, JSON.stringify(h)); } catch (e) {} RC.ranked = null; }
 async function hmRecs(owned, need) {
   const sec = $('hm-rec'); if (!sec) return;
+  RC.args = [owned, need];
   const lists = S.game === 'onepiece' ? ['onepiece'] : ['pokemon'].concat([...owned, ...need].filter(x => x.c.lang === 'ja').length >= 5 ? ['pokemon-jp'] : []);
-  const key = currentUser + '|' + lists + '|' + [...owned, ...need].length;
+  const key = currentUser + '|' + lists + '|' + [...owned, ...need].length + '|' + JSON.stringify(rcRange());
   if (!RC.ranked || RC.key !== key) {
     const got = {}; await Promise.all(lists.map(async l => { got[l] = { L: await loadTcgList(l).catch(() => null), m: await loadMoves(l).catch(() => null) }; }));
     if ($('home-page').hidden) return;
     RC.ranked = rcRank([...owned.map(x => ({ ...x, w: 1 })), ...need.map(x => ({ ...x, w: 1.3 }))], got); RC.key = key; RC.off = 0;
   }
-  if (!RC.ranked.length) { sec.hidden = true; return; }
   rcPaint();
 }
 function rcRank(mine, got) {
@@ -4504,9 +4528,9 @@ function rcRank(mine, got) {
   });
   prices.sort((a, b) => a - b);
   const q = f => prices.length ? prices[Math.min(prices.length - 1, Math.floor(f * prices.length))] : 0;
-  const lo = Math.max(2, q(0.2) * 0.5), hi = Math.max(40, q(0.9) * 1.6);
+  const usual = [Math.max(2, q(0.2) * 0.5), Math.max(40, q(0.9) * 1.6)], pick = rcRange(), lo = pick ? Math.max(pick[0], 0.5) : usual[0], hi = pick ? pick[1] : usual[1];
   const mx = o => Math.max(1e-9, ...Object.values(o)), mSp = mx(sp), mTr = mx(tr), mRar = mx(rar), mYr = mx(yrs);
-  RC.prof = { sp: Object.entries(sp).sort((a, b) => b[1] - a[1]), tr: Object.entries(tr).sort((a, b) => b[1] - a[1]), rar: Object.entries(rar).sort((a, b) => b[1] - a[1]), lo, hi };
+  RC.prof = { sp: Object.entries(sp).sort((a, b) => b[1] - a[1]), tr: Object.entries(tr).sort((a, b) => b[1] - a[1]), rar: Object.entries(rar).sort((a, b) => b[1] - a[1]), lo: usual[0], hi: usual[1] };
   const hidden = rcHidden(), now = Date.now(), out = [];
   Object.entries(got).forEach(([list, g]) => {
     const L = g.L; if (!L || !L.p) return; const mv = g.m && g.m.p;
@@ -4535,14 +4559,14 @@ function rcRank(mine, got) {
     }
   });
   out.sort((a, b) => b.score - a.score);
-  const perSp = {}, perSet = {}, pick = [];
+  const perSp = {}, perSet = {}, chosen = [];
   for (const r of out) {
     const k = r.sps[0] || r.e[1], st = r.e[3];
     if ((perSp[k] || 0) >= 2 || (perSet[st] || 0) >= 3) continue;
-    perSp[k] = (perSp[k] || 0) + 1; perSet[st] = (perSet[st] || 0) + 1; pick.push(r);
-    if (pick.length >= 60) break;
+    perSp[k] = (perSp[k] || 0) + 1; perSet[st] = (perSet[st] || 0) + 1; chosen.push(r);
+    if (chosen.length >= 60) break;
   }
-  return pick;
+  return chosen;
 }
 function rcPaint() {
   const sec = $('hm-rec'), R = RC.ranked, n = 8; if (!sec || !R) return;
@@ -4551,9 +4575,18 @@ function rcPaint() {
   const likes = [...P.sp.slice(0, 2).map(([k]) => k), ...P.tr.slice(0, 1).map(([k]) => k + "'s cards"), ...P.rar.filter(([k]) => !/promo/i.test(k)).slice(0, 1).map(([k]) => k + 's')].filter(Boolean);
   sec.hidden = false;
   sec.innerHTML = `<div class="hm-h"><h3>✨ For you</h3>${R.length > n ? `<button type="button" class="hm-link" onclick="RC.off += ${n}; rcPaint()">More ideas ↻</button>` : ''}</div>
+    ${rcChips()}
     <p class="rc-why">${likes.length ? `Because you collect ${esc(likes.slice(0, -1).join(', '))}${likes.length > 1 ? ' and ' : ''}${esc(likes.at(-1))}` : 'Picked from what is in your binder'}</p>
+    ${R.length ? '' : `<p class="rc-none">No cards like yours in this price range. Try a wider one.</p>`}
     <div class="hm-row">${show.map((r, k) => `<button type="button" class="hm-card rc-card" onclick="rcOpen(${RC.off + k})"><span class="hm-ci"><img src="${tcgImg(r.pid, true)}" alt="" loading="lazy"></span>
       <b>${esc(r.e[1].replace(/\s+-\s+.*$/, ''))}</b><i>${fmt(r.e[0])}</i><small class="rc-r">${esc(r.why[0] || '')}</small></button>`).join('')}</div>`;
+}
+function rcChips() {
+  const cur = rcRange(), same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+  const usual = RC.prof ? ` (${fmt(RC.prof.lo).replace(/\.00$/, '')}–${fmt(RC.prof.hi).replace(/\.00$/, '')})` : '';
+  const custom = cur && !RC_RANGES.some(([r]) => same(r, cur));
+  return `<div class="rc-chips" role="group" aria-label="Price range">${RC_RANGES.map(([r, label], i) => `<button type="button" class="${(!r && !cur) || same(r, cur) ? 'on' : ''}" onclick="rcSetRange(RC_RANGES[${i}][0])">${label}${!r ? `<small>${usual}</small>` : ''}</button>`).join('')}
+    <button type="button" class="${custom ? 'on' : ''}" onclick="rcCustom()">${custom ? `${fmt(cur[0]).replace(/\.00$/, '')}–${cur[1] === Infinity ? 'no limit' : fmt(cur[1]).replace(/\.00$/, '')}` : 'Custom…'}</button></div>`;
 }
 function rcOpen(k) {
   const r = RC.ranked && RC.ranked[k]; if (!r) return;
