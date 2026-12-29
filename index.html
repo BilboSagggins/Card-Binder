@@ -4479,7 +4479,7 @@ function rcPaint() {
   const sec = $('hm-rec'), R = RC.ranked, n = 8; if (!sec || !R) return;
   if (RC.off >= R.length) RC.off = 0;
   const show = R.slice(RC.off, RC.off + n), P = RC.prof || { sp: [], tr: [], rar: [] };
-  const likes = [...P.sp.slice(0, 2).map(([k]) => k), ...P.tr.slice(0, 1).map(([k]) => k + "'s cards"), ...P.rar.slice(0, 1).map(([k]) => k + 's')].filter(Boolean);
+  const likes = [...P.sp.slice(0, 2).map(([k]) => k), ...P.tr.slice(0, 1).map(([k]) => k + "'s cards"), ...P.rar.filter(([k]) => !/promo/i.test(k)).slice(0, 1).map(([k]) => k + 's')].filter(Boolean);
   sec.hidden = false;
   sec.innerHTML = `<div class="hm-h"><h3>✨ For you</h3>${R.length > n ? `<button type="button" class="hm-link" onclick="RC.off += ${n}; rcPaint()">More ideas ↻</button>` : ''}</div>
     <p class="rc-why">${likes.length ? `Because you collect ${esc(likes.slice(0, -1).join(', '))}${likes.length > 1 ? ' and ' : ''}${esc(likes.at(-1))}` : 'Picked from what is in your binder'}</p>
