@@ -1,68 +1,46 @@
 ok
 
-
-===== sample
-binder layout 4x3
-results after 26.9s from opening the camera
-review: 9 cards found · 8 to check (tap them) · 3 new to your collection
-Matched in 26 s after you tapped Match · 147 collection cards ready-made · pockets 24.1 s on the processor · all cards 0.9 s · matcher loaded in 2.4 s
-alts: 1: Moltres & Zapdos & Articuno GX 44/68 86.5 | Yveltal ex 053/088 86.1 | Xerneas ex 179 86
-2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 89.2Y | Moltres & Zapdos & Articuno GX 44/68 87.9 | Arceus V - 122/172 (Metal Card) 122/172 87.5
-3: Treasure Energy 165/203 79 | Raikou & Suicune Legend 067/080 78.6 | Moltres & Zapdos & Articuno GX (Secret) 69/68 78.3Y
-4: Miraidon 121/162 87.1 | Scizor EX (Full Art) 119/122 86.4 | Black Kyurem EX (145 Full Art) 145/149 86.1
-5: M Manectric EX - 24a/119 024a/119 86.9 | M Gyarados EX (Full Art) 115/122 86.7 | Flygon ex 222/191 86
-6: Regigigas V 113/159 61.5Y | Ancient Mew 1 61.4Y | Jamming Tower 243/182 61.3Y
-7: Psyduck 175/165 59.5Y | Ancient Mew 1 59.5Y | Jamming Tower 243/182 57.2Y
-8: Ancient Mew 1 56.7Y | Psyduck 175/165 56Y | Regigigas V 113/159 54.9Y
-9: Articuno 161/159 84.2Y | Articuno 25/83 77.1 | Glastrier (Energy Symbol Pattern) 042/193 74.3
-10: Unfezant (81 Delta) 81/108 86.4 | Manectric 089/084 85.6 | Talonflame 111/145 85.2
-11: Team Rocket's Moltres ex 229/182 87.3 | Moltres - 014/094 (Cosmos Holo) 014/094 87 | Moltres 014/094 86.9
-12: Pidgeot EX (Full Art) 104/108 83.7 | Arceus V - 122/172 (Metal Card) 122/172 82.7 | Ho-Oh EX (Full Art) 121/122 82.6Y
-pockets: 1: Zacian V [SWSH: Crown Zenith 095/159] 85% check (yours)
-2: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 89% check (yours)
-3: Treasure Energy [SWSH07: Evolving Skies 165/203] 79% check (NEW)
-4: Miraidon [SV05: Temporal Forces 121/162] 87% check (NEW)
-5: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 86% check (yours)
-6: empty
-7: empty
-8: empty
-9: Articuno [SV09: Journey Together 161/159] 84% sure (yours)
-10: Zapdos ex [SV: Scarlet & Violet 151 202/165] 84% check (yours)
-11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
-12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 83% check (yours)
-errors: []
+index.html
+tw.css
+version.json
 
 
-===== live
-binder layout 4x3
-captured by itself after 26.5s; camera off: True
-results after 27.0s from opening the camera
-review: 9 cards found · 8 to check (tap them) · 2 new to your collection
-Matched in 24.2 s after you tapped Match · 147 collection cards ready-made · pockets 24.2 s on the processor · all cards 0.7 s · matcher loaded in 2.5 s
-alts: 1: Miraidon ex 028 86.9 | Reshiram V 024/195 86.1 | Yveltal ex 053/088 86.1
-2: Moltres & Zapdos & Articuno GX (Full Art) 66/68 87.4Y | Moltres & Zapdos & Articuno GX 44/68 86.7 | Gouging Fire ex 038/162 85.6
-3: Legendary Pyroduct - 094/103 (Left) 094/103 80 | Beast Energy Prism Star 117/131 79.9 | Treasure Energy 165/203 79.3
-4: N's Zekrom - 031 (Pokemon Center Exclusive) 031 87.4 | Moltres & Zapdos & Articuno GX 44/68 87.3 | M Gyarados EX (Full Art) 115/122 87.3
-5: Yveltal EX (144 Full Art) 144/146 86.8 | M Gyarados EX (Full Art) 115/122 86.7 | Scizor EX (Full Art) 119/122 86.7
-6: Jamming Tower 243/182 62.9Y | Ancient Mew 1 62.2Y | Charizard V 018/159 62.1Y
-7: Ancient Mew 1 61.6Y | Jamming Tower 243/182 58.9Y | Mew ex - 205/165 (151 Metal Card) 205/165 58Y
-8: Ancient Mew 1 60.3Y | Pikachu (Pokemon Day 2026) 051/162 57.2Y | Jamming Tower 243/182 57.2Y
-9: Articuno 161/159 80.6Y | Articuno 25/83 80.4 | Raikou & Suicune Legend (Bottom) 93/95 79.6
-10: Unfezant (81 Delta) 81/108 87.4 | Manectric 089/084 87.3 | Kingdra EX (Full Art) 122/124 86.9
-11: Team Rocket's Moltres ex 229/182 87.2 | Legendary Pyroduct - 094/103 (Left) 094/103 86.4 | Heatmor 026/202 85.3
-12: Pidgeot EX (Full Art) 104/108 84.9 | Arceus V - 122/172 (Metal Card) 122/172 84.6 | Ho-Oh EX (Full Art) 121/122 84Y
-pockets: 1: Miraidon ex [SV: Scarlet & Violet Promo Cards 028] 87% check (NEW)
-2: Latias & Latios GX [SM - Team Up 113/181] 84% check (yours)
-3: Moltres & Zapdos & Articuno GX (Secret) [Hidden Fates 69/68] 79% check (yours)
-4: Moltres & Zapdos & Articuno GX [SM Promos SM210] 84% check (yours)
-5: Zacian V [SWSH: Crown Zenith 095/159] 87% check (yours)
-6: empty
-7: empty
-8: empty
-9: Articuno [SV09: Journey Together 161/159] 81% sure (yours)
-10: Moltres & Zapdos & Articuno GX (Full Art) [Hidden Fates 66/68] 87% check (yours)
-11: Team Rocket's Moltres ex [SV10: Destined Rivals 229/182] 87% check (NEW)
-12: Ho-Oh EX (Full Art) [XY - BREAKpoint 121/122] 84% check (yours)
+home text: Home
+    
+      Kyle
+      $5,984
+      Today−$1.38▼ 0.0%7 days+$5.39▲ 0.1%30 days+$88.52▲ 1.5%
+      53 owned32 need9 pages
+    
+    
+      ＋Add a card
+      📦Collection
+      📷Photo page
+      🏷️Price check
+      ⚖️Trade
+      🔗Share
+    
+    Biggest moverslast 7 days
+    
+    Lugia$110.11 → $116.72+$6.616%
+    Moltres & Zapdos & Articuno GX$137.16 → $142.06+$4.904%
+    Mew ex - 205/165 (151 Metal Card)$21.05 → $24.23+$3.1815%
+    Charizard ex$301.39 → $304.31+$2.921%
+    Mega Charizard X ex$521.01 → $505.10−$15.91-3%
+    Charizard (Celebrations Metal Card)$257.45 → $251.78−$5.67-2%
+    Squirtle$93.82 → $90.87−$2.95-3%
+    Mew ex$63.51 → $60.69−$2.82-4%
+    Most valuable$3585.45 in your top 10
+      Pikachu EX$639.591Mega Charizard X ex$503.532Mew EX (Full Art)$342.503Blastoise EX$330.174Charizard EX$326.325Team Rocket's Mewtwo ex$316.696Venusaur EX$312.047Charizard ex$305.318Charizard V$257.529Charizard (Celebrations Metal Card)$251.7810
+    Need listOpen ›
+      
+        32cards to find$8110.51to finish3price drops 🔔
+      
+    PagesTap one to go there
+      🔒 Page 112/12 · $2073.24🔒 Page 211/12 · $204.38🔒 Page 312/12 · $1816.50🔒 Page 412/12 · $593.54🔒 Page 512/12 · $1230.47Page 612/12 · $0.00Page 812/12 · $66.16Page 82/12 · $0.00Page 90/12 · $0.00
+    Coming upAll news ›
+    Jan15Story Booster 02In 17 daysJan15Miscellaneous Cards & ProductsIn 17 daysJan22Starter Deck 13: The Saiyan Raised on EarthIn 24 days
+    2Store lotteries open or opening soonTap to see where to ent
 errors: []
 
 
