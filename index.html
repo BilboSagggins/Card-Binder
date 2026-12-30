@@ -1182,6 +1182,34 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.id-body { max-width: 44rem; margin: 0 auto; padding: 1rem .9rem 2rem; }
+.id-undo { width: 100%; margin: 0 0 .8rem; }
+.id-lead { margin: 0 .2rem .9rem; font: 600 .72rem/1.45 Inter, system-ui, sans-serif; color: var(--mut); }
+.id-wait { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 3rem 1rem; text-align: center; font: 600 .8rem/1.5 Inter, system-ui, sans-serif; color: var(--mut); }
+.spin { width: 1.1rem; height: 1.1rem; border-radius: 99px; border: 2px solid rgba(255,255,255,.15); border-top-color: var(--ac-l); animation: v2spin .8s linear infinite; flex: none; }
+@keyframes v2spin { to { transform: rotate(360deg); } }
+.id-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (min-width: 640px) { .id-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.id-card { appearance: none; display: flex; flex-direction: column; gap: .55rem; padding: .55rem; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); color: var(--tx); text-align: left; transition: transform .12s; }
+.id-card:active { transform: scale(.97); }
+.id-t { display: flex; flex-direction: column; gap: .2rem; padding: 0 .15rem .1rem; }
+.id-t b { font: 800 .82rem/1.2 Sora, Inter, system-ui, sans-serif; }
+.id-t small { font: 600 .62rem/1.3 Inter, system-ui, sans-serif; color: var(--mut); }
+.id-t i { font: 800 .72rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.id-grid { display: grid; gap: .35rem; padding: .45rem; border-radius: 14px; background: linear-gradient(180deg, #171b29, #0d1019); border: 1px solid var(--line); margin: .3rem 0 0; }
+.id-grid.sm { gap: 3px; padding: 4px; border-radius: 12px; margin: 0; }
+.id-grid span { aspect-ratio: 2.5 / 3.5; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.04); }
+.id-grid.sm span { border-radius: 3px; }
+.id-grid span.e { border: 1px dashed rgba(255,255,255,.1); background: none; }
+.id-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.id-seg { margin: .7rem 0 .2rem; justify-content: center; }
+.hm-idt { appearance: none; width: 100%; display: flex; align-items: center; gap: .85rem; padding: .7rem; border-radius: 18px; text-align: left; color: var(--tx);
+  background: linear-gradient(135deg, rgba(34,211,238,.12), rgba(16,19,29,.9) 60%); border: 1px solid rgba(34,211,238,.25); }
+.hm-idt > span:last-child { display: flex; flex-direction: column; gap: .25rem; }
+.hm-idt b { font: 800 .82rem/1.25 Sora, Inter, system-ui, sans-serif; }
+.hm-idt small { font: 600 .66rem/1.35 Inter, system-ui, sans-serif; color: var(--mut); }
+.hm-idg { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 3.6rem; padding: 3px; border-radius: 10px; background: #0d1019; }
+.hm-idg img { width: 100%; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 3px; display: block; }
 .rc-chips { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1rem .6rem; padding: 0 1rem; scrollbar-width: none; }
 .rc-chips::-webkit-scrollbar { display: none; }
 .rc-chips button { appearance: none; flex: none; padding: .45rem .7rem; border-radius: 99px; background: var(--s1); border: 1px solid var(--line2); color: #c9cfdd; font: 700 .68rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
@@ -1294,6 +1322,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div id="tools-row">
       <section class="mg"><h3>Add cards</h3><div class="more-list">
         <button type="button" class="mu" onclick="openPhotoPage()"><span>📷</span><b>Photo page</b><small>Photograph a page of your real binder and add it here</small></button>
+        <button type="button" class="mu" onclick="openIdeas()"><span>🧩</span><b>Page ideas</b><small>Theme pages from cards you own: same Pokémon, art, set, showcase</small></button>
         <button type="button" class="mu" onclick="tabGo('coll')"><span>📦</span><b>Collection</b><small>Tap or drag your cards into pockets</small></button>
         <button type="button" class="mu" onclick="openDuplicates()"><span>🔁</span><b>Duplicates</b><small>Cards you have more than once across your binders</small></button>
       </div></section>
@@ -1320,6 +1349,15 @@ button { -webkit-tap-highlight-color: transparent; }
       </div>
     </div>
   </div>
+</div>
+
+<!-- Page ideas: suggested pages made from cards you own (same Pokémon, trainer, set, rarity, art theme, showcase) -->
+<div id="ideas-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="ideas-title">
+  <div class="np-head">
+    <button type="button" class="np-x" onclick="closeIdeas()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="ideas-title">🧩 Page ideas</h2><p>Pages you could make from cards you already own</p></div>
+  </div>
+  <div class="id-body" id="id-body"></div>
 </div>
 
 <!-- Home: the binder at a glance (value and how it moved, biggest movers, most valuable, pages, Need list, shortcuts) -->
@@ -4304,7 +4342,7 @@ function go(d) { const pages = getPagesArray(); const n = S.cur + d; if (n >= 0 
 // The Tools row (cover, exports, backups, clear) folds away; the phone remembers if you left it open
 /* --- Tab bar and More page --- */
 function closeAllPages() {
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome();
+  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas();
   if (typeof closePhotoPage === 'function' && $('photo-page') && !$('photo-page').hidden) closePhotoPage();
   if (typeof closeSlabPage === 'function' && $('slab-page') && !$('slab-page').hidden) closeSlabPage();
 }
@@ -4380,6 +4418,8 @@ async function renderHome() {
       ${act('openShareSheet()', '🔗', 'Share', !mine)}
     </section>
     <section class="hm-sec" id="hm-rec" hidden></section>
+    <section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
+      <button type="button" class="hm-idt" onclick="openIdeas()"><span class="hm-idg">${top.slice(0, 4).map(x => `<img src="${esc(x.c.image || '')}" alt="" loading="lazy">`).join('')}</span><span><b>Make theme pages from cards you own</b><small>Same Pokémon, art themes like ocean or night sky, one set, or a showcase of your best</small></span></button></section>
     <section class="hm-sec" id="hm-movers" hidden></section>
     ${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
       <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}
@@ -4591,6 +4631,129 @@ async function hmNews() {
     ${soon.map(r => { const day = nwDay(r.date), n = Math.round((day - today) / 86400000);
       return `<button type="button" class="hm-rel" onclick="openNewsPage()"><span class="hm-date"><small>${esc(day.toLocaleDateString([], { month: 'short' }))}</small><b>${day.getDate()}</b></span><span><b>${esc(r.set)}</b><small>${n === 0 ? 'Out today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'}</small></span></button>`; }).join('')}
     ${live.length ? `<button type="button" class="hm-rel" onclick="openNewsPage()"><span class="hm-date lot"><b>${live.length}</b></span><span><b>Store lotter${live.length === 1 ? 'y' : 'ies'} open or opening soon</b><small>Tap to see where to enter</small></span></button>` : ''}`;
+}
+/* ===== Page ideas =====
+   Pages you could make from cards you own (in this binder, and in your collection when it's linked): the same Pokémon, the same
+   trainer, one set, one rarity, an art theme (each card's picture fingerprint compared with descriptions like "the ocean" or "a
+   night sky", from emb/themes.json, made with the same AI's text half), and a showcase of your most valuable cards.
+   Making one adds a new page: cards already in the binder move there, collection cards are added; locked pages stay as they are. */
+const ID = { ideas: null, busy: false, order: 'show', key: '' };
+function openIdeas() { closeHome(); $('ideas-page').hidden = false; $('ideas-page').scrollTop = 0; paintTabs(); idBuild(); }
+function closeIdeas() { const p = $('ideas-page'); if (p) p.hidden = true; }
+const idKey = c => c.tcgPid ? 'tcg' + c.tcgPid : c.ctId ? 'ct' + c.ctId : (c.name + '|' + c.number + '|' + c.set).toLowerCase();
+async function idCards() {
+  const pages = getPagesArray(), out = new Map();
+  pages.forEach((p, pi) => (p.cards || []).forEach((c, si) => { if (c && c.status !== 'needed') { const k = idKey(c); if (!out.has(k)) out.set(k, { c, at: [pi, si], locked: !!p.locked }); } }));
+  if (!peerUser) {
+    try {
+      watchCollection(ownerOf(currentUser), S.game);
+      for (let i = 0; i < 30 && !COLLECTIONS[collKey()]; i++) await new Promise(r => setTimeout(r, 100));
+      if (COLLECTIONS[collKey()]) for (const x of await phCollectionCards()) { const k = idKey(x.card); if (!out.has(k)) out.set(k, { c: { ...x.card, status: 'owned', collId: x.collId }, at: null }); }
+    } catch (e) {}
+  }
+  return [...out.values()];
+}
+let ID_THEMES = null;
+async function idThemes() {
+  if (ID_THEMES !== null) return ID_THEMES;
+  for (const u of phEmbUrls('themes.json')) { try { const d = await fetchJSON(u, 15000); if (d && d.themes) return (ID_THEMES = d.themes.map(t => ({ ...t, v: phNorm(t.v) }))); } catch (e) {} }
+  return (ID_THEMES = false);
+}
+async function idBuild() {
+  const body = $('id-body'); if (!body) return;
+  const key = currentUser + '|' + S.game + '|' + cap() + '|' + getPagesArray().reduce((a, p) => a + (p.cards || []).filter(Boolean).length, 0);
+  if (ID.ideas && ID.key === key) return idPaint();
+  if (ID.busy) return; ID.busy = true;
+  body.innerHTML = `<div class="id-wait"><i class="spin"></i>Looking through your cards…</div>`;
+  try {
+    const cards = await idCards(), n = cap(), ideas = [];
+    const add = (kind, title, sub, list) => { if (list.length >= Math.max(3, Math.ceil(n * 0.5))) ideas.push({ kind, title, sub, list }); };
+    const by = f => { const m = new Map(); cards.forEach(x => [].concat(f(x.c) || []).forEach(k => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(x); })); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
+    // the same Pokémon (One Piece: the same character)
+    by(c => rcSpecies(c.name)).slice(0, 8).forEach(([k, l]) => add('species', k, `${l.length} ${k} card${l.length === 1 ? '' : 's'} you own`, l));
+    by(c => rcTrainer(c.name)).slice(0, 3).forEach(([k, l]) => add('trainer', `${k}'s cards`, `${l.length} of them`, l));
+    by(c => c.set && c.set !== '—' ? c.set.replace(/\s*\[.*?\]\s*/g, '').trim() : '').slice(0, 4).forEach(([k, l]) => l.length >= Math.ceil(n * 0.66) && add('set', k, `${l.length} cards from this set`, l));
+    by(c => c.rarity && !RC_SKIP.test(c.rarity) && !/promo/i.test(c.rarity) ? c.rarity : '').slice(0, 3).forEach(([k, l]) => l.length >= Math.ceil(n * 0.66) && add('rarity', k + 's', `${l.length} of yours`, l));
+    // art themes
+    const th = await idThemes();
+    if (th && th.length) {
+      body.innerHTML = `<div class="id-wait"><i class="spin"></i>Looking at the art on your cards…</div>`;
+      const embs = await pool(cards, 6, async x => { const r = await phCardEmb(x.c, true).catch(() => null); return r ? r.v : null; });
+      const sims = embs.map(v => v ? th.map(t => phDot(v, t.v)) : null);
+      const z = sims.map(r => { if (!r) return null; const m = r.reduce((a, b) => a + b, 0) / r.length; return r.map(x => x - m); });
+      th.forEach((t, j) => {
+        const l = cards.map((x, i) => z[i] ? { x, s: z[i][j], top: z[i][j] >= Math.max(...z[i]) - (window.__idTop ?? 0.012) } : null)
+          .filter(o => o && o.top && o.s >= (window.__idMin ?? 0.018)).sort((a, b) => b.s - a.s).map(o => o.x);
+        if (l.length >= Math.max(4, Math.ceil(n * 0.6))) ideas.push({ kind: 'art', title: `${t.emoji} ${t.label}`, sub: `${l.length} cards with this kind of art`, list: l, art: true });
+      });
+      ID.debug = { th: th.map(t => t.label), z };
+    }
+    // a showcase of your best
+    const best = cards.filter(x => +x.c.price > 0).sort((a, b) => b.c.price - a.c.price).slice(0, n);
+    if (best.length >= Math.min(n, 4)) ideas.push({ kind: 'show', title: '💎 Showcase', sub: `Your ${best.length} most valuable cards`, list: best });
+    // most promising first: art themes and big Pokémon pages mixed, each at most one page's worth shown
+    const rank = { show: 0, art: 1, species: 1, trainer: 2, set: 3, rarity: 4 };
+    ideas.sort((a, b) => (rank[a.kind] - rank[b.kind]) || (Math.min(b.list.length, n) - Math.min(a.list.length, n)));
+    ID.ideas = ideas; ID.key = key;
+  } finally { ID.busy = false; }
+  idPaint();
+}
+const idValue = l => l.reduce((a, x) => a + (+x.c.price > 0 ? +x.c.price : 0), 0);
+function idOrder(list, how) {
+  const n = cap(), l = list.slice(0, n);
+  if (how === 'num') return l.slice().sort((a, b) => String(a.c.set).localeCompare(String(b.c.set)) || (parseInt(a.c.number) || 0) - (parseInt(b.c.number) || 0));
+  if (how === 'price') return l.slice().sort((a, b) => (+b.c.price || 0) - (+a.c.price || 0));
+  // showcase: the most valuable in the middle pocket, then outward
+  const cols = { '2x2': 2, '3x3': 3, '4x3': 4 }[S.layout] || 3, rows = Math.ceil(n / cols), cx = (cols - 1) / 2, cy = (rows - 1) / 2;
+  const spots = [...Array(n).keys()].sort((a, b) => Math.hypot(a % cols - cx, Math.floor(a / cols) - cy) - Math.hypot(b % cols - cx, Math.floor(b / cols) - cy));
+  const byVal = l.slice().sort((a, b) => (+b.c.price || 0) - (+a.c.price || 0)), out = Array(n).fill(null);
+  byVal.forEach((x, k) => { out[spots[k]] = x; });
+  return out;
+}
+function idGrid(list, small) {
+  const cols = { '2x2': 2, '3x3': 3, '4x3': 4 }[S.layout] || 3, n = cap();
+  const cells = list.slice(0, n); while (cells.length < n) cells.push(null);
+  return `<div class="id-grid${small ? ' sm' : ''}" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(x => x ? `<span><img src="${esc(x.c.image || x.c.thumb || '')}" alt="" loading="lazy"></span>` : '<span class="e"></span>').join('')}</div>`;
+}
+function idPaint() {
+  const body = $('id-body'), I = ID.ideas || []; if (!body) return;
+  if (!I.length) { body.innerHTML = `<div class="id-wait">Not enough cards for a theme page yet. Add a few more of the same Pokémon or set and check back.</div>`; return; }
+  const undo = ID.undo && ID.undo.user === currentUser ? `<button type="button" class="lb-btn id-undo" onclick="idUndo()">↩ Undo "${esc(ID.undo.title)}" (put the cards back)</button>` : '';
+  body.innerHTML = undo + `<p class="id-lead">Tap one to see the page, choose an order, and make it. Cards already in your binder move to the new page; cards from your collection are added.</p>
+    <div class="id-list">${I.map((d, k) => `<button type="button" class="id-card" onclick="idOpen(${k})">${idGrid(idOrder(d.list, 'show'), true)}
+      <span class="id-t"><b>${esc(d.title)}</b><small>${esc(d.sub)}${d.list.length > cap() ? ` · best ${cap()} fit a page` : ''}</small><i>${fmt(idValue(d.list.slice(0, cap())))}</i></span></button>`).join('')}</div>`;
+}
+function idOpen(k) {
+  const d = ID.ideas[k]; if (!d) return;
+  const paint = () => {
+    const l = idOrder(d.list, ID.order).filter(Boolean), moving = l.filter(x => x.at && !x.locked).length, adding = l.filter(x => !x.at).length, kept = l.filter(x => x.at && x.locked).length;
+    sheet(`<h2 id="lb-sheet-title">${esc(d.title)}</h2><p class="sub">${esc(d.sub)} · ${fmt(idValue(l))}</p>
+      <div class="seg id-seg"><button class="${ID.order === 'show' ? 'on' : ''}" data-o="show">★ Showcase</button><button class="${ID.order === 'num' ? 'on' : ''}" data-o="num">Set &amp; number</button><button class="${ID.order === 'price' ? 'on' : ''}" data-o="price">Price</button></div>
+      ${idGrid(idOrder(d.list, ID.order))}
+      <p class="sub" style="margin-top:.6rem">${moving ? `${moving} move from other pages` : ''}${moving && adding ? ' · ' : ''}${adding ? `${adding} come from your collection` : ''}${kept ? ` · ${kept} on locked pages stay where they are` : ''}</p>
+      <div class="lb-row"><button type="button" class="lb-btn quiet" id="id-no">Not now</button>${peerUser ? '' : `<button type="button" class="lb-btn primary" id="id-go">Make this page</button>`}</div>`);
+    document.querySelectorAll('.id-seg button').forEach(b => b.onclick = () => { ID.order = b.dataset.o; paint(); });
+    $('id-no').onclick = closeSheet;
+    if ($('id-go')) $('id-go').onclick = () => idMake(d);
+  };
+  paint();
+}
+function idUndo() {
+  const u = ID.undo; if (!u || u.user !== currentUser) return;
+  saveActivePages(u.pages); ID.undo = null; ID.ideas = null; S.cur = Math.min(S.cur, u.pages.length - 1); render(); idBuild(); toast(`"${u.title}" undone, cards are back where they were`);
+}
+function idMake(d) {
+  const pages = getPagesArray(), n = cap(), order = idOrder(d.list, ID.order);
+  const page = { title: d.title.replace(/^\p{Extended_Pictographic}\s*/u, ''), cards: Array(n).fill(null) };
+  order.forEach((x, i) => {
+    if (!x || (x.at && x.locked)) return;
+    if (x.at) { const [p, s] = x.at, c = pages[p] && pages[p].cards[s]; if (!c || idKey(c) !== idKey(x.c)) return; pages[p].cards[s] = null; page.cards[i] = c; }
+    else page.cards[i] = { ...x.c };
+  });
+  ID.undo = { pages: JSON.parse(JSON.stringify(pages)), title: page.title, user: currentUser };
+  pages.push(page); saveActivePages(pages);
+  S.cur = pages.length - 1; go.dir = 1; closeSheet(); closeIdeas(); ID.ideas = null; render(); paintTabs();
+  toast(`Made "${page.title}" · page ${pages.length}. Changed your mind? Page ideas has Undo.`);
 }
 /* Page menu: select, sort, lock, add / delete pages, pockets per page */
 function togglePgMenu(open) {
