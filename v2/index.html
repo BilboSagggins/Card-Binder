@@ -1272,6 +1272,25 @@ button { -webkit-tap-highlight-color: transparent; }
 .cs-v { padding-top: .22rem !important; padding-bottom: .22rem !important; }
 .cs-row a.cs-open { margin-top: .3rem !important; padding: .3rem .5rem !important; font-size: .6rem !important; }
 .cs-links { display: flex; gap: .3rem; flex-wrap: wrap; }
+.hm-top { display: flex; justify-content: flex-end; margin: -.2rem 0 .5rem; }
+.hm-edit { appearance: none; padding: .45rem .75rem; border-radius: 99px; background: var(--s1); border: 1px solid var(--line2); color: #c9cfdd; font: 700 .68rem/1 Inter, system-ui, sans-serif; }
+.hm-blk[hidden] { display: none !important; }
+.hm-blk > .hm-sec { margin-top: 1.5rem; }
+.hm-blk:first-of-type > .hm-sec, .hm-blk:first-of-type > .hm-acts, .hm-blk:first-of-type > .hm-story { margin-top: 0; }
+.hc-list { display: flex; flex-direction: column; gap: 6px; margin: .7rem 0 1rem; text-align: left; }
+.hc-row { display: flex; align-items: center; gap: .5rem; padding: .45rem .5rem; border-radius: 14px; background: var(--s2); border: 1px solid var(--line); transition: transform .15s var(--ease), opacity .2s; touch-action: pan-y; }
+.hc-row.drag { transition: none; z-index: 2; position: relative; box-shadow: 0 12px 30px rgba(0,0,0,.6); border-color: rgba(124,107,255,.6); background: var(--s3); }
+.hc-row.off { opacity: .5; }
+.hc-grip { touch-action: none; cursor: grab; padding: .35rem .4rem; color: var(--mut); font-size: 1rem; user-select: none; }
+.hc-on { flex: 1; display: flex; align-items: center; gap: .55rem; font: 700 .8rem Inter, system-ui, sans-serif; color: #fff; min-width: 0; }
+.hc-on input { width: 1.15rem; height: 1.15rem; accent-color: var(--ac); flex: none; }
+.hc-mv { appearance: none; width: 2rem; height: 2rem; border-radius: 10px; border: 1px solid var(--line2); background: var(--s1); color: #dfe4f0; font-weight: 800; }
+.hc-mv:disabled { opacity: .3; }
+.hc-h { margin: .2rem 0 .5rem; text-align: left; font: 800 .86rem Sora, Inter, system-ui, sans-serif; } .hc-h small { display: block; margin-top: .2rem; font: 600 .62rem Inter, system-ui, sans-serif; color: var(--mut); }
+.hc-acts { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.hc-a { appearance: none; padding: .45rem .65rem; border-radius: 99px; background: var(--s1); border: 1px solid var(--line2); color: #aab2c5; font: 700 .7rem/1 Inter, system-ui, sans-serif; }
+.hc-a.on { background: rgba(124,107,255,.22); border-color: rgba(179,168,255,.7); color: #fff; }
+.hc-a b { margin-left: .2rem; padding: .1rem .3rem; border-radius: 99px; background: var(--ac); font-size: .58rem; }
 .sl-open { appearance: none; display: inline-flex; align-items: center; gap: .4rem; margin: .1rem 0 .35rem; padding: .5rem .8rem; border-radius: 99px; border: 1px solid rgba(34,211,238,.45); background: rgba(34,211,238,.12); color: #cffafe; font: 800 .72rem/1 Inter, system-ui, sans-serif; }
 .sl-open b { min-width: 1.2rem; padding: .15rem .35rem; border-radius: 99px; background: #0e7490; color: #fff; font-size: .64rem; text-align: center; }
 .cs-v { position: relative; padding-left: 2.1rem !important; }
@@ -1994,7 +2013,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-30.t3';
+const APP_VERSION = '2026-12-30.t4';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -4554,46 +4573,110 @@ async function renderHome() {
   const name = ($('who-name') && $('who-name').textContent) || 'Your binder';
   const top = owned.filter(x => +x.c.price > 0).sort((a, b) => b.c.price - a.c.price).slice(0, 10);
   const card = (x, extra = '') => `<button type="button" class="hm-card" onclick="hmOpen(${x.pi},${x.si})"><span class="hm-ci">${x.c.image ? `<img src="${esc(x.c.image)}" alt="" loading="lazy">` : ''}</span><b>${esc(x.c.name)}</b>${extra}</button>`;
-  const act = (on, icon, label, hide) => hide ? '' : `<button type="button" class="hm-act" onclick="${on}"><span>${icon}</span>${label}</button>`;
+  const act = (k, on, icon, label, hide) => hide ? '' : `<button type="button" class="hm-act" data-act="${k}" onclick="${on}"><span>${icon}</span>${label}</button>`;
   body.innerHTML = `<h2 id="hm-title" class="sr-only">Home</h2>
-    <section class="hm-hero">
+    <div class="hm-top"><button type="button" class="hm-edit" onclick="hmCustomize()" aria-label="Customize Home">✏️ Customize</button></div>
+    <div class="hm-blk" data-hm="hero"><section class="hm-hero">
       <p class="hm-eyebrow">${esc(name)}</p>
       <div class="hm-total"><span id="hm-val">${hmMoney(total)}</span>${hmSparkSlot()}</div>
       <div id="hm-chg" class="hm-chg"><span class="hm-wait">Working out how it moved…</span></div>
       <div class="hm-stats"><span><b>${owned.length}</b> owned</span><span><b>${need.length}</b> need</span><span><b>${pages.length}</b> page${pages.length === 1 ? '' : 's'}</span></div>
-    </section>
-    <section class="hm-acts">
-      ${act(firstEmpty ? `hmAdd(${firstEmpty[0]},${firstEmpty[1]})` : 'addPage()', '＋', 'Add a card', !mine)}
-      ${act("tabGo('coll')", '📦', 'Collection', !mine)}
-      ${act('openPhotoPage()', '📷', 'Photo page', !mine)}
-      ${act("tabGo('prices')", '🏷️', 'Price check')}
-      ${act('openTradePage()', '⚖️', 'Trade')}
-      ${act('openShareSheet()', '🔗', 'Share', !mine)}
-      ${act('openSetsPage()', '📚', 'Sets')}
-      ${act('openMatchPage()', '🤝', 'Trade match', !mine)}
-      ${act('openGradePage()', '🏅', 'Grade it?', !mine)}
-    </section>
-    <button type="button" class="hm-story" onclick="openStoryPage()"${mine ? '' : ' hidden'}><span>📅</span><span><b>Your ${esc(new Date().toLocaleDateString([], { month: 'long' }))} story</b><small>What you added, what rose, your best pull: a picture to share</small></span><i>›</i></button>
-    <section class="hm-sec" id="hm-sets" hidden></section>
-    <section class="hm-sec" id="hm-rec" hidden></section>
-    <section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
+    </section></div>
+    <div class="hm-blk" data-hm="acts"><section class="hm-acts">
+      ${HM_ACTS.filter(a => hmPrefs().acts.includes(a[0])).sort((a, b) => hmPrefs().acts.indexOf(a[0]) - hmPrefs().acts.indexOf(b[0])).map(([k, on, icon, label, own]) => act(k, k === 'add' ? (firstEmpty ? `hmAdd(${firstEmpty[0]},${firstEmpty[1]})` : 'addPage()') : on, icon, label, own && !mine)).join('')}
+    </section></div>
+    <div class="hm-blk" data-hm="story"><button type="button" class="hm-story" onclick="openStoryPage()"${mine ? '' : ' hidden'}><span>📅</span><span><b>Your ${esc(new Date().toLocaleDateString([], { month: 'long' }))} story</b><small>What you added, what rose, your best pull: a picture to share</small></span><i>›</i></button></div>
+    <div class="hm-blk" data-hm="sets"><section class="hm-sec" id="hm-sets" hidden></section></div>
+    <div class="hm-blk" data-hm="rec"><section class="hm-sec" id="hm-rec" hidden></section></div>
+    <div class="hm-blk" data-hm="ideas"><section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
       <button type="button" class="hm-idt" onclick="openIdeas()"><span class="hm-idg">${top.slice(0, 4).map(x => `<img src="${esc(x.c.image || '')}" alt="" loading="lazy">`).join('')}</span><span><b>Make theme pages from cards you own</b><small>Same Pokémon, art themes like ocean or night sky, one set, or a showcase of your best</small></span></button></section>
-    <section class="hm-sec" id="hm-movers" hidden></section>
-    ${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
-      <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}
-    <section class="hm-sec"><div class="hm-h"><h3>Need list</h3><button type="button" class="hm-link" onclick="tabGo('need')">Open ›</button></div>
+</div>
+    <div class="hm-blk" data-hm="movers"><section class="hm-sec" id="hm-movers" hidden></section></div>
+    <div class="hm-blk" data-hm="top">${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
+      <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}</div>
+    <div class="hm-blk" data-hm="need"><section class="hm-sec"><div class="hm-h"><h3>Need list</h3><button type="button" class="hm-link" onclick="tabGo('need')">Open ›</button></div>
       <button type="button" class="hm-need" onclick="tabGo('need')">
         <span><b>${need.length}</b>cards to find</span><span><b>${fmt(needCost)}</b>to finish</span><span class="${drops ? 'hot' : ''}"><b>${drops}</b>price drop${drops === 1 ? '' : 's'} 🔔</span>
-      </button></section>
-    <section class="hm-sec"><div class="hm-h"><h3>Pages</h3><span>Tap one to go there</span></div>
+      </button></section></div>
+    <div class="hm-blk" data-hm="pages"><section class="hm-sec"><div class="hm-h"><h3>Pages</h3><span>Tap one to go there</span></div>
       <div class="hm-pages">${pages.map((p, pi) => { const cs = (p.cards || []).filter(Boolean), n = (p.cards || []).length || cap(), v = cs.reduce((a, c) => a + (c.status !== 'needed' && +c.price > 0 ? +c.price : 0), 0), im = cs.find(c => c.image);
         return `<button type="button" class="hm-pg${pi === S.cur ? ' cur' : ''}" onclick="hmGoPage(${pi})"><span class="hm-pgi">${im ? `<img src="${esc(im.image)}" alt="" loading="lazy">` : ''}</span><span class="hm-pgt"><b>${p.locked ? '🔒 ' : ''}${esc(p.title || 'Page ' + (pi + 1))}</b><small>${cs.length}/${n} · ${fmt(v)}</small><i style="--f:${Math.round(100 * cs.length / n)}%"></i></span></button>`; }).join('')}</div></section>
-    <section class="hm-sec" id="hm-news" hidden></section>
+</div>
+    <div class="hm-blk" data-hm="news"><section class="hm-sec" id="hm-news" hidden></section></div>
     <p class="hm-foot">Prices are TCGplayer market prices, updated daily. Changes compare each card you own with its price 1, 7 and 30 days ago.</p>`;
+  hmArrange();
+  const on = k => !hmPrefs().hide.includes(k);
   hmMoves(owned, total);
-  hmRecs(owned, need);
-  hmSets();
-  hmNews();
+  if (on('rec')) hmRecs(owned, need);
+  if (on('sets')) hmSets();
+  if (on('news')) hmNews();
+}
+/* ===== Customize Home =====
+   Which sections show, in what order, and which shortcuts: kept with your collection (collections/<you>/prefs/home), so it's the
+   same on every phone, with a copy on this phone for a quick start. New sections added later show up at the end, switched on. */
+const HM_SECTIONS = [['hero', '💰', 'Value & how it moved'], ['acts', '⚡', 'Shortcuts'], ['story', '📅', 'Monthly story'], ['sets', '📚', 'Closest to complete'],
+  ['rec', '✨', 'For you'], ['ideas', '🧩', 'Page ideas'], ['movers', '📈', 'Biggest movers'], ['top', '💎', 'Most valuable'], ['need', '📋', 'Need list'], ['pages', '📄', 'Pages'], ['news', '📰', 'Coming up']];
+const HM_ACTS = [['add', '', '＋', 'Add a card', 1], ['coll', "tabGo('coll')", '📦', 'Collection', 1], ['photo', 'openPhotoPage()', '📷', 'Photo page', 1], ['prices', "tabGo('prices')", '🏷️', 'Price check'],
+  ['trade', 'openTradePage()', '⚖️', 'Trade'], ['share', 'openShareSheet()', '🔗', 'Share', 1], ['sets', 'openSetsPage()', '📚', 'Sets'], ['match', 'openMatchPage()', '🤝', 'Trade match', 1],
+  ['grade', 'openGradePage()', '🏅', 'Grade it?', 1], ['need', "tabGo('need')", '📋', 'Need list'], ['shop', 'openShopList()', '🛍️', 'Shop list', 1], ['ideas', 'openIdeas()', '🧩', 'Page ideas', 1],
+  ['story', 'openStoryPage()', '📅', 'Story', 1], ['dups', 'openDuplicates()', '🔁', 'Duplicates', 1], ['news', 'openNewsPage()', '📰', 'News'], ['gifts', 'openGiftList()', '💝', 'Gifts'], ['sealed', 'openSealedPage()', '🎁', 'Sealed']];
+const HM_DEF = { order: HM_SECTIONS.map(x => x[0]), hide: [], acts: ['add', 'coll', 'photo', 'prices', 'trade', 'share', 'sets', 'match', 'grade'] };
+const HMP = { v: null, ref: null, owner: '' };
+const hmPrefKey = () => 'cardBinder.home.' + ownerOf(currentUser);
+function hmPrefs() {
+  if (!HMP.v || HMP.owner !== ownerOf(currentUser)) { let v = null; try { v = JSON.parse(localStorage.getItem(hmPrefKey()) || 'null'); } catch (e) {} HMP.v = hmFix(v); HMP.owner = ownerOf(currentUser); hmWatchPrefs(); }
+  return HMP.v;
+}
+function hmFix(v) {
+  const keys = HM_SECTIONS.map(x => x[0]), o = (v && Array.isArray(v.order) ? v.order : []).filter(k => keys.includes(k));
+  keys.forEach(k => { if (!o.includes(k)) o.push(k); });
+  return { order: o, hide: (v && Array.isArray(v.hide) ? v.hide : []).filter(k => keys.includes(k)), acts: (v && Array.isArray(v.acts) ? v.acts : HM_DEF.acts).filter(k => HM_ACTS.some(a => a[0] === k)) };
+}
+function hmWatchPrefs() {
+  if (peerUser) return; const path = `collections/${ownerOf(currentUser)}/prefs/home`;
+  if (HMP.ref && HMP.ref.path === path) return; if (HMP.ref) HMP.ref.r.off();
+  const r = db.ref(path); HMP.ref = { r, path };
+  r.on('value', snap => { const v = snap.val(); if (!v) return; HMP.v = hmFix(v); try { localStorage.setItem(hmPrefKey(), JSON.stringify(HMP.v)); } catch (e) {} if (!$('home-page').hidden && !document.querySelector('.hc-list')) renderHome(); }, () => {});
+}
+function hmSavePrefs(v) {
+  HMP.v = hmFix(v); try { localStorage.setItem(hmPrefKey(), JSON.stringify(HMP.v)); } catch (e) {}
+  if (!peerUser) db.ref(`collections/${ownerOf(currentUser)}/prefs/home`).set(HMP.v).catch(() => {});
+}
+function hmArrange() {
+  const body = $('hm-body'), P = hmPrefs(), foot = body.querySelector('.hm-foot'); if (!body) return;
+  P.order.forEach(k => { const el = body.querySelector(`.hm-blk[data-hm="${k}"]`); if (el) body.insertBefore(el, foot); });
+  body.querySelectorAll('.hm-blk').forEach(el => { el.hidden = P.hide.includes(el.dataset.hm); });
+}
+function hmCustomize() {
+  const P = JSON.parse(JSON.stringify(hmPrefs()));
+  const name = k => HM_SECTIONS.find(x => x[0] === k);
+  const paint = () => {
+    sheet(`<h2 id="lb-sheet-title">✏️ Customize Home</h2><p class="sub">Tick what you want to see. Drag ☰ (or use ↑ ↓) to change the order. It's saved for your binders on every phone.</p>
+      <div class="hc-list" id="hc-list">${P.order.map((k, i) => { const [, ic, label] = name(k); const on = !P.hide.includes(k);
+        return `<div class="hc-row${on ? '' : ' off'}" data-k="${k}"><span class="hc-grip" aria-hidden="true">☰</span>
+          <label class="hc-on"><input type="checkbox" ${on ? 'checked' : ''} data-k="${k}"><span>${ic} ${label}</span></label>
+          <button type="button" class="hc-mv" data-mv="-1" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button><button type="button" class="hc-mv" data-mv="1" data-i="${i}" ${i === P.order.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button></div>`; }).join('')}</div>
+      <h3 class="hc-h">⚡ Shortcuts <small>${P.acts.length} on · tap to add or take off; they show in the order you turn them on</small></h3>
+      <div class="hc-acts">${HM_ACTS.map(([k, , ic, label]) => `<button type="button" class="hc-a${P.acts.includes(k) ? ' on' : ''}" data-a="${k}">${ic} ${label}${P.acts.includes(k) ? ` <b>${P.acts.indexOf(k) + 1}</b>` : ''}</button>`).join('')}</div>
+      <div class="lb-row"><button type="button" class="lb-btn quiet" id="hc-reset">Reset</button><button type="button" class="lb-btn quiet" id="hc-x">Cancel</button><button type="button" class="lb-btn primary" id="hc-ok">Save</button></div>`);
+    const L = $('hc-list');
+    L.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { const k = c.dataset.k; P.hide = c.checked ? P.hide.filter(x => x !== k) : [...P.hide, k]; c.closest('.hc-row').classList.toggle('off', !c.checked); });
+    L.querySelectorAll('.hc-mv').forEach(b => b.onclick = () => { const i = +b.dataset.i, j = i + +b.dataset.mv; if (j < 0 || j >= P.order.length) return; [P.order[i], P.order[j]] = [P.order[j], P.order[i]]; paint(); });
+    document.querySelectorAll('.hc-a').forEach(b => b.onclick = () => { const k = b.dataset.a; P.acts = P.acts.includes(k) ? P.acts.filter(x => x !== k) : [...P.acts, k]; paint(); });
+    $('hc-reset').onclick = () => { Object.assign(P, JSON.parse(JSON.stringify(HM_DEF))); paint(); };
+    $('hc-x').onclick = closeSheet;
+    $('hc-ok').onclick = () => { hmSavePrefs(P); closeSheet(); renderHome(); toast('Home saved'); };
+    // drag ☰ to reorder: the row follows your finger and the others make room
+    L.querySelectorAll('.hc-grip').forEach(g => g.onpointerdown = e => {
+      e.preventDefault(); const row = g.closest('.hc-row'), rows = [...L.children], h = row.offsetHeight + 6, y0 = e.clientY, from = rows.indexOf(row); let to = from;
+      row.classList.add('drag'); g.setPointerCapture(e.pointerId);
+      g.onpointermove = ev => { const dy = ev.clientY - y0; row.style.transform = `translateY(${dy}px)`; to = Math.max(0, Math.min(rows.length - 1, from + Math.round(dy / h)));
+        rows.forEach((r, i) => { if (r === row) return; const shift = from < to && i > from && i <= to ? -h : from > to && i < from && i >= to ? h : 0; r.style.transform = shift ? `translateY(${shift}px)` : ''; }); };
+      g.onpointerup = g.onpointercancel = () => { g.onpointermove = g.onpointerup = g.onpointercancel = null; rows.forEach(r => { r.style.transform = ''; }); row.classList.remove('drag');
+        if (to !== from) { const [k] = P.order.splice(from, 1); P.order.splice(to, 0, k); paint(); } };
+    });
+  };
+  paint();
 }
 /* ===== For you: cards like the ones you collect, that you don't have yet =====
    A taste profile from every card in this binder (owned, and Need cards count a little more since you want them): the Pokémon
