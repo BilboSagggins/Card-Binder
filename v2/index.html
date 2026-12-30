@@ -1246,6 +1246,32 @@ button { -webkit-tap-highlight-color: transparent; }
 .tm-more { margin-top: .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); } .tm-more summary { cursor: pointer; margin-bottom: .3rem; }
 .tm-go { width: 100%; margin-top: .7rem; }
 #shoplist-page { z-index: 62; }
+.cs-bar { display: flex; gap: .4rem; align-items: stretch; }
+.cs-ftog { appearance: none; flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .5rem .75rem; border-radius: 12px; background: var(--s2); border: 1px solid var(--line2); color: #dfe4f0; font: 700 .7rem/1.2 Inter, system-ui, sans-serif; text-align: left; }
+.cs-ftog span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-bar { min-width: 0; max-width: 100%; }
+#cs-ctrl, .sc-ctrl { min-width: 0; max-width: 100%; }
+.cs-ftog i { font-style: normal; color: var(--mut); transition: transform .2s; }
+.cs-ftog[aria-expanded="true"] i { transform: rotate(180deg); }
+.cs-bar .sl-open { margin: 0; flex: none; border-radius: 12px; }
+.cs-more { display: flex; flex-direction: column; gap: .4rem; }
+#price-page.cs-folded .cs-more, #price-page.cs-folded #pc-gen { display: none !important; }
+#price-page.cs-folded .np-titles p { display: none; }
+#price-page.cs-folded .np-head { padding-bottom: .55rem !important; gap: .5rem !important; }
+#price-page.cs-folded .sc-sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; padding: .45rem .6rem !important; font-size: .62rem !important; line-height: 1.35 !important; max-height: calc(2.7em + .8rem); }
+#price-page.cs-folded .sc-sum br { display: none; }
+#price-page.cs-folded .sc-sum.open { display: block; max-height: none; }
+#price-page.cs-folded .sc-sum.open br { display: inline; }
+/* tighter listings: more cards on the screen */
+.cs-row { padding: .45rem !important; gap: .55rem !important; grid-template-columns: 2.7rem minmax(0, 1fr) !important; border-radius: 14px !important; }
+.cs-row img, .cs-row .cs-ph { width: 2.7rem !important; }
+.cs-row .cs-t { gap: .12rem; }
+.cs-row .cs-t > b { font-size: .76rem !important; line-height: 1.2 !important; }
+.cs-row .cs-t > span { font-size: .6rem !important; }
+.cs-vs { gap: .25rem !important; margin-top: .25rem !important; }
+.cs-v { padding-top: .22rem !important; padding-bottom: .22rem !important; }
+.cs-row a.cs-open { margin-top: .3rem !important; padding: .3rem .5rem !important; font-size: .6rem !important; }
+.cs-links { display: flex; gap: .3rem; flex-wrap: wrap; }
 .sl-open { appearance: none; display: inline-flex; align-items: center; gap: .4rem; margin: .1rem 0 .35rem; padding: .5rem .8rem; border-radius: 99px; border: 1px solid rgba(34,211,238,.45); background: rgba(34,211,238,.12); color: #cffafe; font: 800 .72rem/1 Inter, system-ui, sans-serif; }
 .sl-open b { min-width: 1.2rem; padding: .15rem .35rem; border-radius: 99px; background: #0e7490; color: #fff; font-size: .64rem; text-align: center; }
 .cs-v { position: relative; padding-left: 2.1rem !important; }
@@ -1754,10 +1780,15 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="pc-mode" role="tablist" aria-label="Mode"><button type="button" role="tab" id="pcm-search" onclick="pcMode('search')">🔍 Search</button><button type="button" role="tab" id="pcm-chart" onclick="pcMode('chart')">📊 Set charts</button><button type="button" role="tab" id="pcm-shop" onclick="pcMode('shop')">🏪 Shops</button></div>
     <div id="cs-ctrl" class="sc-ctrl" hidden>
       <input type="search" id="cs-q" class="tk-find" placeholder="Pokémon or card name, e.g. Charizard, Umbreon ex" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="csSoon()">
-      <div id="cs-shops"></div>
-      <button type="button" id="sl-open" class="sl-open" onclick="openShopList()">🛍️ My list for the shop <b id="sl-n">0</b></button>
-      <div class="tk-tabs" id="cs-games" role="tablist" aria-label="Game"></div>
-      <div class="sc-opts" id="cs-opts"></div>
+      <div class="cs-bar">
+        <button type="button" id="cs-ftog" class="cs-ftog" onclick="csFold()" aria-expanded="false" aria-controls="cs-more"><span id="cs-fsum">Filters</span><i>▾</i></button>
+        <button type="button" id="sl-open" class="sl-open" onclick="openShopList()" title="Your list for this shop">🛍️ My list <b id="sl-n">0</b></button>
+      </div>
+      <div id="cs-more" class="cs-more">
+        <div id="cs-shops"></div>
+        <div class="tk-tabs" id="cs-games" role="tablist" aria-label="Game"></div>
+        <div class="sc-opts" id="cs-opts"></div>
+      </div>
     </div>
     <div id="sc-ctrl" class="sc-ctrl" hidden>
       <div class="tk-tabs" id="sc-games" role="tablist" aria-label="Game"></div>
@@ -1963,7 +1994,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-30.t2';
+const APP_VERSION = '2026-12-30.t3';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -7767,6 +7798,7 @@ function pcGenPaint() {
 const pcGen = () => { const el = $('pc-gen'); return el && !el.hidden ? PC.gen || '' : ''; };
 function pcGenChanged() { if (PC.mode === 'chart') { SC.all = false; scRender(); } else if (PC.mode === 'shop') { if (PC.gen) CS.check = 'all'; csRender(); } else pcSearch(); }
 function pcMode(m, first) {
+  queueMicrotask(csFoldPaint);
   PC.mode = ['chart', 'shop'].includes(m) ? m : 'search';
   ['search', 'chart', 'shop'].forEach(k => $('pcm-' + k).setAttribute('aria-selected', PC.mode === k));
   $('pc-q').hidden = $('pc-tabs').hidden = PC.mode !== 'search'; $('sc-ctrl').hidden = PC.mode !== 'chart'; $('cs-ctrl').hidden = PC.mode !== 'shop';
@@ -7776,7 +7808,21 @@ function pcMode(m, first) {
   else { pcSearch(); if (first) setTimeout(() => $('pc-q').focus(), 60); }
 }
 /* ===== Card Quest search: everything they have in stock for a name, each copy against market for its condition ===== */
-const CS = { game: 'pokemon', sort: 'deal', timer: null, check: 'deals', min: 5 };
+const CS = { game: 'pokemon', sort: 'deal', timer: null, check: 'deals', min: 5, fold: (() => { try { return localStorage.getItem('cardBinder.csFold') !== '0'; } catch (e) { return true; } })() };
+// Shops filters fold into one line (shop · game · what's shown) so more listings fit on the screen; remembered on this phone
+function csFold(open) {
+  CS.fold = open === undefined ? !CS.fold : !open; try { localStorage.setItem('cardBinder.csFold', CS.fold ? '1' : '0'); } catch (e) {}
+  csFoldPaint();
+}
+function csFoldPaint() {
+  const pp = $('price-page'); if (!pp) return;
+  pp.classList.toggle('cs-folded', PC.mode === 'shop' && CS.fold);
+  const t = $('cs-ftog'); if (t) t.setAttribute('aria-expanded', String(!CS.fold));
+  const raw = ($('cs-q') || {}).value ? $('cs-q').value.trim() : '', gen = CS.game === 'onepiece' ? '' : pcGen();
+  const what = raw ? (CS_SORTS.find(x => x[0] === CS.sort) || [, ''])[1] : { deals: '🔥 NM 20%+ under', big: '📉 Big gaps', gaps: '⚖️ Their own prices', all: '📋 All' }[CS.check] || '';
+  const sum = $('cs-fsum'); if (sum) sum.textContent = [shopName(), CS.game === 'onepiece' ? 'One Piece' : 'Pokémon', gen ? 'Gen ' + gen : '', what, !raw && (CS.check === 'deals' || CS.check === 'big') ? '$' + CS.min + '+' : ''].filter(Boolean).join(' · ');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#price-page.cs-folded .sc-sum'); if (b) b.classList.toggle('open'); });
 const CS_SORTS = [['deal', 'Best deal'], ['high', 'Price ↓'], ['low', 'Price ↑']];
 function csSoon() { clearTimeout(CS.timer); CS.timer = setTimeout(csRender, 160); }
 // The TCGplayer card a shop listing is (for its picture and market price): same number and name, best set agreement
@@ -7789,7 +7835,7 @@ function csTcgFor(it, g) {
 }
 async function csRender() {
   const box = $('pc-list'), g = CS.game;
-  $('cs-shops').innerHTML = shopPicker(); pcGenPaint();
+  $('cs-shops').innerHTML = shopPicker(); pcGenPaint(); queueMicrotask(csFoldPaint);
   $('cs-games').innerHTML = [['pokemon', 'Pokémon'], ['onepiece', 'One Piece']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === g}" onclick="CS.game='${k}';csRender()">${l}</button>`).join('');
   $('cs-opts').innerHTML = `<span>Sort</span>${CS_SORTS.map(([k, l]) => `<button type="button" aria-selected="${CS.sort === k}" onclick="CS.sort='${k}';csRender()">${l}</button>`).join('')}`;
   if (!SHOP.data || !TCG_LISTS[g]) { box.innerHTML = `<p class="pc-note">⏳ Loading ${esc(shopName())}\u2019s stock…</p>`; await Promise.all([loadShop(), loadTcgList(g)]); if (PC.mode !== 'shop') return; }
