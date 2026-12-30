@@ -4899,7 +4899,7 @@ async function scCompute() {
     const total = main.length || all.length, cost = missing.filter(m => m.main).reduce((a, m) => a + (+m.e[0] || 0), 0);
     out.push({ ...st, name: info[1] || (L.groups && L.groups[st.gid]) || 'Set', date: info[2] || '', code: info[3] || '', total, haveMain, haveAll, extra: all.length - main.length, missing, cost, pct: haveMain / Math.max(1, total) });
   });
-  return out.filter(x => x.haveAll >= 2).sort((a, b) => b.pct - a.pct || b.haveMain - a.haveMain);
+  return out.filter(x => x.haveAll >= 2 && !/promo/i.test(x.name)).sort((a, b) => b.pct - a.pct || b.haveMain - a.haveMain);
 }
 async function scBuild() {
   const body = $('sets-body'), key = currentUser + '|' + getPagesArray().reduce((a, p) => a + (p.cards || []).filter(Boolean).length, 0);
@@ -4942,7 +4942,7 @@ function scOpen(k) {
    card), and it works out what you'd keep after grading, shipping and selling fees against just selling it raw. Prices you type
    and the fee settings stay on this phone. */
 const GR_KEY = () => 'cardBinder.grade.' + ownerOf(currentUser);
-function grLoad() { try { return JSON.parse(localStorage.getItem(GR_KEY()) || '{}'); } catch (e) { return {}; } }
+function grLoad() { let d = {}; try { d = JSON.parse(localStorage.getItem(GR_KEY()) || '{}') || {}; } catch (e) {} d.fees = { grade: 25, ship: 10, sell: 13, ...(d.fees || {}) }; return d; }
 function grSave(d) { try { localStorage.setItem(GR_KEY(), JSON.stringify(d)); } catch (e) {} }
 function openGradePage() { npOpen('grade-page'); grPaint(); }
 function closeGradePage() { npClose('grade-page'); }
@@ -4960,7 +4960,7 @@ function grRow(x, d) {
 }
 async function grPaint() {
   const body = $('grade-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Finding your best cards…</div>`;
-  const d = grLoad(); d.fees = d.fees || { grade: 25, ship: 10, sell: 13 };
+  const d = grLoad();
   const cards = (await idCards()).filter(x => +x.c.price >= 20).sort((a, b) => b.c.price - a.c.price).slice(0, 60);
   body.innerHTML = `<div class="gr-fees"><b>Your costs</b>
       <label>Grading $<input type="number" inputmode="decimal" min="0" id="gr-fee" value="${d.fees.grade}"></label>
@@ -5044,9 +5044,18 @@ async function stShare() {
     T(fmt(best.price), 460, ly + 80, '800 64px Sora, Inter, sans-serif', '#34d399');
     y += 520;
   }
+  else y += 10;
   const stats = [[fmt(ST.total), 'binder value'], [(ST.rise >= 0 ? '+' : '−') + fmt(Math.abs(ST.rise)), 'price change, 30 days'], [String(ST.got.length), 'from your Need list'], [String(ST.owned), 'cards owned']];
   stats.forEach(([v, l], i) => { const x = 80 + (i % 2) * 470, yy = y + Math.floor(i / 2) * 170; g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.roundRect(x, yy, 450, 150, 26); g.fill();
     T(v, x + 36, yy + 78, '800 56px Sora, Inter, sans-serif', i === 1 ? (ST.rise >= 0 ? '#6ee7b7' : '#fda4af') : '#fff'); T(l, x + 36, yy + 122, '600 28px Inter, sans-serif', '#b9c0d3'); });
+  y += 2 * 170 + 30;
+  if (ST.risers.length && y < H - 260) {
+    T('BIGGEST RISERS THIS MONTH', 80, y + 40, '800 28px Inter, sans-serif', '#9aa3b6'); y += 70;
+    for (const r of ST.risers) { if (y > H - 170) break; const im = await load(r.c.thumb || r.c.image);
+      if (im) { g.save(); g.beginPath(); g.roundRect(80, y, 70, 98, 8); g.clip(); g.drawImage(im, 80, y, 70, 98); g.restore(); }
+      g.font = '700 38px Inter, sans-serif'; let nm = String(r.c.name); while (g.measureText(nm).width > 620 && nm.length > 4) nm = nm.slice(0, -2); if (nm !== String(r.c.name)) nm += '…';
+      T(nm, 175, y + 62, '700 38px Inter, sans-serif', '#fff'); T('+' + fmt(r.d), W - 80, y + 62, '800 40px Sora, Inter, sans-serif', '#6ee7b7', 'right'); y += 120; }
+  }
   T('Made with Card Binder', W / 2, H - 60, '700 28px Inter, sans-serif', 'rgba(255,255,255,.45)', 'center');
   let blob = null; try { blob = await new Promise(r => cv.toBlob(r, 'image/png')); } catch (e) { tainted = true; }
   if (!blob) {   // the card picture's server didn't allow drawing it: draw again without it
