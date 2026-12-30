@@ -321,38 +321,6 @@
   .sp-type { font: 700 .58rem/1.2 Inter, system-ui, sans-serif; color: #fbbf24; text-transform: uppercase; letter-spacing: .05em; }
   .sp-row { display: flex; justify-content: space-between; align-items: center; gap: .3rem; font: 600 .65rem/1.2 Inter, system-ui, sans-serif; color: #98a1b6; }
   .sp-row b { color: #34d399; font-size: .78rem; }
-  .sl-img { position: relative; aspect-ratio: 2.5 / 3.5; border-radius: 6px; overflow: hidden; background: #080a12; border: 3px solid var(--c, #3e465c); }
-  .sl-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sl-label { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: .28rem .3rem; background: var(--c, #3e465c); color: #fff; font: 900 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .04em; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
-  .sl-val { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; font: 600 .62rem/1.2 Inter, system-ui, sans-serif; color: #98a1b6; }
-  .sl-val b { color: #34d399; font-size: .82rem; }
-  .sl-val b.none { color: #fbbf24; font-size: .66rem; }
-  .sl-grid .np-card { cursor: pointer; }
-  .sl-sheet { position: fixed; inset: 0; z-index: 75; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.7); backdrop-filter: blur(3px); }
-  .sl-sheet[hidden] { display: none; }
-  .sl-card { width: min(30rem, 100%); max-height: 92vh; overflow-y: auto; background: #11141f; border: 1px solid #2b3144; border-bottom: 0; border-radius: 18px 18px 0 0; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); color: #f3f5fa; display: flex; flex-direction: column; gap: .7rem; font: 500 .78rem/1.4 Inter, system-ui, sans-serif; }
-  .sl-top { display: grid; grid-template-columns: 4.6rem 1fr auto; gap: .7rem; align-items: start; }
-  .sl-top img { width: 4.6rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 5px; background: #080a12; }
-  .sl-top h3 { margin: 0; font: 800 .95rem/1.25 Inter, system-ui, sans-serif; }
-  .sl-top p { margin: .2rem 0 0; color: #98a1b6; font-size: .72rem; }
-  .sl-x { appearance: none; border: 1px solid #2b3144; background: #1b1f2e; color: #e2e6ef; width: 2rem; height: 2rem; border-radius: 9px; font-weight: 800; }
-  .sl-lbl { font: 800 .62rem/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #98a1b6; margin-bottom: -.25rem; }
-  .sl-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .sl-chips button { appearance: none; border: 1px solid #2b3144; background: #080a12; color: #cbd1de; border-radius: 999px; padding: .5rem .7rem; font: 800 .74rem/1 Inter, system-ui, sans-serif; }
-  .sl-chips button[aria-pressed="true"] { background: var(--c, #7058ff); border-color: var(--c, #a394ff); color: #fff; }
-  .sl-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .sl-in { width: 100%; box-sizing: border-box; background: #080a12; border: 1px solid #2b3144; border-radius: 10px; padding: .6rem .7rem; color: #f3f5fa; font: 600 16px Inter, system-ui, sans-serif; }
-  .sl-links { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
-  .sl-links a { display: block; padding: .6rem .5rem; border-radius: 10px; background: #1b1f2e; border: 1px solid #2b3144; color: #e2e6ef; font: 700 .7rem/1.2 Inter, system-ui, sans-serif; text-decoration: none; text-align: center; }
-  .sl-links a small { display: block; font-weight: 500; color: #98a1b6; font-size: .58rem; margin-top: .15rem; }
-  .sl-btns { display: flex; gap: .5rem; }
-  .sl-btns button { appearance: none; flex: 1; border: 0; border-radius: 12px; padding: .8rem; font: 800 .82rem/1 Inter, system-ui, sans-serif; }
-  .sl-save { background: #10b981; color: #022c22; }
-  .sl-del { flex: 0 0 auto !important; background: #3f0d1a; color: #fda4af; padding: .8rem 1rem !important; }
-  .pc-slab { display: flex; flex-wrap: wrap; gap: .35rem; grid-column: 1 / -1; }
-  .pc-slab span { width: 100%; font: 800 .6rem/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #98a1b6; }
-  .pc-slab a, .pc-slab button { appearance: none; border: 1px solid #2b3144; background: #1b1f2e; color: #e2e6ef; border-radius: 8px; padding: .45rem .6rem; font: 700 .66rem/1 Inter, system-ui, sans-serif; text-decoration: none; }
-  .pc-slab button { background: #4c0519; border-color: #be123c; color: #ffe4e6; }
   .sp-link { font: 700 .6rem/1 Inter, system-ui, sans-serif; color: #d6d0ff; text-decoration: none; }
   /* Price check */
   .pc-list { max-width: 44rem; margin: 0 auto; padding: .5rem .7rem 3rem; display: flex; flex-direction: column; gap: .45rem; }
@@ -1214,6 +1182,97 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.more-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hm-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hm-story { appearance: none; width: 100%; margin-top: .6rem; display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 18px; color: var(--tx); text-align: left;
+  background: linear-gradient(135deg, rgba(219,39,119,.22), rgba(124,107,255,.14) 55%, rgba(16,19,29,.9)); border: 1px solid rgba(244,114,182,.3); }
+.hm-story > span:first-child { font-size: 1.5rem; }
+.hm-story > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: .2rem; }
+.hm-story b { font: 800 .86rem/1.2 Sora, Inter, system-ui, sans-serif; } .hm-story small { font: 600 .66rem/1.35 Inter, system-ui, sans-serif; color: #c7cce0; }
+.hm-story i { font-style: normal; font-size: 1.3rem; color: #c7cce0; }
+.sc-list { display: flex; flex-direction: column; gap: .5rem; }
+.sc-row { appearance: none; position: relative; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; padding: .75rem .85rem .7rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); color: var(--tx); text-align: left; width: 100%; margin-bottom: .45rem; }
+.sc-list .sc-row { margin: 0; }
+.sc-row:active { transform: scale(.98); }
+.sc-t { display: flex; flex-direction: column; gap: .15rem; min-width: 0; } .sc-t b { font: 800 .82rem/1.2 Sora, Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sc-t small { font: 600 .62rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-n { text-align: right; display: flex; flex-direction: column; } .sc-n b { font: 800 1.05rem/1 Sora, Inter, system-ui, sans-serif; } .sc-n b small { font-size: .7rem; color: var(--mut); } .sc-n > small { font: 600 .58rem Inter, system-ui, sans-serif; color: var(--ac-l); margin-top: .2rem; }
+.sc-bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 6px; margin-top: .35rem; background: linear-gradient(90deg, var(--own), #22d3ee var(--f), rgba(255,255,255,.07) var(--f)); }
+.sc-c { grid-column: 1 / -1; font: 700 .64rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-row.sm { padding: .6rem .75rem; }
+.sc-miss { display: flex; flex-direction: column; margin: .6rem 0; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); overflow: hidden; max-height: 52vh; overflow-y: auto; text-align: left; }
+.sc-m { display: grid; grid-template-columns: 2.2rem 1fr auto auto; gap: .6rem; align-items: center; padding: .45rem .6rem; border-top: 1px solid var(--line); }
+.sc-m:first-child { border-top: 0; }
+.sc-m img { width: 2.2rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 4px; background: var(--s3); }
+.sc-m span { display: flex; flex-direction: column; gap: .1rem; min-width: 0; } .sc-m b { font: 700 .74rem/1.2 Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sc-m small { font: 600 .6rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-m i { font: 800 .76rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.sc-m button { appearance: none; border: 1px solid rgba(124,107,255,.5); background: rgba(124,107,255,.16); color: #e4e0ff; border-radius: 99px; padding: .35rem .6rem; font: 800 .62rem Inter, system-ui, sans-serif; }
+.sc-m em { font: 700 .58rem Inter, system-ui, sans-serif; font-style: normal; color: var(--need); }
+.gr-fees { display: flex; flex-wrap: wrap; gap: .45rem .8rem; align-items: center; padding: .8rem .9rem; margin-bottom: .8rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); font: 700 .72rem Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-fees b { width: 100%; color: #fff; font: 800 .8rem Sora, Inter, system-ui, sans-serif; }
+.gr-fees input, .gr-in input { width: 4.4rem; padding: .45rem .5rem; border-radius: 10px; background: #0b0e17; border: 1px solid var(--line2); color: #fff; font: 700 .85rem Inter, system-ui, sans-serif; }
+.gr-fees small { width: 100%; font-weight: 500; font-size: .62rem; line-height: 1.4; }
+.gr-list { display: flex; flex-direction: column; gap: .5rem; }
+.gr-row { display: grid; grid-template-columns: 3.4rem 1fr; gap: .7rem; padding: .6rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+.gr-row img { width: 3.4rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 6px; background: var(--s3); }
+.gr-t { display: flex; flex-direction: column; gap: .3rem; min-width: 0; } .gr-t b { font: 800 .8rem/1.2 Inter, system-ui, sans-serif; } .gr-t small { font: 600 .62rem/1.3 Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-in { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-in input { width: 5.2rem; }
+.gr-in a { color: var(--ac-l); font-weight: 800; text-decoration: none; }
+.gr-m { color: #c9cfdd !important; }
+.gr-v { font: 800 .7rem Inter, system-ui, sans-serif; font-style: normal; } .gr-v.ok { color: var(--own); } .gr-v.meh { color: var(--gold); } .gr-v.no { color: var(--need); }
+.st-card { padding: 1.3rem 1.2rem; border-radius: 26px; border: 1px solid var(--line2); background: linear-gradient(160deg, #2a1f6b, #11141f 55%, #0b3a4a); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.st-k { margin: 0; font: 800 .62rem/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #c9c3ff; }
+.st-big { margin: .5rem 0 .2rem; font: 800 2rem/1.05 Sora, Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #fff; }
+.st-sub { margin: 0; font: 600 .76rem Inter, system-ui, sans-serif; color: #b9c0d3; }
+.st-best { display: flex; gap: .9rem; align-items: center; margin: 1rem 0; }
+.st-best img { width: 6.5rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+.st-best span { display: flex; flex-direction: column; gap: .3rem; } .st-best small { font: 800 .58rem Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9aa3b6; }
+.st-best b { font: 800 1rem/1.2 Sora, Inter, system-ui, sans-serif; color: #fff; } .st-best i { font: 800 1.3rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .9rem; }
+.st-grid span { display: flex; flex-direction: column; gap: .2rem; padding: .65rem .75rem; border-radius: 14px; background: rgba(255,255,255,.07); font: 600 .62rem Inter, system-ui, sans-serif; color: #b9c0d3; }
+.st-grid b { font: 800 1.05rem Sora, Inter, system-ui, sans-serif; color: #fff; } .st-grid .up b { color: #6ee7b7; } .st-grid .down b { color: #fda4af; }
+.st-h { margin: 1rem 0 .45rem; font: 800 .6rem Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9aa3b6; }
+.st-r { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; } .st-r img { width: 1.9rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 4px; }
+.st-r b { flex: 1; font: 700 .74rem Inter, system-ui, sans-serif; color: #fff; } .st-r i { font: 800 .78rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: #6ee7b7; }
+.st-new { display: flex; gap: .35rem; flex-wrap: wrap; } .st-new img { width: 2.6rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 5px; }
+.tm-f { margin-bottom: 1.2rem; padding: .9rem; border-radius: 20px; background: var(--s1); border: 1px solid var(--line); }
+.tm-f .hm-h { margin: 0 0 .6rem; }
+.tm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; text-align: left; }
+.tm-h { margin: 0 0 .4rem; font: 800 .64rem Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); } .tm-h small { color: var(--own); letter-spacing: 0; }
+.tm-c { display: grid; grid-template-columns: 1.7rem 1fr auto; gap: .4rem; align-items: center; padding: .25rem 0; }
+.tm-c img { width: 1.7rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 3px; background: var(--s3); }
+.tm-c b { font: 700 .64rem/1.2 Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tm-c i { font: 800 .62rem Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.tm-e { font: 600 .64rem/1.4 Inter, system-ui, sans-serif; color: #5d6680; margin: 0; }
+.tm-more { margin-top: .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); } .tm-more summary { cursor: pointer; margin-bottom: .3rem; }
+.tm-go { width: 100%; margin-top: .7rem; }
+.id-body { max-width: 44rem; margin: 0 auto; padding: 1rem .9rem 2rem; }
+.id-undo { width: 100%; margin: 0 0 .8rem; }
+.id-lead { margin: 0 .2rem .9rem; font: 600 .72rem/1.45 Inter, system-ui, sans-serif; color: var(--mut); }
+.id-wait { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 3rem 1rem; text-align: center; font: 600 .8rem/1.5 Inter, system-ui, sans-serif; color: var(--mut); }
+.spin { width: 1.1rem; height: 1.1rem; border-radius: 99px; border: 2px solid rgba(255,255,255,.15); border-top-color: var(--ac-l); animation: v2spin .8s linear infinite; flex: none; }
+@keyframes v2spin { to { transform: rotate(360deg); } }
+.id-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (min-width: 640px) { .id-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.id-card { appearance: none; display: flex; flex-direction: column; gap: .55rem; padding: .55rem; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); color: var(--tx); text-align: left; transition: transform .12s; }
+.id-card:active { transform: scale(.97); }
+.id-t { display: flex; flex-direction: column; gap: .2rem; padding: 0 .15rem .1rem; }
+.id-t b { font: 800 .82rem/1.2 Sora, Inter, system-ui, sans-serif; }
+.id-t small { font: 600 .62rem/1.3 Inter, system-ui, sans-serif; color: var(--mut); }
+.id-t i { font: 800 .72rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.id-grid { display: grid; gap: .35rem; padding: .45rem; border-radius: 14px; background: linear-gradient(180deg, #171b29, #0d1019); border: 1px solid var(--line); margin: .3rem 0 0; }
+.id-grid.sm { gap: 3px; padding: 4px; border-radius: 12px; margin: 0; }
+.id-grid span { aspect-ratio: 2.5 / 3.5; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.04); }
+.id-grid.sm span { border-radius: 3px; }
+.id-grid span.e { border: 1px dashed rgba(255,255,255,.1); background: none; }
+.id-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.id-seg { margin: .7rem 0 .2rem; justify-content: center; }
+.hm-idt { appearance: none; width: 100%; display: flex; align-items: center; gap: .85rem; padding: .7rem; border-radius: 18px; text-align: left; color: var(--tx);
+  background: linear-gradient(135deg, rgba(34,211,238,.12), rgba(16,19,29,.9) 60%); border: 1px solid rgba(34,211,238,.25); }
+.hm-idt > span:last-child { display: flex; flex-direction: column; gap: .25rem; }
+.hm-idt b { font: 800 .82rem/1.25 Sora, Inter, system-ui, sans-serif; }
+.hm-idt small { font: 600 .66rem/1.35 Inter, system-ui, sans-serif; color: var(--mut); }
+.hm-idg { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 3.6rem; padding: 3px; border-radius: 10px; background: #0d1019; }
+.hm-idg img { width: 100%; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 3px; display: block; }
 .rc-chips { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1rem .6rem; padding: 0 1rem; scrollbar-width: none; }
 .rc-chips::-webkit-scrollbar { display: none; }
 .rc-chips button { appearance: none; flex: none; padding: .45rem .7rem; border-radius: 99px; background: var(--s1); border: 1px solid var(--line2); color: #c9cfdd; font: 700 .68rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
@@ -1327,14 +1386,18 @@ button { -webkit-tap-highlight-color: transparent; }
     <div id="tools-row">
       <section class="mg"><h3>Add cards</h3><div class="more-list">
         <button type="button" class="mu" onclick="openPhotoPage()"><span>📷</span><b>Photo page</b><small>Photograph a page of your real binder and add it here</small></button>
+        <button type="button" class="mu" onclick="openIdeas()"><span>🧩</span><b>Page ideas</b><small>Theme pages from cards you own: same Pokémon, art, set, showcase</small></button>
         <button type="button" class="mu" onclick="tabGo('coll')"><span>📦</span><b>Collection</b><small>Tap or drag your cards into pockets</small></button>
         <button type="button" class="mu" onclick="openDuplicates()"><span>🔁</span><b>Duplicates</b><small>Cards you have more than once across your binders</small></button>
       </div></section>
       <section class="mg"><h3>Your stuff</h3><div class="more-tiles">
         <button type="button" onclick="openSealedPage()" class="tt" style="--tt:#d97706"><span>🎁</span>Sealed</button>
-        <button type="button" onclick="openSlabPage()" class="tt" style="--tt:#be123c"><span>🏅</span>Slabs</button>
         <button type="button" onclick="openGiftList()" class="tt" style="--tt:#be185d"><span>💝</span>Gifts</button>
         <button type="button" onclick="openTradePage()" class="tt" style="--tt:#0369a1"><span>⚖️</span>Trade</button>
+        <button type="button" onclick="openSetsPage()" class="tt" style="--tt:#059669"><span>📚</span>Sets</button>
+        <button type="button" onclick="openGradePage()" class="tt" style="--tt:#ca8a04"><span>🏅</span>Grade it?</button>
+        <button type="button" onclick="openStoryPage()" class="tt" style="--tt:#db2777"><span>📅</span>Story</button>
+        <button type="button" onclick="openMatchPage()" class="tt" style="--tt:#2563eb"><span>🤝</span>Trade match</button>
         <button type="button" id="tt-news" onclick="openNewsPage()" class="tt" style="--tt:#7c3aed"><span>📰</span>News</button>
         <button type="button" onclick="openCover()" class="tt" style="--tt:#b45309"><span>🎨</span>Cover</button>
       </div></section>
@@ -1354,6 +1417,40 @@ button { -webkit-tap-highlight-color: transparent; }
       </div>
     </div>
   </div>
+</div>
+
+<!-- Page ideas: suggested pages made from cards you own (same Pokémon, trainer, set, rarity, art theme, showcase) -->
+<div id="ideas-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="ideas-title">
+  <div class="np-head">
+    <button type="button" class="np-x" onclick="closeIdeas()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="ideas-title">🧩 Page ideas</h2><p>Pages you could make from cards you already own</p></div>
+  </div>
+  <div class="id-body" id="id-body"></div>
+</div>
+
+<!-- 📚 Sets: how close you are to finishing each set, cheapest missing cards first -->
+<div id="sets-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sets-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeSetsPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="sets-title">📚 Set completion</h2><p>How close you are to every set you collect</p></div></div>
+  <div class="id-body" id="sets-body"></div>
+</div>
+<!-- 🏅 Grade it?: your best cards, what a PSA 10 sells for, and whether grading pays -->
+<div id="grade-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="grade-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeGradePage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="grade-title">🏅 Grade it?</h2><p>Is a PSA 10 worth more than the cost of grading?</p></div></div>
+  <div class="id-body" id="grade-body"></div>
+</div>
+<!-- 📅 Binder story: this month in your binder, as a picture you can share -->
+<div id="story-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="story-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeStoryPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="story-title">📅 Binder story</h2><p>Your month in cards</p></div></div>
+  <div class="id-body" id="story-body"></div>
+</div>
+<!-- 🤝 Trade match: your spares against friends' Need lists, and theirs against yours -->
+<div id="match-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="match-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeMatchPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="match-title">🤝 Trade match</h2><p>Your spares for their Need list, and theirs for yours</p></div></div>
+  <div class="id-body" id="match-body"></div>
 </div>
 
 <!-- Home: the binder at a glance (value and how it moved, biggest movers, most valuable, pages, Need list, shortcuts) -->
@@ -1459,7 +1556,6 @@ button { -webkit-tap-highlight-color: transparent; }
           <button onclick="setMode('name')" id="m-name" class="px-3 py-1 text-xs font-semibold rounded-md">🔍 Cards</button>
           <button onclick="setMode('num')" id="m-num" class="px-3 py-1 text-xs font-semibold rounded-md">Pokémon + Number</button>
           <button onclick="setMode('set')" id="m-set" class="px-3 py-1 text-xs font-semibold rounded-md">Browse Set</button>
-          <button onclick="setMode('scan')" id="m-scan" class="px-3 py-1 text-xs font-semibold rounded-md">📸 Scan</button>
           <button onclick="setMode('custom')" id="m-custom" class="px-3 py-1 text-xs font-semibold rounded-md">📷 Custom</button>
           <button onclick="setMode('coll')" id="m-coll" class="px-3 py-1 text-xs font-semibold rounded-md">📦 Collection</button>
           <button onclick="setMode('sealed')" id="m-sealed" class="hidden px-3 py-1 text-xs font-semibold rounded-md">🎁 Sealed</button>
@@ -1516,22 +1612,6 @@ button { -webkit-tap-highlight-color: transparent; }
         <datalist id="art-words"></datalist>
       </div>
       </div>
-      </div>
-      <!-- Card scanner: a photo is read on the phone (Tesseract) and matched to the price lists by name and number -->
-      <div id="scan-panel" class="hidden flex-col gap-3">
-        <button type="button" id="scan-live-btn" class="ph-live-btn" style="margin:0" onclick="scLiveStart()"><span>📹</span>Scan live<small>Hold the card in the frame. It finds the card by itself, no photo to take.</small></button>
-        <div id="scan-live" hidden>
-          <div id="scan-live-box" class="ph-live"><video id="scan-video" playsinline muted autoplay></video><canvas id="scan-guide"></canvas>
-            <div class="ph-live-t"><span id="scan-live-t">Starting the camera…</span><i class="ph-live-bar"><b id="scan-live-fill"></b></i></div></div>
-          <div class="lb-row" style="margin-top:.6rem"><button type="button" class="lb-btn quiet" onclick="scLiveStop(true)">Cancel</button><button type="button" class="lb-btn quiet" id="scan-torch" hidden onclick="scTorch()">🔦 Light</button><button type="button" class="lb-btn" id="scan-use" onclick="scLiveUse()">Show matches</button></div>
-        </div>
-        <div class="scan-btns">
-          <label class="scan-btn"><input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanFile(this)"><span>📷</span>Take photo</label>
-          <label class="scan-btn alt"><input type="file" accept="image/*" class="hidden" onchange="scanFile(this)"><span>🖼️</span>Choose photo</label>
-        </div>
-        <div id="scan-view" class="scan-view hidden"><img id="scan-img" alt="Your photo"><div><p id="scan-status" class="scan-status"></p>
-          <div class="scan-fix"><input id="scan-name" class="field !py-1.5 !text-xs" placeholder="Card name"><input id="scan-num" class="field !py-1.5 !text-xs" placeholder="Number"><button type="button" class="btn-p !py-1.5 !text-xs" onclick="scanLookup()">Look up</button></div></div></div>
-        <p class="scan-tip">Tip: fill the photo with the card, in good light, avoiding glare. You'll pick the right match below.</p>
       </div>
       <!-- older Owned / Need buttons, kept for code that paints them -->
       <span class="hidden"><button onclick="setStatus('owned')" id="a-owned"></button><button onclick="setStatus('needed')" id="a-needed"></button></span>
@@ -1718,19 +1798,6 @@ button { -webkit-tap-highlight-color: transparent; }
   <div id="gl-list" class="np-grid"></div>
 </div>
 
-<!-- Graded slabs you own: card + company + grade + cert + your value; one-tap price research -->
-<div id="slab-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sl-title">
-  <div class="np-head">
-    <button type="button" class="np-x" onclick="closeSlabPage()" aria-label="Close">✕</button>
-    <div class="np-titles"><h2 id="sl-title">Slabs</h2><p id="sl-sub"></p></div>
-    <div class="np-acts"><span class="sp-hint">PSA · BGS · CGC · SGC · TAG</span><button type="button" class="np-lock on" onclick="openSlabSearch()">＋ Add slab</button></div>
-  </div>
-  <div id="sl-grid" class="np-grid sp-grid sl-grid"></div>
-</div>
-<div id="slab-sheet" class="sl-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="ss-title">
-  <div class="sl-card" id="ss-body"></div>
-</div>
-
 <!-- Trade analyzer: what you give vs what you get, with a multiplier on each side -->
 <div id="trade-page" class="np tp" hidden role="dialog" aria-modal="true" aria-labelledby="tp-title">
   <div class="np-head">
@@ -1867,7 +1934,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-29.v2e';
+const APP_VERSION = '2026-12-30.t1';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -2778,7 +2845,6 @@ function renderCollection() {
       <div class="pick-btn mt-2 py-1.5 bg-indigo-600 rounded-lg text-xs font-semibold text-center">➕ Select</div>
       <button type="button" data-set class="mt-1.5 py-1.5 w-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg text-[11px] font-semibold text-zinc-200">📚 Add whole set</button>`;
     el.onclick = async () => {
-      if (slabAdd) { const r = await resolveCollItem(it, S.game).catch(() => null); return openSlabSheet(null, r ? r.card : collCard(it)); }
       if (tradeSide) {
         const side = tradeSide; closeSearch();
         const r = await resolveCollItem(it, S.game).catch(() => null);
@@ -2787,7 +2853,7 @@ function renderCollection() {
       togglePick(stub, it); paintPick(el, stub);
     };
     const stub = collCard(it); if (!tradeSide) paintPick(el, stub);
-    if (tradeSide || slabAdd) el.querySelector('[data-set]').remove();
+    if (tradeSide) el.querySelector('[data-set]').remove();
     else el.querySelector('[data-set]').onclick = e => { e.stopPropagation(); const at = { ...target }; closeSearch(); addWholeSet(it, at); };
     box.appendChild(el);
   });
@@ -3512,7 +3578,7 @@ const ptcgCard = c => ({
 
 // Fold the search options into one summary bar so the results get the room; tap it to bring them back
 function collapseSearch() {
-  if (mode === 'custom' || mode === 'coll' || mode === 'scan') return;
+  if (mode === 'custom' || mode === 'coll') return;
   const pick = id => { const d = $(id); return d && d.value ? d.options[d.selectedIndex].textContent.replace(/\s*\(\d+\)$/, '') : ''; };
   const parts = [$('q').value.trim() && `“${$('q').value.trim()}”`, pick('set'), rarPick().length ? rarLabel() : '', PRICE_SEL.length ? priceLabel() : '', artQuery() && '🎨 ' + artQuery(), S.game === 'pokemon' && pkLang !== 'en' ? PK_LANGS[pkLang] : ''].filter(Boolean);
   $('s-sum-text').textContent = parts.join(' · ') || 'Search';
@@ -3521,13 +3587,12 @@ function collapseSearch() {
 function expandSearch() { $('s-sum').classList.add('hidden'); $('s-filters').classList.remove('hidden'); }
 function setMode(m) {
   mode = m; expandSearch();
-  const isCustom = m === 'custom', isColl = m === 'coll', isScan = m === 'scan';
-  $('search-ui').classList.toggle('hidden', isCustom || isColl || isScan);
-  $('scan-panel').classList.toggle('hidden', !isScan); $('scan-panel').classList.toggle('flex', isScan);
+  const isCustom = m === 'custom', isColl = m === 'coll';
+  $('search-ui').classList.toggle('hidden', isCustom || isColl);
   $('results').classList.toggle('hidden', isCustom || isColl);
   $('custom-panel').classList.toggle('hidden', !isCustom);
   $('coll-panel').classList.toggle('hidden', !isColl); $('coll-panel').classList.toggle('flex', isColl);
-  ['name', 'num', 'set', 'scan', 'custom', 'coll', 'sealed'].forEach(k => $('m-' + k).className = `${k === 'sealed' && !sealedAllowed() ? 'hidden ' : ''}px-3 py-1 text-xs font-semibold rounded-md ${k === m ? ON : OFF}`);
+  ['name', 'num', 'set', 'custom', 'coll', 'sealed'].forEach(k => $('m-' + k).className = `${k === 'sealed' && !sealedAllowed() ? 'hidden ' : ''}px-3 py-1 text-xs font-semibold rounded-md ${k === m ? ON : OFF}`);
   $('rar-label').textContent = m === 'sealed' ? 'Type:' : 'Rarity:';
   // one "Cards" button: name, name + number and set browsing are told apart from what's typed (cardMode)
   ['num', 'set'].forEach(k => { const b = $('m-' + k); if (b) b.classList.add('hidden'); });
@@ -3536,7 +3601,6 @@ function setMode(m) {
   paintArtRow();
   if (isColl) return openCollection();
   if (isCustom) return;
-  if (isScan) { if (!$('scan-view').classList.contains('hidden')) return; $('results').innerHTML = `<div class="col-span-full text-center py-10 text-zinc-500 text-sm">📸 Take a photo of a ${S.game === 'onepiece' ? 'One Piece' : 'Pokémon'} card, or choose one you already took.</div>`; return; }
   if (m === 'sealed') { $('q').placeholder = 'Product name (e.g. Elite Trainer Box, 151)'; return loadSets(); }
   $('q').placeholder = S.game === 'onepiece' ? 'Zoro, or OP01-001' : 'Charizard, or Pikachu 25';
   loadSets();
@@ -3746,7 +3810,7 @@ function renderResults(cards, append) {
       <div class="flex justify-between text-[10px] text-zinc-400 mt-0.5"><span class="truncate max-w-[65%]" title="${esc(card.set)} · ${esc(card.number)}">${langTag(card, 'jp-inline')}${card.lang && card.lang !== 'en' ? ' ' : ''}${esc(card.set)} · ${esc(card.number)}</span><b data-p class="text-emerald-400">${fmt(card.price)}</b></div>
       <div class="pick-btn mt-2 py-1.5 rounded-lg text-xs font-semibold text-center"></div>`;
     paintPick(el, card);
-    el.onclick = () => { if (slabAdd) return openSlabSheet(null, card); togglePick(card); paintPick(el, card); };
+    el.onclick = () => { togglePick(card); paintPick(el, card); };
     box.appendChild(el); priceEls.set(card, el.querySelector('[data-p]'));
   });
   const left = pending ? pending.items.length - pending.shown : 0;
@@ -3769,7 +3833,6 @@ function paintPick(el, card) {
   const p = picks.find(x => x.k === pickKey(card)), b = el.querySelector('.pick-btn');
   el.classList.toggle('picked', !!p);
   b.className = `pick-btn mt-2 py-1.5 rounded-lg text-xs font-semibold text-center ${p ? 'bg-emerald-600 text-white' : 'bg-indigo-600'}`;
-  if (slabAdd) { b.textContent = '🏅 Choose grade'; return; }
   b.textContent = p ? `✓ Picked${tradeSide || sealedAdd ? '' : ` (${p.status === 'needed' ? 'NEED' : 'OWNED'})`}` : `➕ Pick${tradeSide || sealedAdd ? '' : ` (${addStatus === 'needed' ? 'NEED' : 'OWNED'})`}`;
 }
 function paintPickBar() {
@@ -3801,7 +3864,7 @@ function openSearch(p, s) {
   resetCustom(); $('coll-q').value = ''; paintPkLang(); setMode(mode); setStatus(addStatus); $('s-modal').classList.remove('hidden');
 }
 
-const closeSearch = () => { if (SCL.stream) scLiveStop(); $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; slabAdd = false; picks = []; paintPickBar(); };
+const closeSearch = () => { $('s-modal').classList.add('hidden'); $('s-modal').style.zIndex = ''; tradeSide = null; sealedAdd = false; picks = []; paintPickBar(); };
 
 function setStatus(st) {
   addStatus = st;
@@ -3967,7 +4030,6 @@ function addCustomCard() {
     thumb: customImg, image: customImg, alts: [], game: 'custom', lang: 'en', source: 'custom', status: addStatus
   };
   if (tradeSide) { const side = tradeSide; closeSearch(); return addTradeCard(side, card); }
-  if (slabAdd) return openSlabSheet(null, card);
   const pages = getPagesArray();
   pages[target.p].cards[target.s] = card;
   saveActivePages(pages); render(); closeSearch(); toast('Added ' + card.name);
@@ -4373,7 +4435,7 @@ function go(d) { const pages = getPagesArray(); const n = S.cur + d; if (n >= 0 
 // The Tools row (cover, exports, backups, clear) folds away; the phone remembers if you left it open
 /* --- Tab bar and More page --- */
 function closeAllPages() {
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome();
+  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas(); closeSetsPage(); closeGradePage(); closeStoryPage(); closeMatchPage();
   if (typeof closePhotoPage === 'function' && $('photo-page') && !$('photo-page').hidden) closePhotoPage();
   if (typeof closeSlabPage === 'function' && $('slab-page') && !$('slab-page').hidden) closeSlabPage();
 }
@@ -4447,8 +4509,15 @@ async function renderHome() {
       ${act("tabGo('prices')", '🏷️', 'Price check')}
       ${act('openTradePage()', '⚖️', 'Trade')}
       ${act('openShareSheet()', '🔗', 'Share', !mine)}
+      ${act('openSetsPage()', '📚', 'Sets')}
+      ${act('openMatchPage()', '🤝', 'Trade match', !mine)}
+      ${act('openGradePage()', '🏅', 'Grade it?', !mine)}
     </section>
+    <button type="button" class="hm-story" onclick="openStoryPage()"${mine ? '' : ' hidden'}><span>📅</span><span><b>Your ${esc(new Date().toLocaleDateString([], { month: 'long' }))} story</b><small>What you added, what rose, your best pull: a picture to share</small></span><i>›</i></button>
+    <section class="hm-sec" id="hm-sets" hidden></section>
     <section class="hm-sec" id="hm-rec" hidden></section>
+    <section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
+      <button type="button" class="hm-idt" onclick="openIdeas()"><span class="hm-idg">${top.slice(0, 4).map(x => `<img src="${esc(x.c.image || '')}" alt="" loading="lazy">`).join('')}</span><span><b>Make theme pages from cards you own</b><small>Same Pokémon, art themes like ocean or night sky, one set, or a showcase of your best</small></span></button></section>
     <section class="hm-sec" id="hm-movers" hidden></section>
     ${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
       <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}
@@ -4463,6 +4532,7 @@ async function renderHome() {
     <p class="hm-foot">Prices are TCGplayer market prices, updated daily. Changes compare each card you own with its price 1, 7 and 30 days ago.</p>`;
   hmMoves(owned, total);
   hmRecs(owned, need);
+  hmSets();
   hmNews();
 }
 /* ===== For you: cards like the ones you collect, that you don't have yet =====
@@ -4660,6 +4730,404 @@ async function hmNews() {
     ${soon.map(r => { const day = nwDay(r.date), n = Math.round((day - today) / 86400000);
       return `<button type="button" class="hm-rel" onclick="openNewsPage()"><span class="hm-date"><small>${esc(day.toLocaleDateString([], { month: 'short' }))}</small><b>${day.getDate()}</b></span><span><b>${esc(r.set)}</b><small>${n === 0 ? 'Out today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'}</small></span></button>`; }).join('')}
     ${live.length ? `<button type="button" class="hm-rel" onclick="openNewsPage()"><span class="hm-date lot"><b>${live.length}</b></span><span><b>Store lotter${live.length === 1 ? 'y' : 'ies'} open or opening soon</b><small>Tap to see where to enter</small></span></button>` : ''}`;
+}
+/* ===== Page ideas =====
+   Pages you could make from cards you own (in this binder, and in your collection when it's linked): the same Pokémon, the same
+   trainer, one set, one rarity, an art theme (each card's picture fingerprint compared with descriptions like "the ocean" or "a
+   night sky", from emb/themes.json, made with the same AI's text half), and a showcase of your most valuable cards.
+   Making one adds a new page: cards already in the binder move there, collection cards are added; locked pages stay as they are. */
+const ID = { ideas: null, busy: false, order: 'show', key: '' };
+function openIdeas() { closeHome(); $('ideas-page').hidden = false; $('ideas-page').scrollTop = 0; paintTabs(); idBuild(); }
+function closeIdeas() { const p = $('ideas-page'); if (p) p.hidden = true; }
+const idKey = c => c.tcgPid ? 'tcg' + c.tcgPid : c.ctId ? 'ct' + c.ctId : (c.name + '|' + c.number + '|' + c.set).toLowerCase();
+async function idCards() {
+  const pages = getPagesArray(), out = new Map();
+  pages.forEach((p, pi) => (p.cards || []).forEach((c, si) => { if (c && c.status !== 'needed') { const k = idKey(c); if (!out.has(k)) out.set(k, { c, at: [pi, si], locked: !!p.locked }); } }));
+  if (!peerUser) {
+    try {
+      watchCollection(ownerOf(currentUser), S.game);
+      for (let i = 0; i < 30 && !COLLECTIONS[collKey()]; i++) await new Promise(r => setTimeout(r, 100));
+      if (COLLECTIONS[collKey()]) for (const x of await phCollectionCards()) { const k = idKey(x.card); if (!out.has(k)) out.set(k, { c: { ...x.card, status: 'owned', collId: x.collId }, at: null }); }
+    } catch (e) {}
+  }
+  return [...out.values()];
+}
+let ID_THEMES = null;
+async function idThemes() {
+  if (ID_THEMES !== null) return ID_THEMES;
+  for (const u of phEmbUrls('themes.json')) { try { const d = await fetchJSON(u, 15000); if (d && d.themes) return (ID_THEMES = d.themes.map(t => ({ ...t, v: phNorm(t.v) }))); } catch (e) {} }
+  return (ID_THEMES = false);
+}
+async function idBuild() {
+  const body = $('id-body'); if (!body) return;
+  const key = currentUser + '|' + S.game + '|' + cap() + '|' + getPagesArray().reduce((a, p) => a + (p.cards || []).filter(Boolean).length, 0);
+  if (ID.ideas && ID.key === key) return idPaint();
+  if (ID.busy) return; ID.busy = true;
+  body.innerHTML = `<div class="id-wait"><i class="spin"></i>Looking through your cards…</div>`;
+  try {
+    const cards = await idCards(), n = cap(), ideas = [];
+    const add = (kind, title, sub, list) => { if (list.length >= Math.max(3, Math.ceil(n * 0.5))) ideas.push({ kind, title, sub, list }); };
+    const by = f => { const m = new Map(); cards.forEach(x => [].concat(f(x.c) || []).forEach(k => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(x); })); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
+    // the same Pokémon (One Piece: the same character)
+    by(c => rcSpecies(c.name)).slice(0, 8).forEach(([k, l]) => add('species', k, `${l.length} ${k} card${l.length === 1 ? '' : 's'} you own`, l));
+    by(c => rcTrainer(c.name)).slice(0, 3).forEach(([k, l]) => add('trainer', `${k}'s cards`, `${l.length} of them`, l));
+    by(c => c.set && c.set !== '—' ? c.set.replace(/\s*\[.*?\]\s*/g, '').trim() : '').slice(0, 4).forEach(([k, l]) => l.length >= Math.ceil(n * 0.66) && add('set', k, `${l.length} cards from this set`, l));
+    by(c => c.rarity && !RC_SKIP.test(c.rarity) && !/promo/i.test(c.rarity) ? c.rarity : '').slice(0, 3).forEach(([k, l]) => l.length >= Math.ceil(n * 0.66) && add('rarity', k + 's', `${l.length} of yours`, l));
+    // art themes
+    const th = await idThemes();
+    if (th && th.length) {
+      body.innerHTML = `<div class="id-wait"><i class="spin"></i>Looking at the art on your cards…</div>`;
+      const embs = await pool(cards, 6, async x => { const r = await phCardEmb(x.c, true).catch(() => null); return r ? r.v : null; });
+      const sims = embs.map(v => v ? th.map(t => phDot(v, t.v)) : null);
+      const z = sims.map(r => { if (!r) return null; const m = r.reduce((a, b) => a + b, 0) / r.length; return r.map(x => x - m); });
+      th.forEach((t, j) => {
+        const l = cards.map((x, i) => z[i] ? { x, s: z[i][j], top: z[i][j] >= Math.max(...z[i]) - (window.__idTop ?? 0.012) } : null)
+          .filter(o => o && o.top && o.s >= (window.__idMin ?? 0.018)).sort((a, b) => b.s - a.s).map(o => o.x);
+        if (l.length >= Math.max(4, Math.ceil(n * 0.6))) ideas.push({ kind: 'art', title: `${t.emoji} ${t.label}`, sub: `${l.length} cards with this kind of art`, list: l, art: true });
+      });
+      ID.debug = { th: th.map(t => t.label), z };
+    }
+    // a showcase of your best
+    const best = cards.filter(x => +x.c.price > 0).sort((a, b) => b.c.price - a.c.price).slice(0, n);
+    if (best.length >= Math.min(n, 4)) ideas.push({ kind: 'show', title: '💎 Showcase', sub: `Your ${best.length} most valuable cards`, list: best });
+    // most promising first: art themes and big Pokémon pages mixed, each at most one page's worth shown
+    const rank = { show: 0, art: 1, species: 1, trainer: 2, set: 3, rarity: 4 };
+    ideas.sort((a, b) => (rank[a.kind] - rank[b.kind]) || (Math.min(b.list.length, n) - Math.min(a.list.length, n)));
+    ID.ideas = ideas; ID.key = key;
+  } finally { ID.busy = false; }
+  idPaint();
+}
+const idValue = l => l.reduce((a, x) => a + (+x.c.price > 0 ? +x.c.price : 0), 0);
+function idOrder(list, how) {
+  const n = cap(), l = list.slice(0, n);
+  if (how === 'num') return l.slice().sort((a, b) => String(a.c.set).localeCompare(String(b.c.set)) || (parseInt(a.c.number) || 0) - (parseInt(b.c.number) || 0));
+  if (how === 'price') return l.slice().sort((a, b) => (+b.c.price || 0) - (+a.c.price || 0));
+  // showcase: the most valuable in the middle pocket, then outward
+  const cols = { '2x2': 2, '3x3': 3, '4x3': 4 }[S.layout] || 3, rows = Math.ceil(n / cols), cx = (cols - 1) / 2, cy = (rows - 1) / 2;
+  const spots = [...Array(n).keys()].sort((a, b) => Math.hypot(a % cols - cx, Math.floor(a / cols) - cy) - Math.hypot(b % cols - cx, Math.floor(b / cols) - cy));
+  const byVal = l.slice().sort((a, b) => (+b.c.price || 0) - (+a.c.price || 0)), out = Array(n).fill(null);
+  byVal.forEach((x, k) => { out[spots[k]] = x; });
+  return out;
+}
+function idGrid(list, small) {
+  const cols = { '2x2': 2, '3x3': 3, '4x3': 4 }[S.layout] || 3, n = cap();
+  const cells = list.slice(0, n); while (cells.length < n) cells.push(null);
+  return `<div class="id-grid${small ? ' sm' : ''}" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(x => x ? `<span><img src="${esc(x.c.image || x.c.thumb || '')}" alt="" loading="lazy"></span>` : '<span class="e"></span>').join('')}</div>`;
+}
+function idPaint() {
+  const body = $('id-body'), I = ID.ideas || []; if (!body) return;
+  if (!I.length) { body.innerHTML = `<div class="id-wait">Not enough cards for a theme page yet. Add a few more of the same Pokémon or set and check back.</div>`; return; }
+  const undo = ID.undo && ID.undo.user === currentUser ? `<button type="button" class="lb-btn id-undo" onclick="idUndo()">↩ Undo "${esc(ID.undo.title)}" (put the cards back)</button>` : '';
+  body.innerHTML = undo + `<p class="id-lead">Tap one to see the page, choose an order, and make it. Cards already in your binder move to the new page; cards from your collection are added.</p>
+    <div class="id-list">${I.map((d, k) => `<button type="button" class="id-card" onclick="idOpen(${k})">${idGrid(idOrder(d.list, 'show'), true)}
+      <span class="id-t"><b>${esc(d.title)}</b><small>${esc(d.sub)}${d.list.length > cap() ? ` · best ${cap()} fit a page` : ''}</small><i>${fmt(idValue(d.list.slice(0, cap())))}</i></span></button>`).join('')}</div>`;
+}
+function idOpen(k) {
+  const d = ID.ideas[k]; if (!d) return;
+  const paint = () => {
+    const l = idOrder(d.list, ID.order).filter(Boolean), moving = l.filter(x => x.at && !x.locked).length, adding = l.filter(x => !x.at).length, kept = l.filter(x => x.at && x.locked).length;
+    sheet(`<h2 id="lb-sheet-title">${esc(d.title)}</h2><p class="sub">${esc(d.sub)} · ${fmt(idValue(l))}</p>
+      <div class="seg id-seg"><button class="${ID.order === 'show' ? 'on' : ''}" data-o="show">★ Showcase</button><button class="${ID.order === 'num' ? 'on' : ''}" data-o="num">Set &amp; number</button><button class="${ID.order === 'price' ? 'on' : ''}" data-o="price">Price</button></div>
+      ${idGrid(idOrder(d.list, ID.order))}
+      <p class="sub" style="margin-top:.6rem">${moving ? `${moving} move from other pages` : ''}${moving && adding ? ' · ' : ''}${adding ? `${adding} come from your collection` : ''}${kept ? ` · ${kept} on locked pages stay where they are` : ''}</p>
+      <div class="lb-row"><button type="button" class="lb-btn quiet" id="id-no">Not now</button>${peerUser ? '' : `<button type="button" class="lb-btn primary" id="id-go">Make this page</button>`}</div>`);
+    document.querySelectorAll('.id-seg button').forEach(b => b.onclick = () => { ID.order = b.dataset.o; paint(); });
+    $('id-no').onclick = closeSheet;
+    if ($('id-go')) $('id-go').onclick = () => idMake(d);
+  };
+  paint();
+}
+function idUndo() {
+  const u = ID.undo; if (!u || u.user !== currentUser) return;
+  saveActivePages(u.pages); ID.undo = null; ID.ideas = null; S.cur = Math.min(S.cur, u.pages.length - 1); render(); idBuild(); toast(`"${u.title}" undone, cards are back where they were`);
+}
+function idMake(d) {
+  const pages = getPagesArray(), n = cap(), order = idOrder(d.list, ID.order);
+  const page = { title: d.title.replace(/^\p{Extended_Pictographic}\s*/u, ''), cards: Array(n).fill(null) };
+  order.forEach((x, i) => {
+    if (!x || (x.at && x.locked)) return;
+    if (x.at) { const [p, s] = x.at, c = pages[p] && pages[p].cards[s]; if (!c || idKey(c) !== idKey(x.c)) return; pages[p].cards[s] = null; page.cards[i] = c; }
+    else page.cards[i] = { ...x.c };
+  });
+  ID.undo = { pages: JSON.parse(JSON.stringify(pages)), title: page.title, user: currentUser };
+  pages.push(page); saveActivePages(pages);
+  S.cur = pages.length - 1; go.dir = 1; closeSheet(); closeIdeas(); ID.ideas = null; render(); paintTabs();
+  toast(`Made "${page.title}" · page ${pages.length}. Changed your mind? Page ideas has Undo.`);
+}
+/* ===== Shared for the four tools ===== */
+const npOpen = id => { closeHome(); $(id).hidden = false; $(id).scrollTop = 0; paintTabs(); };
+const npClose = id => { const p = $(id); if (p) p.hidden = true; };
+const gameLists = () => S.game === 'onepiece' ? ['onepiece'] : ['pokemon', 'pokemon-jp'];
+const cardList = c => (c.game || S.game) === 'onepiece' ? 'onepiece' : c.lang === 'ja' ? 'pokemon-jp' : c.lang === 'zh' ? null : 'pokemon';
+const shortSet = n => String(n || '').replace(/^(SV|SWSH|SM|XY|ME|BW)\d*[a-z]?:\s*/i, '').replace(/^(Scarlet & Violet|Sword & Shield|Sun & Moon)\s*[-:]\s*/i, '');
+function addNeedCard(card) {   // first free pocket on an unlocked page, or a new page
+  const pages = getPagesArray(), n = cap(); let at = null;
+  for (let p = 0; p < pages.length && !at; p++) { if (pages[p].locked) continue; const i = pages[p].cards.findIndex(c => !c); if (i >= 0) at = [p, i]; }
+  if (!at) { pages.push({ title: `Page ${pages.length + 1}`, cards: Array(n).fill(null) }); at = [pages.length - 1, 0]; }
+  pages[at[0]].cards[at[1]] = { ...card, status: 'needed' }; saveActivePages(pages); render();
+  return at;
+}
+
+/* ===== 📚 Set completion =====
+   For every set you own cards from (this binder and your collection): how many of its numbers you have against the set's printed
+   count (secret rares past it counted on top), and what finishing it would cost, cheapest missing cards first. */
+const SCP = { sets: null, key: '' };
+function openSetsPage() { npOpen('sets-page'); scBuild(); }
+function closeSetsPage() { npClose('sets-page'); }
+async function scCompute() {
+  const cards = await idCards(), lists = [...new Set(cards.map(x => cardList(x.c)).filter(Boolean))];
+  const got = {}; await Promise.all(lists.map(async l => { got[l] = await loadTcgList(l).catch(() => null); }));
+  const need = new Set(getPagesArray().flatMap(p => (p.cards || []).filter(c => c && c.status === 'needed').map(c => String(hmPid(c)))));
+  const sets = new Map();
+  cards.forEach(x => {
+    const l = cardList(x.c), L = got[l], pid = String(hmPid(x.c) || ''), e = L && L.p && L.p[pid]; if (!e) return;
+    const k = l + '|' + e[3]; if (!sets.has(k)) sets.set(k, { list: l, gid: e[3], have: new Map() });
+    sets.get(k).have.set(String(e[2]).toLowerCase(), pid);
+  });
+  const out = [];
+  sets.forEach(st => {
+    const L = got[st.list], info = (L.sets || []).find(x => x[0] === +st.gid || String(x[0]) === String(st.gid)) || []; let printed = +info[4] || 0;
+    const nums = new Map();   // number -> cheapest product with that number
+    for (const pid in L.p) { const e = L.p[pid]; if (String(e[3]) !== String(st.gid) || !e[2] || /code card/i.test(e[1])) continue; const k = String(e[2]).toLowerCase(), o = nums.get(k); if (!o || (e[0] != null && (o.e[0] == null || e[0] < o.e[0]))) nums.set(k, { pid, e }); }
+    if (nums.size < 6) return;
+    // the set's printed size: the usual number after the slash on its cards (003/103 -> 103), else the list's count
+    const den = {}; nums.forEach((v, k) => { const m = k.match(/\/\s*(\d+)$/); if (m) den[m[1]] = (den[m[1]] || 0) + 1; });
+    const dTop = Object.entries(den).sort((a, b) => b[1] - a[1])[0]; if (dTop && dTop[1] >= nums.size * 0.5) printed = +dTop[0];
+    const isMain = n => { const m = String(n).match(/^(\d+)/); return printed && m ? +m[1] <= printed : true; };
+    const all = [...nums.entries()], main = all.filter(([k]) => isMain(k)), haveMain = main.filter(([k]) => st.have.has(k)).length;
+    const haveAll = all.filter(([k]) => st.have.has(k)).length;
+    const missing = all.filter(([k]) => !st.have.has(k)).map(([k, v]) => ({ ...v, num: k, main: isMain(k), onNeed: need.has(String(v.pid)) })).sort((a, b) => (a.e[0] ?? 1e9) - (b.e[0] ?? 1e9));
+    const total = main.length || all.length, cost = missing.filter(m => m.main).reduce((a, m) => a + (+m.e[0] || 0), 0);
+    out.push({ ...st, name: info[1] || (L.groups && L.groups[st.gid]) || 'Set', date: info[2] || '', code: info[3] || '', total, haveMain, haveAll, extra: all.length - main.length, missing, cost, pct: haveMain / Math.max(1, total) });
+  });
+  return out.filter(x => x.haveAll >= 2 && !/promo|miscellaneous|prize pack/i.test(x.name)).sort((a, b) => b.pct - a.pct || b.haveMain - a.haveMain);
+}
+async function scBuild() {
+  const body = $('sets-body'), key = currentUser + '|' + getPagesArray().reduce((a, p) => a + (p.cards || []).filter(Boolean).length, 0);
+  if (!SCP.sets || SCP.key !== key) { body.innerHTML = `<div class="id-wait"><i class="spin"></i>Counting your cards set by set…</div>`; SCP.sets = await scCompute(); SCP.key = key; }
+  if (!SCP.sets.length) { body.innerHTML = `<div class="id-wait">Add a few cards from the same set and they'll show up here.</div>`; return; }
+  body.innerHTML = `<p class="id-lead">Each set's main cards (up to its printed number), secret rares on top. Tap a set for the cards you're missing, cheapest first.</p>
+    <div class="sc-list">${SCP.sets.map((x, k) => `<button type="button" class="sc-row" onclick="scOpen(${k})">
+      <span class="sc-t"><b>${esc(x.name)}</b><small>${x.code ? esc(x.code) + ' · ' : ''}${x.date ? esc(x.date.slice(0, 4)) : ''}${x.list === 'pokemon-jp' ? ' · Japanese' : ''}</small></span>
+      <span class="sc-n"><b>${x.haveMain}<small>/${x.total}</small></b>${x.extra ? `<small>+${x.haveAll - x.haveMain} of ${x.extra} secret</small>` : ''}</span>
+      <i class="sc-bar" style="--f:${(x.pct * 100).toFixed(1)}%"></i>
+      <span class="sc-c">${x.pct >= 1 ? '🏆 Complete!' : `${x.total - x.haveMain} to go · ${fmt(x.cost)} to finish`}</span></button>`).join('')}</div>`;
+}
+async function hmSets() {
+  const sec = $('hm-sets'); if (!sec) return;
+  if (!SCP.sets) SCP.sets = await scCompute().catch(() => []);
+  if ($('home-page').hidden) return;
+  const top = (SCP.sets || []).filter(x => x.pct < 1).slice(0, 3); if (!top.length) return;
+  sec.hidden = false;
+  sec.innerHTML = `<div class="hm-h"><h3>📚 Closest to complete</h3><button type="button" class="hm-link" onclick="openSetsPage()">All sets ›</button></div>
+    ${top.map(x => `<button type="button" class="sc-row sm" onclick="openSetsPage(); scOpen(${SCP.sets.indexOf(x)})"><span class="sc-t"><b>${esc(x.name)}</b><small>${x.total - x.haveMain} to go · ${fmt(x.cost)}</small></span><span class="sc-n"><b>${Math.round(x.pct * 100)}%</b></span><i class="sc-bar" style="--f:${(x.pct * 100).toFixed(1)}%"></i></button>`).join('')}`;
+}
+function scOpen(k) {
+  const x = SCP.sets && SCP.sets[k]; if (!x) return;
+  const game = S.game === 'onepiece' ? 'onepiece' : 'pokemon', L = TCG_LISTS[x.list];
+  const miss = x.missing.slice(0, 80), cheap = miss.filter(m => m.main && !m.onNeed && m.e[0] != null).slice(0, 10);
+  sheet(`<h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${x.haveMain} of ${x.total}${x.extra ? ` (+${x.haveAll - x.haveMain} of ${x.extra} secret)` : ''} · ${fmt(x.cost)} to finish the main set</p>
+    ${cheap.length && !peerUser ? `<div class="lb-row"><button type="button" class="lb-btn primary" id="sc-add10">＋ Put the ${cheap.length} cheapest on my Need list (${fmt(cheap.reduce((a, m) => a + +m.e[0], 0))})</button></div>` : ''}
+    <div class="sc-miss">${miss.map((m, i) => `<div class="sc-m"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span><b>${esc(m.e[1])}</b><small>${esc(m.e[2])}${m.e[4] ? ' · ' + esc(m.e[4]) : ''}${m.main ? '' : ' · secret'}</small></span>
+      <i>${m.e[0] != null ? fmt(m.e[0]) : '—'}</i>${peerUser ? '' : m.onNeed ? '<em>On Need</em>' : `<button type="button" data-i="${i}">＋ Need</button>`}</div>`).join('')}</div>
+    ${x.missing.length > 80 ? `<p class="sub">…and ${x.missing.length - 80} more</p>` : ''}
+    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
+  const mk = m => { const c = cardFromTcg(m.pid, game, L); if (c && x.list === 'pokemon-jp') c.lang = 'ja'; return c; };
+  $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
+  $('lb-sheet').querySelectorAll('.sc-m button[data-i]').forEach(b => b.onclick = () => { const m = miss[+b.dataset.i], c = mk(m); if (!c) return; addNeedCard(c); m.onNeed = true; b.outerHTML = '<em>On Need</em>'; toast(`${c.name} is on your Need list`); });
+  if ($('sc-add10')) $('sc-add10').onclick = () => { cheap.forEach(m => { const c = mk(m); if (c) { addNeedCard(c); m.onNeed = true; } }); closeSheet(); SCP.key = ''; toast(`${cheap.length} cards from ${x.name} are on your Need list`); };
+}
+
+/* ===== 🏅 Grade it? =====
+   Your cards worth $20+ raw, best first. Type what a PSA 10 sells for (one tap opens eBay sold listings and PriceCharting for the
+   card), and it works out what you'd keep after grading, shipping and selling fees against just selling it raw. Prices you type
+   and the fee settings stay on this phone. */
+const GR_KEY = () => 'cardBinder.grade.' + ownerOf(currentUser);
+function grLoad() { let d = {}; try { d = JSON.parse(localStorage.getItem(GR_KEY()) || '{}') || {}; } catch (e) {} d.fees = { grade: 25, ship: 10, sell: 13, ...(d.fees || {}) }; return d; }
+function grSave(d) { try { localStorage.setItem(GR_KEY(), JSON.stringify(d)); } catch (e) {} }
+function openGradePage() { npOpen('grade-page'); grPaint(); }
+function closeGradePage() { npClose('grade-page'); }
+function grRow(x, d) {
+  const k = String(hmPid(x.c) || idKey(x.c)), raw = +x.c.price || 0, f = d.fees || {}, ten = +((d.p || {})[k]) || 0;
+  const fee = +f.grade || 0, ship = +f.ship || 0, sell = (+f.sell || 0) / 100;
+  const net = ten ? ten * (1 - sell) - fee - ship : 0, rawNet = raw * (1 - sell), gain = net - rawNet;
+  const q = encodeURIComponent(`${String(x.c.name).replace(/\s+-\s+.*$/, '')} ${x.c.number && x.c.number !== '—' ? x.c.number : ''} PSA 10`.replace(/\s+/g, ' ').trim());
+  const verdict = !ten ? '' : gain >= Math.max(15, raw * 0.25) ? `<em class="gr-v ok">✅ Worth grading · +${fmt(gain)}</em>` : gain > 0 ? `<em class="gr-v meh">🤏 Small gain · +${fmt(gain)}</em>` : `<em class="gr-v no">✋ Not worth it · ${fmt(gain)}</em>`;
+  return `<div class="gr-row" data-k="${esc(k)}"><img src="${esc(x.c.thumb || x.c.image || '')}" alt="" loading="lazy">
+    <div class="gr-t"><b>${esc(x.c.name)}</b><small>${esc(shortSet(x.c.set))}${x.c.number && x.c.number !== '—' ? ' · ' + esc(x.c.number) : ''} · raw ${fmt(raw)}</small>
+      <div class="gr-in"><label>PSA 10 sells for $<input type="number" inputmode="decimal" min="0" placeholder="look it up" value="${ten || ''}" data-k="${esc(k)}"></label>
+        <a href="https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1" target="_blank" rel="noopener">eBay sold ↗</a><a href="https://www.pricecharting.com/search-products?type=prices&q=${q}" target="_blank" rel="noopener">PriceCharting ↗</a></div>
+      ${ten ? `<small class="gr-m">Keep ${fmt(net)} after fees, vs ${fmt(rawNet)} selling raw</small>` : ''}${verdict}</div></div>`;
+}
+async function grPaint() {
+  const body = $('grade-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Finding your best cards…</div>`;
+  const d = grLoad();
+  const seen = new Set(), cards = (await idCards()).filter(x => +x.c.price >= 20).sort((a, b) => b.c.price - a.c.price)
+    .filter(x => { const k = (String(x.c.name).replace(/\s+-\s+.*$/, '') + '|' + x.c.number + '|' + x.c.set).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 60);
+  body.innerHTML = `<div class="gr-fees"><b>Your costs</b>
+      <label>Grading $<input type="number" inputmode="decimal" min="0" id="gr-fee" value="${d.fees.grade}"></label>
+      <label>Shipping $<input type="number" inputmode="decimal" min="0" id="gr-ship" value="${d.fees.ship}"></label>
+      <label>Selling fee <input type="number" inputmode="decimal" min="0" max="40" id="gr-sell" value="${d.fees.sell}">%</label>
+      <small>Grading fees change, so put in what your grading company charges now. Only a card that comes back a 10 earns the PSA 10 price; check the card's centering, corners and surface first.</small></div>
+    ${cards.length ? `<div class="gr-list">${cards.map(x => grRow(x, d)).join('')}</div>` : `<div class="id-wait">No cards worth $20 or more yet.</div>`}`;
+  const saveFees = () => { const g = grLoad(); g.fees = { grade: +$('gr-fee').value || 0, ship: +$('gr-ship').value || 0, sell: +$('gr-sell').value || 0 }; grSave(g); refresh(); };
+  const refresh = () => { const g = grLoad(); body.querySelectorAll('.gr-row').forEach(r => { const x = cards.find(c => String(hmPid(c.c) || idKey(c.c)) === r.dataset.k); if (!x) return; const focus = document.activeElement && document.activeElement.dataset.k === r.dataset.k; if (focus) return; r.outerHTML = grRow(x, g); }); wire(); };
+  const wire = () => body.querySelectorAll('.gr-in input').forEach(i => { i.onchange = () => { const g = grLoad(); g.p = g.p || {}; if (+i.value > 0) g.p[i.dataset.k] = +i.value; else delete g.p[i.dataset.k]; grSave(g); refresh(); }; });
+  ['gr-fee', 'gr-ship', 'gr-sell'].forEach(id => { $(id).onchange = saveFees; });
+  wire();
+}
+
+/* ===== 📅 Binder story =====
+   This month in your binder: cards added (now compared with the backup closest to the 1st; the app keeps about two weeks of
+   backups, so it says which day it starts from), Need cards you got, how the binder's value moved, the month's best rise and
+   your best new card. "Save picture" draws it as a 1080 × 1350 image to share. */
+function openStoryPage() { npOpen('story-page'); stBuild(); }
+function closeStoryPage() { npClose('story-page'); }
+async function stBuild() {
+  const body = $('story-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Writing your story…</div>`;
+  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), month = now.toLocaleDateString([], { month: 'long', year: 'numeric' });
+  const pages = getPagesArray(), cur = pages.flatMap(p => (p.cards || []).filter(Boolean));
+  const owned = cur.filter(c => c.status !== 'needed');
+  // the backup closest to the 1st (on or before it if there is one, else the oldest one)
+  let base = null, baseTs = 0;
+  try {
+    const idx = (await db.ref('backupIndex/' + currentUser).once('value')).val() || {};
+    const ids = Object.keys(idx).sort(), before = ids.filter(id => idx[id].ts <= start), pick = before.length ? before[before.length - 1] : ids[0];
+    if (pick) { const b = (await db.ref(`backups/${currentUser}/${pick}`).once('value')).val(); if (b) { base = rawBinderPages(b.pages, POCKETS[b.layout] || 12); baseTs = idx[pick].ts; } }
+  } catch (e) {}
+  const had = new Set((base || []).flatMap(p => (p.cards || []).filter(c => c && c.status !== 'needed').map(idKey)));
+  const added = base ? owned.filter(c => !had.has(idKey(c))) : [];
+  const got = owned.filter(c => c.acquired && c.acquired >= start);
+  const newCards = [...new Map([...added, ...got].map(c => [idKey(c), c])).values()].sort((a, b) => (+b.price || 0) - (+a.price || 0));
+  const total = owned.reduce((a, c) => a + (+c.price > 0 ? +c.price : 0), 0);
+  // value moves over the month (30-day prices) for cards you owned before it
+  const lists = [...new Set(owned.map(cardList).filter(Boolean))], mv = {}, L = {};
+  await Promise.all(lists.map(async l => { mv[l] = await loadMoves(l).catch(() => null); L[l] = await loadTcgList(l).catch(() => null); }));
+  let rise = 0; const risers = [];
+  owned.forEach(c => { const l = cardList(c), pid = hmPid(c), m = l && mv[l] && mv[l].p && mv[l].p[pid], e = l && L[l] && L[l].p && L[l].p[pid]; if (!m || m[2] == null || !e) return; const d = e[0] - m[2]; if (!newCards.includes(c)) rise += d; if (d > 0.5) risers.push({ c, d, was: m[2], now: e[0] }); });
+  risers.sort((a, b) => b.d - a.d);
+  const ST = { month, since: base && baseTs > start + 864e5 ? new Date(baseTs).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '', newCards, got, total, rise, risers: risers.slice(0, 3), name: ($('who-name') || {}).textContent || 'My binder', owned: owned.length };
+  window.__ST = ST;
+  const addVal = newCards.reduce((a, c) => a + (+c.price || 0), 0);
+  body.innerHTML = `<div class="st-card" id="st-card">
+      <p class="st-k">${esc(ST.name)} · ${esc(month)}</p>
+      <h3 class="st-big">${newCards.length ? `${newCards.length} new card${newCards.length === 1 ? '' : 's'}` : 'A quiet month'}</h3>
+      <p class="st-sub">${newCards.length ? `worth ${fmt(addVal)}` : 'No new cards yet this month'}${ST.since ? ` · counted since ${esc(ST.since)}` : ''}</p>
+      ${newCards.length ? `<div class="st-best"><img src="${esc(newCards[0].image || newCards[0].thumb || '')}" alt=""><span><small>Best new card</small><b>${esc(newCards[0].name)}</b><i>${fmt(newCards[0].price)}</i></span></div>` : ''}
+      <div class="st-grid">
+        <span><b>${fmt(total)}</b>binder value</span>
+        <span class="${rise >= 0 ? 'up' : 'down'}"><b>${rise >= 0 ? '+' : '−'}${fmt(Math.abs(rise))}</b>price change, 30 days</span>
+        <span><b>${got.length}</b>from your Need list</span>
+        <span><b>${ST.owned}</b>cards owned</span>
+      </div>
+      ${ST.risers.length ? `<p class="st-h">Biggest risers</p>${ST.risers.map(r => `<div class="st-r"><img src="${esc(r.c.thumb || r.c.image || '')}" alt=""><b>${esc(r.c.name)}</b><i>+${fmt(r.d)}</i></div>`).join('')}` : ''}
+      ${newCards.length > 1 ? `<p class="st-h">New this month</p><div class="st-new">${newCards.slice(0, 8).map(c => `<img src="${esc(c.thumb || c.image || '')}" alt="">`).join('')}</div>` : ''}
+    </div>
+    <div class="lb-row" style="margin-top:.8rem"><button type="button" class="lb-btn primary" onclick="stShare()">📤 Save or share picture</button></div>
+    ${base ? '' : '<p class="id-lead" style="margin-top:.6rem">No backups to compare with yet, so new cards only count Need cards you marked as got. One backup is saved each day.</p>'}`;
+}
+async function stShare() {
+  const ST = window.__ST; if (!ST) return;
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#2a1f6b'); bg.addColorStop(.55, '#11141f'); bg.addColorStop(1, '#0b3a4a'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const load = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; setTimeout(() => r(null), 6000); });
+  const T = (t, x, y, font, col, al = 'left') => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  T(`${ST.name.toUpperCase()} · ${ST.month.toUpperCase()}`, 80, 130, '800 34px Inter, sans-serif', '#c9c3ff');
+  T(ST.newCards.length ? `${ST.newCards.length} new card${ST.newCards.length === 1 ? '' : 's'}` : 'A quiet month', 80, 230, '800 96px Sora, Inter, sans-serif', '#ffffff');
+  T(ST.newCards.length ? `worth ${fmt(ST.newCards.reduce((a, c) => a + (+c.price || 0), 0))}` : 'no new cards yet', 80, 300, '600 40px Inter, sans-serif', '#b9c0d3');
+  let y = 370;
+  const best = ST.newCards[0], img = best && await load(best.image || best.thumb);
+  let tainted = false;
+  if (best) {
+    if (img) { g.save(); g.beginPath(); g.roundRect(80, y, 330, 460, 22); g.clip(); g.drawImage(img, 80, y, 330, 460); g.restore(); }
+    T('BEST NEW CARD', 460, y + 70, '800 28px Inter, sans-serif', '#9aa3b6');
+    g.font = '800 50px Sora, Inter, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'left';
+    const words = String(best.name).split(' '); let line = '', ly = y + 140; for (const w of words) { if (g.measureText(line + w).width > 540) { g.fillText(line, 460, ly); ly += 60; line = ''; } line += w + ' '; } g.fillText(line, 460, ly);
+    T(fmt(best.price), 460, ly + 80, '800 64px Sora, Inter, sans-serif', '#34d399');
+    y += 520;
+  }
+  else y += 10;
+  const stats = [[fmt(ST.total), 'binder value'], [(ST.rise >= 0 ? '+' : '−') + fmt(Math.abs(ST.rise)), 'price change, 30 days'], [String(ST.got.length), 'from your Need list'], [String(ST.owned), 'cards owned']];
+  stats.forEach(([v, l], i) => { const x = 80 + (i % 2) * 470, yy = y + Math.floor(i / 2) * 170; g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.roundRect(x, yy, 450, 150, 26); g.fill();
+    T(v, x + 36, yy + 78, '800 56px Sora, Inter, sans-serif', i === 1 ? (ST.rise >= 0 ? '#6ee7b7' : '#fda4af') : '#fff'); T(l, x + 36, yy + 122, '600 28px Inter, sans-serif', '#b9c0d3'); });
+  y += 2 * 170 + 30;
+  if (ST.risers.length && y < H - 260) {
+    T('BIGGEST RISERS THIS MONTH', 80, y + 40, '800 28px Inter, sans-serif', '#9aa3b6'); y += 70;
+    for (const r of ST.risers) { if (y > H - 170) break; const im = await load(r.c.thumb || r.c.image);
+      if (im) { g.save(); g.beginPath(); g.roundRect(80, y, 70, 98, 8); g.clip(); g.drawImage(im, 80, y, 70, 98); g.restore(); }
+      g.font = '700 38px Inter, sans-serif'; let nm = String(r.c.name); while (g.measureText(nm).width > 620 && nm.length > 4) nm = nm.slice(0, -2); if (nm !== String(r.c.name)) nm += '…';
+      T(nm, 175, y + 62, '700 38px Inter, sans-serif', '#fff'); T('+' + fmt(r.d), W - 80, y + 62, '800 40px Sora, Inter, sans-serif', '#6ee7b7', 'right'); y += 120; }
+  }
+  T('Made with Card Binder', W / 2, H - 60, '700 28px Inter, sans-serif', 'rgba(255,255,255,.45)', 'center');
+  let blob = null; try { blob = await new Promise(r => cv.toBlob(r, 'image/png')); } catch (e) { tainted = true; }
+  if (!blob) {   // the card picture's server didn't allow drawing it: draw again without it
+    if (!tainted) return toast('Couldn\'t make the picture', 'error');
+    window.__ST = { ...ST, newCards: ST.newCards.map(c => ({ ...c, image: '', thumb: '' })) }; return stShare();
+  }
+  const file = new File([blob], `binder-story-${ST.month.replace(/\s+/g, '-').toLowerCase()}.png`, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `${ST.name} · ${ST.month}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Picture saved');
+}
+
+/* ===== 🤝 Trade match =====
+   For each friend with binders of this game: their Need cards you have a spare of (a card you own more than once across your
+   binders), and your Need cards they have a spare of. "Fair trade" picks cards from each side so the values come out close,
+   and "Open in Trade" puts that on your Trade page. Their binders are only read, never changed. */
+const TM = { data: null };
+function openMatchPage() { if (peerUser) return toast('Open one of your own binders to use Trade match.', 'error'); npOpen('match-page'); tmBuild(); }
+function closeMatchPage() { npClose('match-page'); }
+async function tmPagesOf(ids) {
+  return (await Promise.all(ids.map(async id => { if (id === currentUser) return getPagesArray(); const raw = await loadBinderRaw(id); return raw ? rawBinderPages(raw.pages, POCKETS[raw.layout] || 12) : []; }))).flat();
+}
+function tmIndex(pages) {
+  const own = new Map(), need = new Map();
+  pages.forEach(p => (p.cards || []).forEach(c => { if (!c || !c.name) return; const k = dupKey(c), m = c.status === 'needed' ? need : own; if (!m.has(k)) m.set(k, []); m.get(k).push(c); }));
+  return { own, need };
+}
+async function tmBuild() {
+  const body = $('match-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Checking your friends' binders…</div>`;
+  const me = ownerOf(currentUser), game = gameOf(currentUser), all = binders().filter(b => (b.game || 'pokemon') === game);
+  const mineIds = all.filter(b => b.owner === me).map(b => b.id), owners = [...new Set(all.filter(b => b.owner !== me).map(b => b.owner))];
+  const M = tmIndex(await tmPagesOf(mineIds));
+  const friends = [];
+  for (const o of owners) {
+    const F = tmIndex(await tmPagesOf(all.filter(b => b.owner === o).map(b => b.id)));
+    const give = [], get = [];
+    F.need.forEach((cs, k) => { const mine = M.own.get(k); if (mine && mine.length > 1 && !M.need.has(k)) give.push({ c: mine[0], spare: mine.length - 1 }); });
+    M.need.forEach((cs, k) => { const theirs = F.own.get(k); if (theirs && theirs.length > 1 && !F.need.has(k)) get.push({ c: theirs[0], spare: theirs.length - 1 }); });
+    // cards you'd swap anyway: their Need cards you own just once (not spares), shown separately
+    const maybe = []; F.need.forEach((cs, k) => { const mine = M.own.get(k); if (mine && mine.length === 1) maybe.push({ c: mine[0] }); });
+    const v = x => +x.c.price || 0; [give, get, maybe].forEach(l => l.sort((a, b) => v(b) - v(a)));
+    friends.push({ owner: o, name: nameOf(o), give, get, maybe });
+  }
+  TM.data = friends;
+  if (!friends.length) { body.innerHTML = `<div class="id-wait">No friends' binders for this game yet.</div>`; return; }
+  body.innerHTML = `<p class="id-lead">"Spares" are cards you own more than once across your binders. Your own Need cards and theirs are left out of what you'd give away.</p>` + friends.map((f, i) => {
+    const sum = l => l.reduce((a, x) => a + (+x.c.price || 0), 0), row = x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt="" loading="lazy"><b>${esc(x.c.name)}</b><i>${x.c.price != null ? fmt(x.c.price) : '—'}</i></div>`;
+    return `<section class="tm-f"><div class="hm-h"><h3>${esc(f.name)}</h3><span>${f.give.length + f.get.length ? `${f.give.length} for them · ${f.get.length} for you` : 'No spare-for-Need matches'}</span></div>
+      <div class="tm-cols"><div><p class="tm-h">You could give <small>${fmt(sum(f.give))}</small></p>${f.give.map(row).join('') || '<p class="tm-e">None of your spares are on their Need list</p>'}</div>
+        <div><p class="tm-h">You could get <small>${fmt(sum(f.get))}</small></p>${f.get.map(row).join('') || '<p class="tm-e">None of their spares are on your Need list</p>'}</div></div>
+      ${f.maybe.length ? `<details class="tm-more"><summary>${f.maybe.length} more of their Need cards you own once</summary>${f.maybe.slice(0, 20).map(row).join('')}</details>` : ''}
+      ${f.give.length && f.get.length ? `<button type="button" class="lb-btn primary tm-go" onclick="tmFair(${i})">⚖️ Make a fair trade</button>` : ''}</section>`;
+  }).join('');
+}
+function tmFair(i) {
+  const f = TM.data && TM.data[i]; if (!f) return;
+  const v = x => +x.c.price || 0, pickTo = (list, target) => { const out = []; let s = 0; for (const x of list) { if (s + v(x) <= target * 1.1 + 1) { out.push(x); s += v(x); } } return out; };
+  // the smaller side sets the size of the trade; the bigger side is picked to come close to it
+  const G = f.give.reduce((a, x) => a + v(x), 0), R = f.get.reduce((a, x) => a + v(x), 0);
+  const give = G <= R ? f.give.slice() : pickTo(f.give, R), get = G <= R ? pickTo(f.get, G) : f.get.slice();
+  const sg = give.reduce((a, x) => a + v(x), 0), sr = get.reduce((a, x) => a + v(x), 0);
+  sheet(`<h2 id="lb-sheet-title">⚖️ Fair trade with ${esc(f.name)}</h2><p class="sub">You give ${fmt(sg)} · you get ${fmt(sr)} · ${sr >= sg ? '+' : '−'}${fmt(Math.abs(sr - sg))} for you</p>
+    <div class="tm-cols"><div><p class="tm-h">You give</p>${give.map(x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt=""><b>${esc(x.c.name)}</b><i>${fmt(v(x))}</i></div>`).join('')}</div>
+      <div><p class="tm-h">You get</p>${get.map(x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt=""><b>${esc(x.c.name)}</b><i>${fmt(v(x))}</i></div>`).join('')}</div></div>
+    <p class="sub">Open in Trade replaces what's on your Trade page with these cards, so you can adjust and show ${esc(f.name)}.</p>
+    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Not now</button><button type="button" class="lb-btn primary" id="tm-open">Open in Trade</button></div>`);
+  $('tm-open').onclick = () => {
+    closeSheet(); closeMatchPage(); openTradePage();
+    setTimeout(() => { TRADE.give = give.map(x => tradeCard(x.c)); TRADE.get = get.map(x => tradeCard(x.c)); saveTrade(); toast(`Trade with ${f.name} is on your Trade page`); }, 1200);
+  };
 }
 /* Page menu: select, sort, lock, add / delete pages, pockets per page */
 function togglePgMenu(open) {
@@ -6752,269 +7220,8 @@ function exportBinderHTML() {
   toast(`Exported full binder snapshot (${pages.length} pages)`);
 }
 
-/* --- Card scanner: read the photo on the phone with Tesseract (loaded once from jsdelivr), then match the name and
-   number against the daily price lists. Nothing is uploaded. You always confirm the match. --- */
-const TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-let tessWorker = null, tessP = null;
-function loadTess() {
-  if (tessP) return tessP;
-  tessP = new Promise((res, rej) => {
-    if (window.Tesseract) return res(window.Tesseract);
-    const sc = document.createElement('script'); sc.src = TESS_URL; sc.async = true;
-    sc.onload = () => res(window.Tesseract); sc.onerror = () => { tessP = null; rej(new Error('Couldn\'t load the card reader. Check your connection.')); };
-    document.head.appendChild(sc);
-  }).then(async T => { if (!tessWorker) tessWorker = await T.createWorker('eng'); return tessWorker; });
-  return tessP;
-}
-// A greyscale canvas of the photo (done by hand so every phone gets the same): sized to a long side of `base`,
-// enlarged by `scale`, from `top` (0–1) down to the bottom
-function scanCanvas(img, base, scale, top = 0) {
-  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;   // a photo or a camera frame
-  const k = Math.min(1, base / Math.max(iw, ih));
-  const w = Math.round(iw * k), h = Math.round(ih * k), sy = Math.round(h * top), sh = h - sy;
-  const c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(sh * scale);
-  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
-  x.drawImage(img, 0, sy / k, w / k, sh / k, 0, 0, c.width, c.height);
-  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-  for (let i = 0; i < p.length; i += 4) { const v = p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114; p[i] = p[i + 1] = p[i + 2] = v; }
-  x.putImageData(d, 0, 0); return c;
-}
-// Several quick reads, pooled: no single setting reads every real card (holo shine, sleeves, busy art), but together
-// they do. Whole photo for the name, bottom of the photo enlarged for the card number. Stops early once it's sure.
-const SCAN_PASSES = [
-  { base: 1600, scale: 1, top: 0, psm: '11' },
-  { base: 1200, scale: 2, top: 0.65, psm: '6' },
-  { base: 1000, scale: 2, top: 0, psm: '12' },
-  { base: 1200, scale: 2, top: 0.65, psm: '11' },
-  { base: 1200, scale: 3, top: 0.7, psm: '11' },
-];
-// What the text says: card numbers ("125/197", "TG17/TG30", "OP01-001") and words that could be the name
-function parseScan(text) {
-  const t = String(text || '').replace(/[|]/g, '/').replace(/[“”"]/g, '');
-  const nums = [];
-  for (const m of t.matchAll(/\b(OP|ST|EB|PRB)\s?(\d{2})\s?[-–]\s?(\d{3})\b/gi)) nums.push({ op: `${m[1].toUpperCase()}${m[2]}-${m[3]}` });
-  for (const m of t.matchAll(/\bP\s?[-–]\s?(\d{3})\b/g)) nums.push({ op: `P-${m[1]}` });
-  // Black Star promos: "MEP 061", "SVP EN 123", "SWSH123", "SM 210" (stored as 061 / 123 / SWSH123 / SM210)
-  for (const m of t.matchAll(/\b(MEP|SVP|SWSH|SMP?|XY|BW|HGSS|DP)\b[^\n0-9]{0,6}?([0-9OolI]{3}|[0-9OolI]{2}(?![0-9]))/g)) {
-    const d = m[2].replace(/[Oo]/g, '0').replace(/[lI]/g, '1'), pre = m[1] === 'SMP' ? 'SM' : m[1];
-    nums.push({ n: d, tot: '', promo: true }); if (!/^(MEP|SVP)$/.test(pre)) nums.push({ n: pre + d, tot: '', promo: true });
-  }
-  for (const m of t.matchAll(/(?:^|[^\w])([A-Z]{0,4}[0-9OolI]{1,3})\s?\/\s?([A-Z]{0,4}[0-9OolI]{2,3})(?![\w])/g)) {
-    const fix = x => x.replace(/\s/g, '').replace(/[Oo](?=\d|$)/g, '0').replace(/[lI]/g, '1');
-    const n = fix(m[1]), tot = fix(m[2]);
-    if (/\d/.test(n) && /\d/.test(tot)) nums.push({ n, tot });
-  }
-  const promo = /\b(MEP|SVP|SWSH|SMP|BLACK STAR)\b/.test(t);
-  // a promo code with its number read apart ("MEP Lh 061"): pair the code with loose 3-digit numbers
-  if (promo && !nums.some(x => x.promo)) for (const m of t.matchAll(/(?:^|\s)([0O]\d{2}|\d{3})(?=\s|$)/g)) nums.push({ n: m[1].replace(/O/g, '0'), tot: '', promo: true, loose: true });
-  const toks = t.split(/[^A-Za-zÀ-ÿ0-9]+/).map(norm).filter(Boolean);
-  return { nums, words: t.split(/[^A-Za-zÀ-ÿ'’.\-]+/).filter(w => w.length >= 3), top: '', raw: norm(t), spaced: ' ' + toks.join(' ') + ' ', promo };
-}
-const numKey = x => String(x || '').toUpperCase().replace(/^([A-Z]*)0+(?=\d)/, '$1');
-// Rank cards from the lists against what was read: number match first, then how much of the name appears in the text
-async function scanMatches(read, nameHint, numHint) {
-  const lists = S.game === 'onepiece' ? ['onepiece'] : ['pokemon', 'pokemon-jp'];
-  const text = ' ' + (read.raw || norm(read.words.join(' '))) + ' ' + norm(nameHint || '') + ' ';
-  const spaced = (read.spaced || ' ') + String(nameHint || '').split(/[^A-Za-zÀ-ÿ0-9]+/).map(norm).filter(Boolean).join(' ') + ' ';
-  const wordSet = new Set([...read.words, ...String(nameHint || '').split(/\s+/)].map(w => norm(w)).filter(w => w.length >= 3));
-  let nums = read.nums.slice();
-  if (numHint) nums = parseScan(numHint).nums.concat(/^\d+$/.test(numHint.trim()) ? [{ n: numHint.trim(), tot: '' }] : []).concat(nums);
-  const out = [];
-  for (const list of lists) {
-    const L = await loadTcgList(list); if (!L) continue;
-    for (const [pid, e] of Object.entries(L.p)) {
-      const [n, tot] = String(e[2] || '').toUpperCase().split('/').map(x => numKey(x.trim()));
-      let numScore = 0;
-      for (const x of nums) {
-        if (x.op && String(e[2]).toUpperCase().replace(/\s/g, '') === x.op) numScore = Math.max(numScore, 3);
-        else if (x.n && n === numKey(x.n)) numScore = Math.max(numScore, x.tot && tot && numKey(x.tot) === tot ? 3 : x.tot ? 1 : x.promo ? (/promo/i.test(L.groups[e[3]] || '') ? (x.loose ? 1 : 3) : 0.5) : 2);
-      }
-      const clean = String(e[1]).replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/\s+-\s+.*$/, '');
-      const bare = norm(clean), all = clean.split(/[^A-Za-zÀ-ÿ0-9]+/).map(norm).filter(Boolean), toks = all.filter(w => w.length >= 3);
-      let nameScore = 0;
-      // the whole name as separate words ("portgas d ace"), or run together when it's long enough not to be a fluke
-      const at = all.length ? spaced.indexOf(' ' + all.join(' ') + ' ') : -1;
-      // a card's name is printed above its other text, so the name read first gets a little more
-      if (at >= 0 && bare.length >= 3) nameScore = 2 + Math.min(0.4, bare.length / 30) + 0.5 * (1 - at / spaced.length);
-      else if (bare.length >= 7 && text.includes(bare)) nameScore = 2 + Math.min(0.4, bare.length / 30) + 0.5 * (1 - text.indexOf(bare) / text.length);
-      else if (toks.length) {   // part of the name: long, distinctive words count
-        const hit = toks.filter(w => wordSet.has(w)), len = hit.reduce((a, w) => a + w.length, 0), tot = toks.reduce((a, w) => a + w.length, 0);
-        nameScore = hit.some(w => w.length >= 6) ? 1 + len / tot : hit.length / toks.length;
-      }
-      if (!numScore && nameScore < 1.5) continue;
-      if (read.promo && /promo/i.test(L.groups[e[3]] || '')) nameScore += 0.5;   // a promo code was read: promo printings first
-      out.push({ pid, list, L, score: numScore * 2 + nameScore + (e[0] != null ? 0.05 : 0) + (+e[3] || 0) / 1e7, numScore, nameScore });   // ties go to the newer set
-    }
-  }
-  out.sort((a, b) => b.score - a.score);
-  return out.slice(0, 30);
-}
-let scanRead = { nums: [], words: [] };
-async function scanFile(input) {
-  const f = input.files && input.files[0]; input.value = ''; if (!f) return;
-  const url = URL.createObjectURL(f), img = $('scan-img');
-  img.src = url; $('scan-view').classList.remove('hidden');
-  $('scan-name').value = ''; $('scan-num').value = '';
-  const status = m => { $('scan-status').textContent = m; };
-  $('results').innerHTML = '';
-  try {
-    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('That photo couldn\'t be opened.')); });
-    status(tessWorker ? '🔎 Reading the card…' : '⏳ Getting the card reader ready (first time only)…');
-    const w = await loadTess();
-    status('🔎 Reading the card…');
-    const texts = [];
-    for (const [i, ps] of SCAN_PASSES.entries()) {
-      status(`🔎 Reading the card… (${i + 1} of ${SCAN_PASSES.length})`);
-      await w.setParameters({ tessedit_pageseg_mode: ps.psm });
-      const r = await w.recognize(scanCanvas(img, ps.base, ps.scale, ps.top)); texts.push(r.data.text || '');
-      if (i >= 1) {   // stop early when the name and the full number agree on one card
-        const best = (await scanMatches(parseScan(texts.join('\n')), '', ''))[0];
-        if (best && best.numScore >= 3 && best.nameScore >= 2) break;
-      }
-    }
-    scanRead = parseScan(texts.join('\n'));
-    const num = scanRead.nums[0];
-    $('scan-num').value = num ? (num.op || `${num.n}${num.tot ? '/' + num.tot : ''}`) : '';
-    await scanLookup(true);
-  } catch (e) { status('⚠️ ' + (e.message || 'Something went wrong reading the photo.')); }
-}
-/* 📹 Scan live: the camera stays on with a card-shaped frame. Whenever the card in the frame is sharp and the phone still, that
-   frame is matched by its picture, with the Photo page's matcher (your collection's cards and every card of the game). The last
-   few looks are pooled, so one glare-spoiled look doesn't decide it. As soon as one card is clearly closest, the camera stops and
-   the matches show; "Show matches" shows the best so far. Moving to a different card starts the pool again. */
-const SCL = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, rect: null, tries: 0, torch: false };
-const SCL_SURE = 0.72, SCL_GAP = 0.03;
-function scLiveRect(vw, vh) {   // a card (63 × 88 mm), as big as fits in 80% of the picture
-  const a = 63 / 88; let h = vh * 0.8, w = h * a; if (w > vw * 0.8) { w = vw * 0.8; h = w / a; }
-  return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
-}
-async function scLiveStart() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('This browser can\'t use the camera here. Use Take photo instead.', 'error');
-  $('scan-live').hidden = false; $('scan-live-btn').hidden = true; $('scan-view').classList.add('hidden');
-  $('scan-live-t').textContent = 'Starting the camera…'; $('scan-live-fill').style.width = '0'; $('results').innerHTML = '';
-  if (navigator.onLine !== false) phPrepare();   // the picture matcher and your collection's fingerprints get ready while the camera starts
-  try {
-    SCL.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
-  } catch (e) { scLiveStop(true); return toast(e && e.name === 'NotAllowedError' ? 'The camera wasn\'t allowed. Allow it in the browser\'s site settings, or use Take photo.' : 'Couldn\'t start the camera. Use Take photo instead.', 'error'); }
-  const v = $('scan-video'); v.srcObject = SCL.stream;
-  await new Promise(r => { if (v.readyState >= 1) r(); else v.onloadedmetadata = () => r(); });
-  try { await v.play(); } catch (e) {}
-  const track = SCL.stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
-  try { if (caps.focusMode && caps.focusMode.includes('continuous')) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
-  $('scan-torch').hidden = !caps.torch; SCL.torch = false; $('scan-torch').textContent = '🔦 Light';
-  const box = $('scan-live-box'); box.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
-  box.style.maxWidth = `min(34rem, calc(55vh * ${v.videoWidth / v.videoHeight}))`;   // keeps the results in view on a tall phone
-  Object.assign(SCL, { rect: scLiveRect(v.videoWidth, v.videoHeight), prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, frame: null, tries: 0 });
-  scDrawGuide(false);
-  const tick = t => {
-    if (!SCL.stream) return;
-    if ($('s-modal').classList.contains('hidden') || $('scan-panel').classList.contains('hidden')) return scLiveStop();   // search closed or another tab
-    SCL.raf = requestAnimationFrame(tick); if (t - SCL.last < 120) return; SCL.last = t; scLiveCheck();
-  };
-  SCL.raf = requestAnimationFrame(tick);
-}
-function scLiveStop(back) {
-  cancelAnimationFrame(SCL.raf); SCL.raf = 0;
-  if (SCL.stream) { SCL.stream.getTracks().forEach(t => t.stop()); SCL.stream = null; }
-  const v = $('scan-video'); if (v) v.srcObject = null;
-  if ($('scan-live')) { $('scan-live').hidden = true; $('scan-live-btn').hidden = false; }
-  if (back && $('results') && !$('results').children.length) setMode('scan');
-}
-async function scTorch() {
-  const track = SCL.stream && SCL.stream.getVideoTracks()[0]; if (!track) return;
-  SCL.torch = !SCL.torch; try { await track.applyConstraints({ advanced: [{ torch: SCL.torch }] }); } catch (e) {}
-  $('scan-torch').textContent = SCL.torch ? '🔦 Light off' : '🔦 Light';
-}
-function scDrawGuide(ok) {
-  const v = $('scan-video'), cv = $('scan-guide'), r = SCL.rect; if (!r) return;
-  cv.width = v.videoWidth; cv.height = v.videoHeight;
-  const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
-  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, cv.width, cv.height); g.clearRect(r.x, r.y, r.w, r.h);
-  g.strokeStyle = ok ? '#22d3ee' : '#facc15'; g.lineWidth = Math.max(3, cv.width / 180); g.strokeRect(r.x, r.y, r.w, r.h);
-}
-function scLiveCheck() {
-  const v = $('scan-video'), r = SCL.rect; if (!r || !v.videoWidth) return;
-  const W = 72, H = Math.round(W * r.h / r.w), c = scLiveCheck.c || (scLiveCheck.c = document.createElement('canvas'));
-  c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(v, r.x, r.y, r.w, r.h, 0, 0, W, H);
-  const px = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
-  for (let i = 0, j = 0; i < gray.length; i++, j += 4) gray[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
-  let sharp = 0, n = 0;
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; sharp += Math.abs(4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - W] - gray[i + W]); n++; }
-  sharp /= n;
-  let move = 99; if (SCL.prev && SCL.prev.length === gray.length) { move = 0; for (let i = 0; i < gray.length; i++) move += Math.abs(gray[i] - SCL.prev[i]); move /= gray.length; }
-  SCL.prev = gray; SCL.sharpMax = Math.max(SCL.sharpMax * 0.995, sharp);
-  if (move > 25 && SCL.embs.length) { SCL.embs = []; SCL.hits = null; SCL.tries = 0; }   // a different card: start over
-  const still = move < 6, focused = sharp >= SCL.sharpMax * 0.75 && sharp > 3;
-  SCL.steady = still && focused ? SCL.steady + 1 : 0;
-  if (SCL.busy) return;
-  $('scan-live-t').textContent = !still ? 'Hold the card still in the frame…' : !focused ? 'Focusing… move a little closer or farther' : 'Hold still…';
-  $('scan-live-fill').style.width = Math.min(100, SCL.steady / 3 * 100) + '%';
-  if (SCL.steady <= 1) scDrawGuide(SCL.steady > 0);
-  if (SCL.steady >= 3) scLiveRead();
-}
-// Match the card in the frame by its picture (the same two looks as a binder pocket: whole card and its top 60%)
-async function scLiveRead() {
-  const v = $('scan-video'), r = SCL.rect; SCL.busy = true;
-  const m = 0.02, x = r.x + r.w * m, y = r.y + r.h * m, w = r.w * (1 - 2 * m), h = r.h * (1 - 2 * m), k = Math.min(1, 448 / Math.max(w, h));
-  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
-  SCL.frame = c; SCL.tries++;
-  try {
-    if (!phModel) $('scan-live-t').textContent = PH.dl ? `⏳ Getting the picture matcher ready (first time only): ${(PH.dl[0] / 1048576).toFixed(0)} of ${(PH.dl[1] / 1048576).toFixed(0)} MB` : '⏳ Getting the picture matcher ready…';
-    const prep = phPrepare(); await PH.modelP; const { cands, embs, missing } = await prep;
-    if (!SCL.stream) return;
-    $('scan-live-t').textContent = `🔎 Matching the card…${SCL.tries > 1 ? ` (look ${SCL.tries})` : ''}`;
-    const [full, top] = await phEmbedMany([c, phTop(c)]);
-    SCL.embs.push(phNorm(full.map((t, d) => t + top[d]))); SCL.embs = SCL.embs.slice(-3);
-    const q = phNorm(SCL.embs[0].map((_, d) => SCL.embs.reduce((a, e) => a + e[d], 0)));   // the last three looks together
-    const style = await phStyle(q), skip = new Set(missing);
-    const mine = cands.map((cx, j) => ({ ...cx, score: !skip.has(j) && embs[j] ? phDot(q, embs[j]) - (style[(phEmbList(cx.card) || [])[0]] || 0) : -9 })).filter(cx => cx.score > -9);
-    const own = new Set(mine.map(cx => phCardKey(cx.card)));
-    const others = (await phAllCands(q, S.game, 40, style).catch(() => [])).filter(cx => !own.has(phCardKey(cx.card)));
-    const scored = [...mine, ...others].sort((a, b) => b.score - a.score);
-    if (!SCL.stream || !scored.length) return;
-    let best = scored[0]; const myBest = mine.slice().sort((a, b) => b.score - a.score)[0];
-    if (!best.collId && myBest && myBest.score >= best.score - PH_OWN_EDGE) best = myBest;   // your own copy wins a near tie
-    SCL.hits = [best, ...scored.filter(cx => cx !== best)].slice(0, 24);
-    const next = scored.find(cx => cx !== best && phCardKey(cx.card) !== phCardKey(best.card)), gap = next ? best.score - next.score : 1;
-    console.log('scan live', SCL.tries, best.card.name, best.card.number, best.score.toFixed(3), 'gap', gap.toFixed(3));
-    if ((best.score >= SCL_SURE && gap >= SCL_GAP) || (SCL.embs.length >= 3 && best.score >= SCL_SURE - 0.04)) { if (navigator.vibrate) navigator.vibrate(30); return scLiveUse(true); }
-    $('scan-live-t').textContent = `Looks like ${best.card.name}… hold still, away from glare`;
-  } catch (e) { $('scan-live-t').textContent = '⚠️ ' + (navigator.onLine === false ? 'The picture matcher needs signal the first time it\'s used.' : errText(e)); }
-  finally { SCL.busy = false; SCL.steady = 0; }
-}
-// Stop the camera and show the matches from the looks so far, closest first
-async function scLiveUse(sure) {
-  const frame = SCL.frame, hits = SCL.hits;
-  scLiveStop();
-  if (!hits || !hits.length) { if (frame) toast('No match yet. Hold the card in the frame a moment longer.'); return setMode('scan'); }
-  if (frame) $('scan-img').src = frame.toDataURL('image/jpeg', 0.85);
-  $('scan-view').classList.remove('hidden'); $('scan-name').value = ''; $('scan-num').value = '';
-  $('scan-status').textContent = sure ? `✅ Found it: ${hits[0].card.name}${hits[0].collId ? ' (yours)' : ''}. It's first below. Tap it to add (lookalikes and other printings follow).`
-    : 'Closest cards first. Tap the right one to add it, or type the name or number above and tap Look up.';
-  $('results').innerHTML = '';
-  pending = { items: hits, shown: 0, make: async h => h.card };
-  await loadBatch(false);
-}
-async function scanLookup(auto) {
-  const status = m => { $('scan-status').textContent = m; };
-  const name = $('scan-name').value.trim(), num = $('scan-num').value.trim();
-  const hits = await scanMatches(auto ? scanRead : { nums: [], words: name.split(/\s+/) }, name, num);
-  if (!hits.length) {
-    status(auto ? 'Couldn\'t read enough of the card. Type its name or number above and tap Look up, or try another photo.' : 'No match. Check the spelling or the number.');
-    $('results').innerHTML = '<div class="col-span-full text-center py-8 text-zinc-500 text-sm">No matching cards yet.</div>'; return;
-  }
-  const top = hits[0];
-  if (auto && !name && top.nameScore >= 2) $('scan-name').value = String(top.L.p[top.pid][1]).replace(/\s+-\s+.*$/, '').replace(/\s*[([].*$/, '');
-  const sure = top.numScore >= 3 && top.nameScore >= 2;
-  status(sure ? '✅ Found it — it\'s first below. Tap it to add (other printings follow).' : `Best ${Math.min(hits.length, 30)} match${hits.length === 1 ? '' : 'es'} — tap the right card to add it. Not right? Fix the name or number and tap Look up.`);
-  pending = { items: hits, shown: 0, make: async h => { const c = h.list === 'onepiece' ? cardFromTcg(h.pid, 'onepiece', h.L) : cardFromTcg(h.pid, 'pokemon', h.L); if (c && h.list === 'pokemon-jp') c.lang = 'ja'; return c; } };
-  await loadBatch(false);
-}
-
 /* --- Sealed product: TCGplayer's sealed list (prices/<game>-sealed.json, built daily): [price, name, setId, type] --- */
 let sealedAdd = false;   // the search is adding to your sealed product
-let slabAdd = false;     // the search is choosing a card to add as a graded slab
 const sealedAllowed = () => !!(tradeSide || sealedAdd);
 const sealedListName = () => S.game === 'onepiece' ? 'onepiece-sealed' : pkLang === 'ja' ? 'pokemon-jp-sealed' : pkLang === 'zh' ? '' : 'pokemon-sealed';
 const SEALED_ORDER = ['Booster Box', 'Elite Trainer Box', 'Booster Bundle', 'Booster Pack', 'Blister', 'Ultra Premium Collection', 'Premium Collection', 'Collection / Box', 'Tin', 'Build & Battle', 'Deck', 'Case', 'Other'];
@@ -7106,126 +7313,6 @@ async function refreshSealedPrices() {
     const list = x.game === 'onepiece' ? 'onepiece-sealed' : x.lang === 'ja' ? 'pokemon-jp-sealed' : 'pokemon-sealed';
     const c = cardFromSealed(x.pid, await loadTcgList(list), list);
     if (c && c.price != null && c.price !== x.price && sealedRef) db.ref(`sealed/${ownerOf(currentUser)}/items/${id}/price`).set(c.price).catch(() => {});
-  }
-}
-
-/* --- Graded slabs: collections/<person>/slabs/<id> = { card, company, grade, cert, value, raw, addedAt }
-   Values are typed in (PriceCharting / Card Ladder / Alt / eBay are one tap away). If PriceCharting prices are added
-   later (pc: { prices: {...} }, from its API), they fill in any slab without a typed value. --- */
-const SLAB_CO = {
-  PSA: { c: '#dc2626', g: ['10', '9', '8.5', '8', '7.5', '7', '6.5', '6', '5', '4', '3', '2', '1'] },
-  BGS: { c: '#b45309', g: ['10 Black Label', '10 Pristine', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5'] },
-  CGC: { c: '#2563eb', g: ['10 Pristine', '10', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5'] },
-  SGC: { c: '#3f3f46', g: ['10 Pristine', '10', '9.5', '9', '8.5', '8', '7.5', '7', '6', '5'] },
-  TAG: { c: '#7c3aed', g: ['10 Pristine', '10', '9.5', '9', '8.5', '8', '7', '6'] },
-};
-let SLABS = {}, slabRef = null, SS = null;
-const slabPath = () => `collections/${ownerOf(currentUser)}/slabs`;
-const slabBase = c => String(c.name || '').replace(/\s+-\s+[A-Z]*\d+[a-z]?\/\w+.*$/i, '').replace(/\s*[([][^)\]]*[)\]]/g, '').trim();
-const slabNum = c => { const n = String(c.number || '').trim(); return n && n !== '—' && n !== 'Promo' ? n : ''; };
-const slabLabel = (co, gr) => `${co} ${gr}`;
-// PriceCharting's graded columns, for when its prices are switched on
-function slabPc(x) {
-  const p = x.pc && x.pc.prices; if (!p) return null;
-  const g = String(x.grade), co = x.company, ten = { PSA: 'manual-only-price', BGS: 'bgs-10-price', CGC: 'condition-17-price', SGC: 'condition-18-price', TAG: 'condition-21-price' };
-  const key = g === '10 Black Label' ? 'condition-20-price' : g === '10 Pristine' && co === 'CGC' ? 'condition-19-price' : g.startsWith('10') ? ten[co]
-    : { '9.5': 'box-only-price', '9': 'graded-price', '8.5': 'new-price', '8': 'new-price', '7.5': 'cib-price', '7': 'cib-price', '6.5': 'condition-16-price', '6': 'condition-16-price', '5': 'condition-15-price', '4': 'condition-14-price', '3': 'condition-13-price', '2': 'condition-10-price', '1': 'condition-9-price' }[g];
-  const v = key && p[key]; return v ? +v : null;
-}
-const slabValue = x => x.value != null && x.value !== '' ? +x.value : slabPc(x);
-function slabCopy(t) { try { navigator.clipboard.writeText(t).then(() => toast(`Copied “${t}” — paste it in the search there`)).catch(() => {}); } catch (e) {} }
-// One-tap research: PriceCharting and eBay sold open straight to results; Card Ladder and Alt get the search copied
-function slabLinks(c, co, gr, compact) {
-  const base = slabBase(c), num = slabNum(c), q = [base, num].filter(Boolean).join(' '), full = `${q} ${co} ${gr}`.replace(/ Black Label| Pristine/, m => m);
-  const qa = esc(full.replace(/'/g, '’'));
-  const pc = `https://www.pricecharting.com/search-products?type=prices&q=${encodeURIComponent(q)}`;
-  const eb = `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(full)}&LH_Sold=1&LH_Complete=1`;
-  const sm = t => compact ? '' : `<small>${t}</small>`;
-  return `<a href="${pc}" target="_blank" rel="noopener noreferrer">PriceCharting ↗${sm('all grades')}</a>`
-    + `<a href="${eb}" target="_blank" rel="noopener noreferrer">eBay sold ↗${sm(esc(slabLabel(co, gr)))}</a>`
-    + `<a href="https://app.cardladder.com/sales-history" target="_blank" rel="noopener noreferrer" onclick="slabCopy('${qa}')">Card Ladder ↗${sm('search copied')}</a>`
-    + `<a href="https://alt.xyz/" target="_blank" rel="noopener noreferrer" onclick="slabCopy('${qa}')">Alt ↗${sm('search copied')}</a>`;
-}
-function certLink(co, cert) {
-  if (!cert) return '';
-  const c = encodeURIComponent(String(cert).trim());
-  const u = co === 'PSA' ? `https://www.psacard.com/cert/${c}` : co === 'CGC' ? `https://www.cgccards.com/certlookup/${c}/` : co === 'BGS' ? 'https://www.beckett.com/grading/card-lookup' : co === 'SGC' ? 'https://gosgc.com/cert-code-lookup' : '';
-  return u ? `<a href="${u}" target="_blank" rel="noopener noreferrer"${co === 'BGS' || co === 'SGC' ? ` onclick="slabCopy('${esc(String(cert).trim())}')"` : ''}>Check cert ↗<small>${esc(co)} #${esc(cert)}</small></a>` : '';
-}
-function openSlabPage() {
-  if (peerUser) return toast('Open one of your own binders to see your slabs.', 'error');
-  if (slabRef) slabRef.off();
-  slabRef = db.ref(slabPath());
-  slabRef.on('value', v => { SLABS = v.val() || {}; renderSlabPage(); }, () => {});
-  $('slab-page').hidden = false; document.body.style.overflow = 'hidden';
-  renderSlabPage(); setTimeout(refreshSlabRaw, 500);
-}
-function closeSlabPage() { $('slab-page').hidden = true; document.body.style.overflow = ''; if (slabRef) { slabRef.off(); slabRef = null; } }
-function renderSlabPage() {
-  const page = $('slab-page'); if (!page || page.hidden) return;
-  const items = Object.entries(SLABS).map(([id, x]) => ({ id, ...x })).filter(x => x.card).sort((a, b) => (slabValue(b) || 0) - (slabValue(a) || 0) || (b.addedAt || 0) - (a.addedAt || 0));
-  const total = items.reduce((a, x) => a + (slabValue(x) || 0), 0), missing = items.filter(x => slabValue(x) == null).length;
-  $('sl-title').textContent = `Slabs · ${nameOf(ownerOf(currentUser))}`;
-  $('sl-sub').innerHTML = items.length ? `<b>${items.length}</b> slab${items.length === 1 ? '' : 's'} · ${fmt(total)}${missing ? ` · ${missing} without a value` : ''}` : 'No slabs yet';
-  $('sl-grid').innerHTML = items.length ? items.map(x => { const c = x.card, co = SLAB_CO[x.company] || {}, v = slabValue(x); return `<div class="np-card" onclick="openSlabSheet('${esc(x.id)}')">
-      <div class="sl-img" style="--c:${co.c || '#52525b'}"><div class="sl-label">${esc(slabLabel(x.company, x.grade))}</div>${imgTag(c.image || c.thumb, c.alts, c.name, '')}</div>
-      <div class="np-name" title="${esc(c.name)}">${esc(c.name)}</div>
-      <div class="np-meta"><span>${esc([c.set, slabNum(c)].filter(Boolean).join(' · '))}</span></div>
-      <div class="sl-val">${x.raw != null ? `<span>Raw ${fmt(x.raw)}</span>` : '<span></span>'}${v != null ? `<b>${fmt(v)}</b>` : '<b class="none">Add value</b>'}</div>
-    </div>`; }).join('')
-    : '<p class="np-empty">Keep your graded cards here.<br>Tap <b>＋ Add slab</b>, find the card, then pick the company and grade.</p>';
-}
-function openSlabSearch() {
-  slabAdd = true;
-  openSearch(S.cur, 0); setMode('name');
-  $('s-modal').style.zIndex = '65'; $('tgt').textContent = 'Tap a card to add it as a slab';
-}
-// The add / edit sheet: company, grade, cert, your value, and the research links for that exact grade
-function openSlabSheet(id, card) {
-  if (peerUser || !currentUser) return toast('Open one of your own binders to keep slabs.', 'error');
-  const x = id ? SLABS[id] : null; if (id && !x) return;
-  SS = x ? { id, card: x.card, company: x.company, grade: x.grade, cert: x.cert || '', value: x.value ?? '', raw: x.raw ?? null, pc: x.pc || null }
-    : { id: null, card: { id: card.id, name: card.name, set: card.set || '', number: card.number || '', rarity: card.rarity || '', image: card.image || card.thumb || '', thumb: card.thumb || card.image || '', alts: card.alts || [], game: card.game || 'pokemon', lang: card.lang || 'en', tcgPid: card.tcgPid || pidInUrl(card.url) || null, url: card.url || null }, company: 'PSA', grade: '10', cert: '', value: '', raw: card.price ?? null, pc: null };
-  $('slab-sheet').hidden = false; paintSlabSheet();
-}
-function paintSlabSheet() {
-  const s = SS, c = s.card, co = SLAB_CO[s.company], pcv = slabPc(s);
-  $('ss-body').innerHTML = `<div class="sl-top">${imgTag(c.image || c.thumb, c.alts, c.name, '')}<div><h3 id="ss-title">${esc(c.name)}</h3><p>${esc([c.set, slabNum(c)].filter(Boolean).join(' · '))}${s.raw != null ? ` · Raw ${fmt(s.raw)}` : ''}</p></div><button type="button" class="sl-x" onclick="closeSlabSheet()" aria-label="Close">✕</button></div>
-    <div class="sl-lbl">Grading company</div>
-    <div class="sl-chips">${Object.entries(SLAB_CO).map(([k, v]) => `<button type="button" style="--c:${v.c}" aria-pressed="${k === s.company}" onclick="SS.company='${k}';if(!SLAB_CO['${k}'].g.includes(SS.grade))SS.grade='10';paintSlabSheet()">${k}</button>`).join('')}</div>
-    <div class="sl-lbl">Grade</div>
-    <div class="sl-chips">${co.g.map(g => `<button type="button" style="--c:${co.c}" aria-pressed="${g === s.grade}" onclick="SS.grade='${g}';paintSlabSheet()">${esc(g)}</button>`).join('')}</div>
-    <div class="sl-row2"><div><div class="sl-lbl" style="margin-bottom:.35rem">Cert # (optional)</div><input class="sl-in" id="ss-cert" inputmode="numeric" autocomplete="off" value="${esc(s.cert)}" oninput="SS.cert=this.value.trim()" onchange="$('ss-links').innerHTML=slabLinks(SS.card,SS.company,SS.grade)+certLink(SS.company,SS.cert)"></div>
-      <div><div class="sl-lbl" style="margin-bottom:.35rem">Your value $</div><input class="sl-in" id="ss-val" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${pcv != null ? esc(pcv.toFixed(2)) : '0.00'}" value="${esc(s.value)}" oninput="SS.value=this.value"></div></div>
-    ${pcv != null ? `<p style="margin:0;color:#a1a1aa;font-size:.7rem">PriceCharting ${esc(slabLabel(s.company, s.grade))}: <b style="color:#34d399">${fmt(pcv)}</b> (used when you leave your value blank)</p>` : ''}
-    <div class="sl-lbl">Look up ${esc(slabLabel(s.company, s.grade))} prices</div>
-    <div class="sl-links" id="ss-links">${slabLinks(c, s.company, s.grade)}${certLink(s.company, s.cert)}</div>
-    <div class="sl-btns">${s.id ? '<button type="button" class="sl-del" onclick="deleteSlab()">🗑</button>' : ''}<button type="button" class="sl-save" onclick="saveSlab()">${s.id ? 'Save' : '＋ Add to my slabs'}</button></div>`;
-}
-function closeSlabSheet() { $('slab-sheet').hidden = true; SS = null; }
-function saveSlab() {
-  const s = SS; if (!s) return;
-  const v = s.value === '' || s.value == null ? null : Math.max(0, Math.round(parseFloat(s.value) * 100) / 100);
-  const rec = { card: s.card, company: s.company, grade: s.grade, cert: s.cert || '', value: Number.isFinite(v) ? v : null, raw: s.raw ?? null, addedAt: s.id && SLABS[s.id] ? SLABS[s.id].addedAt || Date.now() : Date.now() };
-  if (s.pc) rec.pc = s.pc;
-  const id = s.id || 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  db.ref(`${slabPath()}/${id}`).set(JSON.parse(JSON.stringify(rec)))
-    .then(() => toast(`${s.id ? 'Saved' : 'Added'} ${s.card.name} · ${slabLabel(s.company, s.grade)}`))
-    .catch(() => toast('Couldn\'t save. Check your connection.', 'error'));
-  closeSlabSheet();
-}
-async function deleteSlab() {
-  const s = SS; if (!s || !s.id) return;
-  if (!(await askConfirm(`${s.card.name} (${slabLabel(s.company, s.grade)}) comes off your slab list.`, { title: 'Remove this slab?', ok: 'Remove', danger: true }))) return;
-  db.ref(`${slabPath()}/${s.id}`).remove().then(() => toast('Slab removed')).catch(() => toast('Couldn\'t remove. Check your connection.', 'error'));
-  closeSlabSheet();
-}
-// Keep the raw (ungraded) TCGplayer price current, for reference
-async function refreshSlabRaw() {
-  const L = await loadTcgList('pokemon').catch(() => null); if (!L) return;
-  for (const [id, x] of Object.entries(SLABS)) {
-    const pid = x.card && x.card.tcgPid, e = pid && L.p && L.p[String(pid)];
-    if (e && e[0] != null && e[0] !== x.raw && slabRef) db.ref(`${slabPath()}/${id}/raw`).set(e[0]).catch(() => {});
   }
 }
 
@@ -7826,8 +7913,7 @@ function pcRowHTML(c, i, opts = {}) {
         <div class="pc-p${c.price == null ? ' none' : ''}${opts.change ? ' mv' : ''}">${c.price == null ? 'No price' : fmt(c.price)}${opts.change || (c.price != null ? `<small>${c.ctId ? 'CardTrader low' : 'market'}</small>` : '')}</div></button>
       <div class="pc-more"><div class="pc-big"><img alt="${esc(c.name)}" data-src="${esc(c.image || c.thumb)}" data-alts="${esc((c.alts || []).join('|'))}" referrerpolicy="no-referrer" onerror="imgErr(this)"></div>${c.sealed || c.ctId ? '<div></div>' : condRows(c.price)}<div class="pc-acts">
         <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.ctId ? 'CardTrader' : 'TCGplayer'} live ↗</a>
-        <button type="button" onclick="pcToTrade(${i},'give')">＋ You give</button><button type="button" onclick="pcToTrade(${i},'get')">＋ You get</button></div>
-        ${c.sealed ? '' : `<div class="pc-slab"><span>🏅 Graded prices</span>${slabLinks(c, 'PSA', '10', true)}<button type="button" onclick="pcToSlab(${i})">＋ Add as slab</button></div>`}</div>
+        <button type="button" onclick="pcToTrade(${i},'give')">＋ You give</button><button type="button" onclick="pcToTrade(${i},'get')">＋ You get</button></div></div>
     </div>`;
 }
 // Open a result: show the card big (loaded only now, to save data) with its prices and buttons
@@ -7835,12 +7921,6 @@ function pcToggle(row) {
   const open = row.classList.toggle('open'), img = row.querySelector('.pc-big img');
   if (open && img && !img.getAttribute('src')) img.src = img.dataset.src;
   if (open) setTimeout(() => row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-}
-// Add a looked-up card to your slabs
-function pcToSlab(i) {
-  const h = PC.top && PC.top[i]; if (!h) return;
-  if (peerUser || !currentUser) return toast('Open one of your own binders to keep slabs.', 'error');
-  const c = pcCard(h.src, h.pid); if (c) openSlabSheet(null, c);
 }
 // Send a looked-up item straight into the trade
 function pcToTrade(i, side) {
@@ -8992,8 +9072,6 @@ function renderShelf() {
 function showLanding() {
   closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage();
   closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList();
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeSlabPage(); closeSlabSheet();
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeSlabPage(); closeSlabSheet();
   const L = $('landing'); if (!L) return;
   closeSheet(); closeTray(); if (selMode) toggleSelectMode(false);
   closePeerViewer(true);
