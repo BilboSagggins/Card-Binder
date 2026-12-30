@@ -1182,6 +1182,69 @@ button { -webkit-tap-highlight-color: transparent; }
 .lb-head h1 { font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.1 Sora, Inter, system-ui, sans-serif !important; letter-spacing: -.02em !important;
   background: linear-gradient(135deg, #fff 30%, var(--ac-l) 70%, var(--ac2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lb-head p { letter-spacing: .2em !important; }
+.more-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hm-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hm-story { appearance: none; width: 100%; margin-top: .6rem; display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 18px; color: var(--tx); text-align: left;
+  background: linear-gradient(135deg, rgba(219,39,119,.22), rgba(124,107,255,.14) 55%, rgba(16,19,29,.9)); border: 1px solid rgba(244,114,182,.3); }
+.hm-story > span:first-child { font-size: 1.5rem; }
+.hm-story > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: .2rem; }
+.hm-story b { font: 800 .86rem/1.2 Sora, Inter, system-ui, sans-serif; } .hm-story small { font: 600 .66rem/1.35 Inter, system-ui, sans-serif; color: #c7cce0; }
+.hm-story i { font-style: normal; font-size: 1.3rem; color: #c7cce0; }
+.sc-list { display: flex; flex-direction: column; gap: .5rem; }
+.sc-row { appearance: none; position: relative; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; padding: .75rem .85rem .7rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); color: var(--tx); text-align: left; width: 100%; margin-bottom: .45rem; }
+.sc-list .sc-row { margin: 0; }
+.sc-row:active { transform: scale(.98); }
+.sc-t { display: flex; flex-direction: column; gap: .15rem; min-width: 0; } .sc-t b { font: 800 .82rem/1.2 Sora, Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sc-t small { font: 600 .62rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-n { text-align: right; display: flex; flex-direction: column; } .sc-n b { font: 800 1.05rem/1 Sora, Inter, system-ui, sans-serif; } .sc-n b small { font-size: .7rem; color: var(--mut); } .sc-n > small { font: 600 .58rem Inter, system-ui, sans-serif; color: var(--ac-l); margin-top: .2rem; }
+.sc-bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 6px; margin-top: .35rem; background: linear-gradient(90deg, var(--own), #22d3ee var(--f), rgba(255,255,255,.07) var(--f)); }
+.sc-c { grid-column: 1 / -1; font: 700 .64rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-row.sm { padding: .6rem .75rem; }
+.sc-miss { display: flex; flex-direction: column; margin: .6rem 0; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); overflow: hidden; max-height: 52vh; overflow-y: auto; text-align: left; }
+.sc-m { display: grid; grid-template-columns: 2.2rem 1fr auto auto; gap: .6rem; align-items: center; padding: .45rem .6rem; border-top: 1px solid var(--line); }
+.sc-m:first-child { border-top: 0; }
+.sc-m img { width: 2.2rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 4px; background: var(--s3); }
+.sc-m span { display: flex; flex-direction: column; gap: .1rem; min-width: 0; } .sc-m b { font: 700 .74rem/1.2 Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sc-m small { font: 600 .6rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sc-m i { font: 800 .76rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.sc-m button { appearance: none; border: 1px solid rgba(124,107,255,.5); background: rgba(124,107,255,.16); color: #e4e0ff; border-radius: 99px; padding: .35rem .6rem; font: 800 .62rem Inter, system-ui, sans-serif; }
+.sc-m em { font: 700 .58rem Inter, system-ui, sans-serif; font-style: normal; color: var(--need); }
+.gr-fees { display: flex; flex-wrap: wrap; gap: .45rem .8rem; align-items: center; padding: .8rem .9rem; margin-bottom: .8rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); font: 700 .72rem Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-fees b { width: 100%; color: #fff; font: 800 .8rem Sora, Inter, system-ui, sans-serif; }
+.gr-fees input, .gr-in input { width: 4.4rem; padding: .45rem .5rem; border-radius: 10px; background: #0b0e17; border: 1px solid var(--line2); color: #fff; font: 700 .85rem Inter, system-ui, sans-serif; }
+.gr-fees small { width: 100%; font-weight: 500; font-size: .62rem; line-height: 1.4; }
+.gr-list { display: flex; flex-direction: column; gap: .5rem; }
+.gr-row { display: grid; grid-template-columns: 3.4rem 1fr; gap: .7rem; padding: .6rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+.gr-row img { width: 3.4rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 6px; background: var(--s3); }
+.gr-t { display: flex; flex-direction: column; gap: .3rem; min-width: 0; } .gr-t b { font: 800 .8rem/1.2 Inter, system-ui, sans-serif; } .gr-t small { font: 600 .62rem/1.3 Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-in { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); }
+.gr-in input { width: 5.2rem; }
+.gr-in a { color: var(--ac-l); font-weight: 800; text-decoration: none; }
+.gr-m { color: #c9cfdd !important; }
+.gr-v { font: 800 .7rem Inter, system-ui, sans-serif; font-style: normal; } .gr-v.ok { color: var(--own); } .gr-v.meh { color: var(--gold); } .gr-v.no { color: var(--need); }
+.st-card { padding: 1.3rem 1.2rem; border-radius: 26px; border: 1px solid var(--line2); background: linear-gradient(160deg, #2a1f6b, #11141f 55%, #0b3a4a); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.st-k { margin: 0; font: 800 .62rem/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #c9c3ff; }
+.st-big { margin: .5rem 0 .2rem; font: 800 2rem/1.05 Sora, Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #fff; }
+.st-sub { margin: 0; font: 600 .76rem Inter, system-ui, sans-serif; color: #b9c0d3; }
+.st-best { display: flex; gap: .9rem; align-items: center; margin: 1rem 0; }
+.st-best img { width: 6.5rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+.st-best span { display: flex; flex-direction: column; gap: .3rem; } .st-best small { font: 800 .58rem Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9aa3b6; }
+.st-best b { font: 800 1rem/1.2 Sora, Inter, system-ui, sans-serif; color: #fff; } .st-best i { font: 800 1.3rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .9rem; }
+.st-grid span { display: flex; flex-direction: column; gap: .2rem; padding: .65rem .75rem; border-radius: 14px; background: rgba(255,255,255,.07); font: 600 .62rem Inter, system-ui, sans-serif; color: #b9c0d3; }
+.st-grid b { font: 800 1.05rem Sora, Inter, system-ui, sans-serif; color: #fff; } .st-grid .up b { color: #6ee7b7; } .st-grid .down b { color: #fda4af; }
+.st-h { margin: 1rem 0 .45rem; font: 800 .6rem Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9aa3b6; }
+.st-r { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; } .st-r img { width: 1.9rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 4px; }
+.st-r b { flex: 1; font: 700 .74rem Inter, system-ui, sans-serif; color: #fff; } .st-r i { font: 800 .78rem Sora, Inter, system-ui, sans-serif; font-style: normal; color: #6ee7b7; }
+.st-new { display: flex; gap: .35rem; flex-wrap: wrap; } .st-new img { width: 2.6rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 5px; }
+.tm-f { margin-bottom: 1.2rem; padding: .9rem; border-radius: 20px; background: var(--s1); border: 1px solid var(--line); }
+.tm-f .hm-h { margin: 0 0 .6rem; }
+.tm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; text-align: left; }
+.tm-h { margin: 0 0 .4rem; font: 800 .64rem Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); } .tm-h small { color: var(--own); letter-spacing: 0; }
+.tm-c { display: grid; grid-template-columns: 1.7rem 1fr auto; gap: .4rem; align-items: center; padding: .25rem 0; }
+.tm-c img { width: 1.7rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 3px; background: var(--s3); }
+.tm-c b { font: 700 .64rem/1.2 Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tm-c i { font: 800 .62rem Inter, system-ui, sans-serif; font-style: normal; color: var(--own); }
+.tm-e { font: 600 .64rem/1.4 Inter, system-ui, sans-serif; color: #5d6680; margin: 0; }
+.tm-more { margin-top: .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); } .tm-more summary { cursor: pointer; margin-bottom: .3rem; }
+.tm-go { width: 100%; margin-top: .7rem; }
 .id-body { max-width: 44rem; margin: 0 auto; padding: 1rem .9rem 2rem; }
 .id-undo { width: 100%; margin: 0 0 .8rem; }
 .id-lead { margin: 0 .2rem .9rem; font: 600 .72rem/1.45 Inter, system-ui, sans-serif; color: var(--mut); }
@@ -1330,6 +1393,10 @@ button { -webkit-tap-highlight-color: transparent; }
         <button type="button" onclick="openSealedPage()" class="tt" style="--tt:#d97706"><span>🎁</span>Sealed</button>
         <button type="button" onclick="openGiftList()" class="tt" style="--tt:#be185d"><span>💝</span>Gifts</button>
         <button type="button" onclick="openTradePage()" class="tt" style="--tt:#0369a1"><span>⚖️</span>Trade</button>
+        <button type="button" onclick="openSetsPage()" class="tt" style="--tt:#059669"><span>📚</span>Sets</button>
+        <button type="button" onclick="openGradePage()" class="tt" style="--tt:#ca8a04"><span>🏅</span>Grade it?</button>
+        <button type="button" onclick="openStoryPage()" class="tt" style="--tt:#db2777"><span>📅</span>Story</button>
+        <button type="button" onclick="openMatchPage()" class="tt" style="--tt:#2563eb"><span>🤝</span>Trade match</button>
         <button type="button" id="tt-news" onclick="openNewsPage()" class="tt" style="--tt:#7c3aed"><span>📰</span>News</button>
         <button type="button" onclick="openCover()" class="tt" style="--tt:#b45309"><span>🎨</span>Cover</button>
       </div></section>
@@ -1358,6 +1425,31 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="np-titles"><h2 id="ideas-title">🧩 Page ideas</h2><p>Pages you could make from cards you already own</p></div>
   </div>
   <div class="id-body" id="id-body"></div>
+</div>
+
+<!-- 📚 Sets: how close you are to finishing each set, cheapest missing cards first -->
+<div id="sets-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sets-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeSetsPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="sets-title">📚 Set completion</h2><p>How close you are to every set you collect</p></div></div>
+  <div class="id-body" id="sets-body"></div>
+</div>
+<!-- 🏅 Grade it?: your best cards, what a PSA 10 sells for, and whether grading pays -->
+<div id="grade-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="grade-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeGradePage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="grade-title">🏅 Grade it?</h2><p>Is a PSA 10 worth more than the cost of grading?</p></div></div>
+  <div class="id-body" id="grade-body"></div>
+</div>
+<!-- 📅 Binder story: this month in your binder, as a picture you can share -->
+<div id="story-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="story-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeStoryPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="story-title">📅 Binder story</h2><p>Your month in cards</p></div></div>
+  <div class="id-body" id="story-body"></div>
+</div>
+<!-- 🤝 Trade match: your spares against friends' Need lists, and theirs against yours -->
+<div id="match-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="match-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeMatchPage()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="match-title">🤝 Trade match</h2><p>Your spares for their Need list, and theirs for yours</p></div></div>
+  <div class="id-body" id="match-body"></div>
 </div>
 
 <!-- Home: the binder at a glance (value and how it moved, biggest movers, most valuable, pages, Need list, shortcuts) -->
@@ -1841,7 +1933,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-30.106';
+const APP_VERSION = '2026-12-30.t1';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -4342,7 +4434,7 @@ function go(d) { const pages = getPagesArray(); const n = S.cur + d; if (n >= 0 
 // The Tools row (cover, exports, backups, clear) folds away; the phone remembers if you left it open
 /* --- Tab bar and More page --- */
 function closeAllPages() {
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas();
+  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas(); closeSetsPage(); closeGradePage(); closeStoryPage(); closeMatchPage();
   if (typeof closePhotoPage === 'function' && $('photo-page') && !$('photo-page').hidden) closePhotoPage();
   if (typeof closeSlabPage === 'function' && $('slab-page') && !$('slab-page').hidden) closeSlabPage();
 }
@@ -4416,7 +4508,12 @@ async function renderHome() {
       ${act("tabGo('prices')", '🏷️', 'Price check')}
       ${act('openTradePage()', '⚖️', 'Trade')}
       ${act('openShareSheet()', '🔗', 'Share', !mine)}
+      ${act('openSetsPage()', '📚', 'Sets')}
+      ${act('openMatchPage()', '🤝', 'Trade match', !mine)}
+      ${act('openGradePage()', '🏅', 'Grade it?', !mine)}
     </section>
+    <button type="button" class="hm-story" onclick="openStoryPage()"${mine ? '' : ' hidden'}><span>📅</span><span><b>Your ${esc(new Date().toLocaleDateString([], { month: 'long' }))} story</b><small>What you added, what rose, your best pull: a picture to share</small></span><i>›</i></button>
+    <section class="hm-sec" id="hm-sets" hidden></section>
     <section class="hm-sec" id="hm-rec" hidden></section>
     <section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
       <button type="button" class="hm-idt" onclick="openIdeas()"><span class="hm-idg">${top.slice(0, 4).map(x => `<img src="${esc(x.c.image || '')}" alt="" loading="lazy">`).join('')}</span><span><b>Make theme pages from cards you own</b><small>Same Pokémon, art themes like ocean or night sky, one set, or a showcase of your best</small></span></button></section>
@@ -4434,6 +4531,7 @@ async function renderHome() {
     <p class="hm-foot">Prices are TCGplayer market prices, updated daily. Changes compare each card you own with its price 1, 7 and 30 days ago.</p>`;
   hmMoves(owned, total);
   hmRecs(owned, need);
+  hmSets();
   hmNews();
 }
 /* ===== For you: cards like the ones you collect, that you don't have yet =====
@@ -4754,6 +4852,271 @@ function idMake(d) {
   pages.push(page); saveActivePages(pages);
   S.cur = pages.length - 1; go.dir = 1; closeSheet(); closeIdeas(); ID.ideas = null; render(); paintTabs();
   toast(`Made "${page.title}" · page ${pages.length}. Changed your mind? Page ideas has Undo.`);
+}
+/* ===== Shared for the four tools ===== */
+const npOpen = id => { closeHome(); $(id).hidden = false; $(id).scrollTop = 0; paintTabs(); };
+const npClose = id => { const p = $(id); if (p) p.hidden = true; };
+const gameLists = () => S.game === 'onepiece' ? ['onepiece'] : ['pokemon', 'pokemon-jp'];
+const cardList = c => (c.game || S.game) === 'onepiece' ? 'onepiece' : c.lang === 'ja' ? 'pokemon-jp' : c.lang === 'zh' ? null : 'pokemon';
+const shortSet = n => String(n || '').replace(/^(SV|SWSH|SM|XY|ME|BW)\d*[a-z]?:\s*/i, '').replace(/^(Scarlet & Violet|Sword & Shield|Sun & Moon)\s*[-:]\s*/i, '');
+function addNeedCard(card) {   // first free pocket on an unlocked page, or a new page
+  const pages = getPagesArray(), n = cap(); let at = null;
+  for (let p = 0; p < pages.length && !at; p++) { if (pages[p].locked) continue; const i = pages[p].cards.findIndex(c => !c); if (i >= 0) at = [p, i]; }
+  if (!at) { pages.push({ title: `Page ${pages.length + 1}`, cards: Array(n).fill(null) }); at = [pages.length - 1, 0]; }
+  pages[at[0]].cards[at[1]] = { ...card, status: 'needed' }; saveActivePages(pages); render();
+  return at;
+}
+
+/* ===== 📚 Set completion =====
+   For every set you own cards from (this binder and your collection): how many of its numbers you have against the set's printed
+   count (secret rares past it counted on top), and what finishing it would cost, cheapest missing cards first. */
+const SCP = { sets: null, key: '' };
+function openSetsPage() { npOpen('sets-page'); scBuild(); }
+function closeSetsPage() { npClose('sets-page'); }
+async function scCompute() {
+  const cards = await idCards(), lists = [...new Set(cards.map(x => cardList(x.c)).filter(Boolean))];
+  const got = {}; await Promise.all(lists.map(async l => { got[l] = await loadTcgList(l).catch(() => null); }));
+  const need = new Set(getPagesArray().flatMap(p => (p.cards || []).filter(c => c && c.status === 'needed').map(c => String(hmPid(c)))));
+  const sets = new Map();
+  cards.forEach(x => {
+    const l = cardList(x.c), L = got[l], pid = String(hmPid(x.c) || ''), e = L && L.p && L.p[pid]; if (!e) return;
+    const k = l + '|' + e[3]; if (!sets.has(k)) sets.set(k, { list: l, gid: e[3], have: new Map() });
+    sets.get(k).have.set(String(e[2]).toLowerCase(), pid);
+  });
+  const out = [];
+  sets.forEach(st => {
+    const L = got[st.list], info = (L.sets || []).find(x => x[0] === +st.gid || String(x[0]) === String(st.gid)) || []; let printed = +info[4] || 0;
+    const nums = new Map();   // number -> cheapest product with that number
+    for (const pid in L.p) { const e = L.p[pid]; if (String(e[3]) !== String(st.gid) || !e[2] || /code card/i.test(e[1])) continue; const k = String(e[2]).toLowerCase(), o = nums.get(k); if (!o || (e[0] != null && (o.e[0] == null || e[0] < o.e[0]))) nums.set(k, { pid, e }); }
+    if (nums.size < 6) return;
+    // the set's printed size: the usual number after the slash on its cards (003/103 -> 103), else the list's count
+    const den = {}; nums.forEach((v, k) => { const m = k.match(/\/\s*(\d+)$/); if (m) den[m[1]] = (den[m[1]] || 0) + 1; });
+    const dTop = Object.entries(den).sort((a, b) => b[1] - a[1])[0]; if (dTop && dTop[1] >= nums.size * 0.5) printed = +dTop[0];
+    const isMain = n => { const m = String(n).match(/^(\d+)/); return printed && m ? +m[1] <= printed : true; };
+    const all = [...nums.entries()], main = all.filter(([k]) => isMain(k)), haveMain = main.filter(([k]) => st.have.has(k)).length;
+    const haveAll = all.filter(([k]) => st.have.has(k)).length;
+    const missing = all.filter(([k]) => !st.have.has(k)).map(([k, v]) => ({ ...v, num: k, main: isMain(k), onNeed: need.has(String(v.pid)) })).sort((a, b) => (a.e[0] ?? 1e9) - (b.e[0] ?? 1e9));
+    const total = main.length || all.length, cost = missing.filter(m => m.main).reduce((a, m) => a + (+m.e[0] || 0), 0);
+    out.push({ ...st, name: info[1] || (L.groups && L.groups[st.gid]) || 'Set', date: info[2] || '', code: info[3] || '', total, haveMain, haveAll, extra: all.length - main.length, missing, cost, pct: haveMain / Math.max(1, total) });
+  });
+  return out.filter(x => x.haveAll >= 2).sort((a, b) => b.pct - a.pct || b.haveMain - a.haveMain);
+}
+async function scBuild() {
+  const body = $('sets-body'), key = currentUser + '|' + getPagesArray().reduce((a, p) => a + (p.cards || []).filter(Boolean).length, 0);
+  if (!SCP.sets || SCP.key !== key) { body.innerHTML = `<div class="id-wait"><i class="spin"></i>Counting your cards set by set…</div>`; SCP.sets = await scCompute(); SCP.key = key; }
+  if (!SCP.sets.length) { body.innerHTML = `<div class="id-wait">Add a few cards from the same set and they'll show up here.</div>`; return; }
+  body.innerHTML = `<p class="id-lead">Each set's main cards (up to its printed number), secret rares on top. Tap a set for the cards you're missing, cheapest first.</p>
+    <div class="sc-list">${SCP.sets.map((x, k) => `<button type="button" class="sc-row" onclick="scOpen(${k})">
+      <span class="sc-t"><b>${esc(x.name)}</b><small>${x.code ? esc(x.code) + ' · ' : ''}${x.date ? esc(x.date.slice(0, 4)) : ''}${x.list === 'pokemon-jp' ? ' · Japanese' : ''}</small></span>
+      <span class="sc-n"><b>${x.haveMain}<small>/${x.total}</small></b>${x.extra ? `<small>+${x.haveAll - x.haveMain} of ${x.extra} secret</small>` : ''}</span>
+      <i class="sc-bar" style="--f:${(x.pct * 100).toFixed(1)}%"></i>
+      <span class="sc-c">${x.pct >= 1 ? '🏆 Complete!' : `${x.total - x.haveMain} to go · ${fmt(x.cost)} to finish`}</span></button>`).join('')}</div>`;
+}
+async function hmSets() {
+  const sec = $('hm-sets'); if (!sec) return;
+  if (!SCP.sets) SCP.sets = await scCompute().catch(() => []);
+  if ($('home-page').hidden) return;
+  const top = (SCP.sets || []).filter(x => x.pct < 1).slice(0, 3); if (!top.length) return;
+  sec.hidden = false;
+  sec.innerHTML = `<div class="hm-h"><h3>📚 Closest to complete</h3><button type="button" class="hm-link" onclick="openSetsPage()">All sets ›</button></div>
+    ${top.map(x => `<button type="button" class="sc-row sm" onclick="openSetsPage(); scOpen(${SCP.sets.indexOf(x)})"><span class="sc-t"><b>${esc(x.name)}</b><small>${x.total - x.haveMain} to go · ${fmt(x.cost)}</small></span><span class="sc-n"><b>${Math.round(x.pct * 100)}%</b></span><i class="sc-bar" style="--f:${(x.pct * 100).toFixed(1)}%"></i></button>`).join('')}`;
+}
+function scOpen(k) {
+  const x = SCP.sets && SCP.sets[k]; if (!x) return;
+  const game = S.game === 'onepiece' ? 'onepiece' : 'pokemon', L = TCG_LISTS[x.list];
+  const miss = x.missing.slice(0, 80), cheap = miss.filter(m => m.main && !m.onNeed && m.e[0] != null).slice(0, 10);
+  sheet(`<h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${x.haveMain} of ${x.total}${x.extra ? ` (+${x.haveAll - x.haveMain} of ${x.extra} secret)` : ''} · ${fmt(x.cost)} to finish the main set</p>
+    ${cheap.length && !peerUser ? `<div class="lb-row"><button type="button" class="lb-btn primary" id="sc-add10">＋ Put the ${cheap.length} cheapest on my Need list (${fmt(cheap.reduce((a, m) => a + +m.e[0], 0))})</button></div>` : ''}
+    <div class="sc-miss">${miss.map((m, i) => `<div class="sc-m"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span><b>${esc(m.e[1])}</b><small>${esc(m.e[2])}${m.e[4] ? ' · ' + esc(m.e[4]) : ''}${m.main ? '' : ' · secret'}</small></span>
+      <i>${m.e[0] != null ? fmt(m.e[0]) : '—'}</i>${peerUser ? '' : m.onNeed ? '<em>On Need</em>' : `<button type="button" data-i="${i}">＋ Need</button>`}</div>`).join('')}</div>
+    ${x.missing.length > 80 ? `<p class="sub">…and ${x.missing.length - 80} more</p>` : ''}
+    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
+  const mk = m => { const c = cardFromTcg(m.pid, game, L); if (c && x.list === 'pokemon-jp') c.lang = 'ja'; return c; };
+  $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
+  $('lb-sheet').querySelectorAll('.sc-m button[data-i]').forEach(b => b.onclick = () => { const m = miss[+b.dataset.i], c = mk(m); if (!c) return; addNeedCard(c); m.onNeed = true; b.outerHTML = '<em>On Need</em>'; toast(`${c.name} is on your Need list`); });
+  if ($('sc-add10')) $('sc-add10').onclick = () => { cheap.forEach(m => { const c = mk(m); if (c) { addNeedCard(c); m.onNeed = true; } }); closeSheet(); SCP.key = ''; toast(`${cheap.length} cards from ${x.name} are on your Need list`); };
+}
+
+/* ===== 🏅 Grade it? =====
+   Your cards worth $20+ raw, best first. Type what a PSA 10 sells for (one tap opens eBay sold listings and PriceCharting for the
+   card), and it works out what you'd keep after grading, shipping and selling fees against just selling it raw. Prices you type
+   and the fee settings stay on this phone. */
+const GR_KEY = () => 'cardBinder.grade.' + ownerOf(currentUser);
+function grLoad() { try { return JSON.parse(localStorage.getItem(GR_KEY()) || '{}'); } catch (e) { return {}; } }
+function grSave(d) { try { localStorage.setItem(GR_KEY(), JSON.stringify(d)); } catch (e) {} }
+function openGradePage() { npOpen('grade-page'); grPaint(); }
+function closeGradePage() { npClose('grade-page'); }
+function grRow(x, d) {
+  const k = String(hmPid(x.c) || idKey(x.c)), raw = +x.c.price || 0, f = d.fees || {}, ten = +((d.p || {})[k]) || 0;
+  const fee = +f.grade || 0, ship = +f.ship || 0, sell = (+f.sell || 0) / 100;
+  const net = ten ? ten * (1 - sell) - fee - ship : 0, rawNet = raw * (1 - sell), gain = net - rawNet;
+  const q = encodeURIComponent(`${String(x.c.name).replace(/\s+-\s+.*$/, '')} ${x.c.number && x.c.number !== '—' ? x.c.number : ''} PSA 10`.replace(/\s+/g, ' ').trim());
+  const verdict = !ten ? '' : gain >= Math.max(15, raw * 0.25) ? `<em class="gr-v ok">✅ Worth grading · +${fmt(gain)}</em>` : gain > 0 ? `<em class="gr-v meh">🤏 Small gain · +${fmt(gain)}</em>` : `<em class="gr-v no">✋ Not worth it · ${fmt(gain)}</em>`;
+  return `<div class="gr-row" data-k="${esc(k)}"><img src="${esc(x.c.thumb || x.c.image || '')}" alt="" loading="lazy">
+    <div class="gr-t"><b>${esc(x.c.name)}</b><small>${esc(shortSet(x.c.set))}${x.c.number && x.c.number !== '—' ? ' · ' + esc(x.c.number) : ''} · raw ${fmt(raw)}</small>
+      <div class="gr-in"><label>PSA 10 sells for $<input type="number" inputmode="decimal" min="0" placeholder="look it up" value="${ten || ''}" data-k="${esc(k)}"></label>
+        <a href="https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1" target="_blank" rel="noopener">eBay sold ↗</a><a href="https://www.pricecharting.com/search-products?type=prices&q=${q}" target="_blank" rel="noopener">PriceCharting ↗</a></div>
+      ${ten ? `<small class="gr-m">Keep ${fmt(net)} after fees, vs ${fmt(rawNet)} selling raw</small>` : ''}${verdict}</div></div>`;
+}
+async function grPaint() {
+  const body = $('grade-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Finding your best cards…</div>`;
+  const d = grLoad(); d.fees = d.fees || { grade: 25, ship: 10, sell: 13 };
+  const cards = (await idCards()).filter(x => +x.c.price >= 20).sort((a, b) => b.c.price - a.c.price).slice(0, 60);
+  body.innerHTML = `<div class="gr-fees"><b>Your costs</b>
+      <label>Grading $<input type="number" inputmode="decimal" min="0" id="gr-fee" value="${d.fees.grade}"></label>
+      <label>Shipping $<input type="number" inputmode="decimal" min="0" id="gr-ship" value="${d.fees.ship}"></label>
+      <label>Selling fee <input type="number" inputmode="decimal" min="0" max="40" id="gr-sell" value="${d.fees.sell}">%</label>
+      <small>Grading fees change, so put in what your grading company charges now. Only a card that comes back a 10 earns the PSA 10 price; check the card's centering, corners and surface first.</small></div>
+    ${cards.length ? `<div class="gr-list">${cards.map(x => grRow(x, d)).join('')}</div>` : `<div class="id-wait">No cards worth $20 or more yet.</div>`}`;
+  const saveFees = () => { const g = grLoad(); g.fees = { grade: +$('gr-fee').value || 0, ship: +$('gr-ship').value || 0, sell: +$('gr-sell').value || 0 }; grSave(g); refresh(); };
+  const refresh = () => { const g = grLoad(); body.querySelectorAll('.gr-row').forEach(r => { const x = cards.find(c => String(hmPid(c.c) || idKey(c.c)) === r.dataset.k); if (!x) return; const focus = document.activeElement && document.activeElement.dataset.k === r.dataset.k; if (focus) return; r.outerHTML = grRow(x, g); }); wire(); };
+  const wire = () => body.querySelectorAll('.gr-in input').forEach(i => { i.onchange = () => { const g = grLoad(); g.p = g.p || {}; if (+i.value > 0) g.p[i.dataset.k] = +i.value; else delete g.p[i.dataset.k]; grSave(g); refresh(); }; });
+  ['gr-fee', 'gr-ship', 'gr-sell'].forEach(id => { $(id).onchange = saveFees; });
+  wire();
+}
+
+/* ===== 📅 Binder story =====
+   This month in your binder: cards added (now compared with the backup closest to the 1st; the app keeps about two weeks of
+   backups, so it says which day it starts from), Need cards you got, how the binder's value moved, the month's best rise and
+   your best new card. "Save picture" draws it as a 1080 × 1350 image to share. */
+function openStoryPage() { npOpen('story-page'); stBuild(); }
+function closeStoryPage() { npClose('story-page'); }
+async function stBuild() {
+  const body = $('story-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Writing your story…</div>`;
+  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), month = now.toLocaleDateString([], { month: 'long', year: 'numeric' });
+  const pages = getPagesArray(), cur = pages.flatMap(p => (p.cards || []).filter(Boolean));
+  const owned = cur.filter(c => c.status !== 'needed');
+  // the backup closest to the 1st (on or before it if there is one, else the oldest one)
+  let base = null, baseTs = 0;
+  try {
+    const idx = (await db.ref('backupIndex/' + currentUser).once('value')).val() || {};
+    const ids = Object.keys(idx).sort(), before = ids.filter(id => idx[id].ts <= start), pick = before.length ? before[before.length - 1] : ids[0];
+    if (pick) { const b = (await db.ref(`backups/${currentUser}/${pick}`).once('value')).val(); if (b) { base = rawBinderPages(b.pages, POCKETS[b.layout] || 12); baseTs = idx[pick].ts; } }
+  } catch (e) {}
+  const had = new Set((base || []).flatMap(p => (p.cards || []).filter(c => c && c.status !== 'needed').map(idKey)));
+  const added = base ? owned.filter(c => !had.has(idKey(c))) : [];
+  const got = owned.filter(c => c.acquired && c.acquired >= start);
+  const newCards = [...new Map([...added, ...got].map(c => [idKey(c), c])).values()].sort((a, b) => (+b.price || 0) - (+a.price || 0));
+  const total = owned.reduce((a, c) => a + (+c.price > 0 ? +c.price : 0), 0);
+  // value moves over the month (30-day prices) for cards you owned before it
+  const lists = [...new Set(owned.map(cardList).filter(Boolean))], mv = {}, L = {};
+  await Promise.all(lists.map(async l => { mv[l] = await loadMoves(l).catch(() => null); L[l] = await loadTcgList(l).catch(() => null); }));
+  let rise = 0; const risers = [];
+  owned.forEach(c => { const l = cardList(c), pid = hmPid(c), m = l && mv[l] && mv[l].p && mv[l].p[pid], e = l && L[l] && L[l].p && L[l].p[pid]; if (!m || m[2] == null || !e) return; const d = e[0] - m[2]; if (!newCards.includes(c)) rise += d; if (d > 0.5) risers.push({ c, d, was: m[2], now: e[0] }); });
+  risers.sort((a, b) => b.d - a.d);
+  const ST = { month, since: base && baseTs > start + 864e5 ? new Date(baseTs).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '', newCards, got, total, rise, risers: risers.slice(0, 3), name: ($('who-name') || {}).textContent || 'My binder', owned: owned.length };
+  window.__ST = ST;
+  const addVal = newCards.reduce((a, c) => a + (+c.price || 0), 0);
+  body.innerHTML = `<div class="st-card" id="st-card">
+      <p class="st-k">${esc(ST.name)} · ${esc(month)}</p>
+      <h3 class="st-big">${newCards.length ? `${newCards.length} new card${newCards.length === 1 ? '' : 's'}` : 'A quiet month'}</h3>
+      <p class="st-sub">${newCards.length ? `worth ${fmt(addVal)}` : 'No new cards yet this month'}${ST.since ? ` · counted since ${esc(ST.since)}` : ''}</p>
+      ${newCards.length ? `<div class="st-best"><img src="${esc(newCards[0].image || newCards[0].thumb || '')}" alt=""><span><small>Best new card</small><b>${esc(newCards[0].name)}</b><i>${fmt(newCards[0].price)}</i></span></div>` : ''}
+      <div class="st-grid">
+        <span><b>${fmt(total)}</b>binder value</span>
+        <span class="${rise >= 0 ? 'up' : 'down'}"><b>${rise >= 0 ? '+' : '−'}${fmt(Math.abs(rise))}</b>price change, 30 days</span>
+        <span><b>${got.length}</b>from your Need list</span>
+        <span><b>${ST.owned}</b>cards owned</span>
+      </div>
+      ${ST.risers.length ? `<p class="st-h">Biggest risers</p>${ST.risers.map(r => `<div class="st-r"><img src="${esc(r.c.thumb || r.c.image || '')}" alt=""><b>${esc(r.c.name)}</b><i>+${fmt(r.d)}</i></div>`).join('')}` : ''}
+      ${newCards.length > 1 ? `<p class="st-h">New this month</p><div class="st-new">${newCards.slice(0, 8).map(c => `<img src="${esc(c.thumb || c.image || '')}" alt="">`).join('')}</div>` : ''}
+    </div>
+    <div class="lb-row" style="margin-top:.8rem"><button type="button" class="lb-btn primary" onclick="stShare()">📤 Save or share picture</button></div>
+    ${base ? '' : '<p class="id-lead" style="margin-top:.6rem">No backups to compare with yet, so new cards only count Need cards you marked as got. One backup is saved each day.</p>'}`;
+}
+async function stShare() {
+  const ST = window.__ST; if (!ST) return;
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#2a1f6b'); bg.addColorStop(.55, '#11141f'); bg.addColorStop(1, '#0b3a4a'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const load = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; setTimeout(() => r(null), 6000); });
+  const T = (t, x, y, font, col, al = 'left') => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  T(`${ST.name.toUpperCase()} · ${ST.month.toUpperCase()}`, 80, 130, '800 34px Inter, sans-serif', '#c9c3ff');
+  T(ST.newCards.length ? `${ST.newCards.length} new card${ST.newCards.length === 1 ? '' : 's'}` : 'A quiet month', 80, 230, '800 96px Sora, Inter, sans-serif', '#ffffff');
+  T(ST.newCards.length ? `worth ${fmt(ST.newCards.reduce((a, c) => a + (+c.price || 0), 0))}` : 'no new cards yet', 80, 300, '600 40px Inter, sans-serif', '#b9c0d3');
+  let y = 370;
+  const best = ST.newCards[0], img = best && await load(best.image || best.thumb);
+  let tainted = false;
+  if (best) {
+    if (img) { g.save(); g.beginPath(); g.roundRect(80, y, 330, 460, 22); g.clip(); g.drawImage(img, 80, y, 330, 460); g.restore(); }
+    T('BEST NEW CARD', 460, y + 70, '800 28px Inter, sans-serif', '#9aa3b6');
+    g.font = '800 50px Sora, Inter, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'left';
+    const words = String(best.name).split(' '); let line = '', ly = y + 140; for (const w of words) { if (g.measureText(line + w).width > 540) { g.fillText(line, 460, ly); ly += 60; line = ''; } line += w + ' '; } g.fillText(line, 460, ly);
+    T(fmt(best.price), 460, ly + 80, '800 64px Sora, Inter, sans-serif', '#34d399');
+    y += 520;
+  }
+  const stats = [[fmt(ST.total), 'binder value'], [(ST.rise >= 0 ? '+' : '−') + fmt(Math.abs(ST.rise)), 'price change, 30 days'], [String(ST.got.length), 'from your Need list'], [String(ST.owned), 'cards owned']];
+  stats.forEach(([v, l], i) => { const x = 80 + (i % 2) * 470, yy = y + Math.floor(i / 2) * 170; g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.roundRect(x, yy, 450, 150, 26); g.fill();
+    T(v, x + 36, yy + 78, '800 56px Sora, Inter, sans-serif', i === 1 ? (ST.rise >= 0 ? '#6ee7b7' : '#fda4af') : '#fff'); T(l, x + 36, yy + 122, '600 28px Inter, sans-serif', '#b9c0d3'); });
+  T('Made with Card Binder', W / 2, H - 60, '700 28px Inter, sans-serif', 'rgba(255,255,255,.45)', 'center');
+  let blob = null; try { blob = await new Promise(r => cv.toBlob(r, 'image/png')); } catch (e) { tainted = true; }
+  if (!blob) {   // the card picture's server didn't allow drawing it: draw again without it
+    if (!tainted) return toast('Couldn\'t make the picture', 'error');
+    window.__ST = { ...ST, newCards: ST.newCards.map(c => ({ ...c, image: '', thumb: '' })) }; return stShare();
+  }
+  const file = new File([blob], `binder-story-${ST.month.replace(/\s+/g, '-').toLowerCase()}.png`, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `${ST.name} · ${ST.month}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Picture saved');
+}
+
+/* ===== 🤝 Trade match =====
+   For each friend with binders of this game: their Need cards you have a spare of (a card you own more than once across your
+   binders), and your Need cards they have a spare of. "Fair trade" picks cards from each side so the values come out close,
+   and "Open in Trade" puts that on your Trade page. Their binders are only read, never changed. */
+const TM = { data: null };
+function openMatchPage() { if (peerUser) return toast('Open one of your own binders to use Trade match.', 'error'); npOpen('match-page'); tmBuild(); }
+function closeMatchPage() { npClose('match-page'); }
+async function tmPagesOf(ids) {
+  return (await Promise.all(ids.map(async id => { if (id === currentUser) return getPagesArray(); const raw = await loadBinderRaw(id); return raw ? rawBinderPages(raw.pages, POCKETS[raw.layout] || 12) : []; }))).flat();
+}
+function tmIndex(pages) {
+  const own = new Map(), need = new Map();
+  pages.forEach(p => (p.cards || []).forEach(c => { if (!c || !c.name) return; const k = dupKey(c), m = c.status === 'needed' ? need : own; if (!m.has(k)) m.set(k, []); m.get(k).push(c); }));
+  return { own, need };
+}
+async function tmBuild() {
+  const body = $('match-body'); body.innerHTML = `<div class="id-wait"><i class="spin"></i>Checking your friends' binders…</div>`;
+  const me = ownerOf(currentUser), game = gameOf(currentUser), all = binders().filter(b => (b.game || 'pokemon') === game);
+  const mineIds = all.filter(b => b.owner === me).map(b => b.id), owners = [...new Set(all.filter(b => b.owner !== me).map(b => b.owner))];
+  const M = tmIndex(await tmPagesOf(mineIds));
+  const friends = [];
+  for (const o of owners) {
+    const F = tmIndex(await tmPagesOf(all.filter(b => b.owner === o).map(b => b.id)));
+    const give = [], get = [];
+    F.need.forEach((cs, k) => { const mine = M.own.get(k); if (mine && mine.length > 1 && !M.need.has(k)) give.push({ c: mine[0], spare: mine.length - 1 }); });
+    M.need.forEach((cs, k) => { const theirs = F.own.get(k); if (theirs && theirs.length > 1 && !F.need.has(k)) get.push({ c: theirs[0], spare: theirs.length - 1 }); });
+    // cards you'd swap anyway: their Need cards you own just once (not spares), shown separately
+    const maybe = []; F.need.forEach((cs, k) => { const mine = M.own.get(k); if (mine && mine.length === 1) maybe.push({ c: mine[0] }); });
+    const v = x => +x.c.price || 0; [give, get, maybe].forEach(l => l.sort((a, b) => v(b) - v(a)));
+    friends.push({ owner: o, name: nameOf(o), give, get, maybe });
+  }
+  TM.data = friends;
+  if (!friends.length) { body.innerHTML = `<div class="id-wait">No friends' binders for this game yet.</div>`; return; }
+  body.innerHTML = `<p class="id-lead">"Spares" are cards you own more than once across your binders. Your own Need cards and theirs are left out of what you'd give away.</p>` + friends.map((f, i) => {
+    const sum = l => l.reduce((a, x) => a + (+x.c.price || 0), 0), row = x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt="" loading="lazy"><b>${esc(x.c.name)}</b><i>${x.c.price != null ? fmt(x.c.price) : '—'}</i></div>`;
+    return `<section class="tm-f"><div class="hm-h"><h3>${esc(f.name)}</h3><span>${f.give.length + f.get.length ? `${f.give.length} for them · ${f.get.length} for you` : 'No spare-for-Need matches'}</span></div>
+      <div class="tm-cols"><div><p class="tm-h">You could give <small>${fmt(sum(f.give))}</small></p>${f.give.map(row).join('') || '<p class="tm-e">None of your spares are on their Need list</p>'}</div>
+        <div><p class="tm-h">You could get <small>${fmt(sum(f.get))}</small></p>${f.get.map(row).join('') || '<p class="tm-e">None of their spares are on your Need list</p>'}</div></div>
+      ${f.maybe.length ? `<details class="tm-more"><summary>${f.maybe.length} more of their Need cards you own once</summary>${f.maybe.slice(0, 20).map(row).join('')}</details>` : ''}
+      ${f.give.length && f.get.length ? `<button type="button" class="lb-btn primary tm-go" onclick="tmFair(${i})">⚖️ Make a fair trade</button>` : ''}</section>`;
+  }).join('');
+}
+function tmFair(i) {
+  const f = TM.data && TM.data[i]; if (!f) return;
+  const v = x => +x.c.price || 0, pickTo = (list, target) => { const out = []; let s = 0; for (const x of list) { if (s + v(x) <= target * 1.1 + 1) { out.push(x); s += v(x); } } return out; };
+  // the smaller side sets the size of the trade; the bigger side is picked to come close to it
+  const G = f.give.reduce((a, x) => a + v(x), 0), R = f.get.reduce((a, x) => a + v(x), 0);
+  const give = G <= R ? f.give.slice() : pickTo(f.give, R), get = G <= R ? pickTo(f.get, G) : f.get.slice();
+  const sg = give.reduce((a, x) => a + v(x), 0), sr = get.reduce((a, x) => a + v(x), 0);
+  sheet(`<h2 id="lb-sheet-title">⚖️ Fair trade with ${esc(f.name)}</h2><p class="sub">You give ${fmt(sg)} · you get ${fmt(sr)} · ${sr >= sg ? '+' : '−'}${fmt(Math.abs(sr - sg))} for you</p>
+    <div class="tm-cols"><div><p class="tm-h">You give</p>${give.map(x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt=""><b>${esc(x.c.name)}</b><i>${fmt(v(x))}</i></div>`).join('')}</div>
+      <div><p class="tm-h">You get</p>${get.map(x => `<div class="tm-c"><img src="${esc(x.c.thumb || x.c.image || '')}" alt=""><b>${esc(x.c.name)}</b><i>${fmt(v(x))}</i></div>`).join('')}</div></div>
+    <p class="sub">Open in Trade replaces what's on your Trade page with these cards, so you can adjust and show ${esc(f.name)}.</p>
+    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Not now</button><button type="button" class="lb-btn primary" id="tm-open">Open in Trade</button></div>`);
+  $('tm-open').onclick = () => {
+    closeSheet(); closeMatchPage(); openTradePage();
+    setTimeout(() => { TRADE.give = give.map(x => tradeCard(x.c)); TRADE.get = get.map(x => tradeCard(x.c)); saveTrade(); toast(`Trade with ${f.name} is on your Trade page`); }, 1200);
+  };
 }
 /* Page menu: select, sort, lock, add / delete pages, pockets per page */
 function togglePgMenu(open) {
