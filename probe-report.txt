@@ -1,6 +1,6 @@
 ok
 
-APP_VERSION = '2026-12-30.t2
+APP_VERSION = '2026-12-30.t3
 
 [XY - Fates Collide] Ultra Rare :: You collect Team Rocket's cards / Ultra Rare, like 25 of yours
 Psyduck - 28/149 (Build-A-Bear Workshop Exclusive) 028/149 $202.26 [Miscellaneous Cards & Products] Promo :: You have 4 Psyduck
@@ -38,7 +38,7 @@ rarity: Special Illustration Rares (12) Zapdos ex, Team Rocket's Mewtwo ex, Mewt
 themes loaded: 21
 art debug: Lightning & storms 0.056 | Fire & flames 0.039 | Forest & nature 0.039 | Cozy indoors 0.046 | City & streets 0.029 | Cozy indoors 0.081 | Cozy indoors 0.060 | Ocean & water 0.051 | City & streets 0.035 | Fire & flames 0.065 | Lightning & storms 0.071 | Lightning & storms 0.038 | Rainbow 0.035 | Lightning & storms 0.027 | Lightning & storms 0.037 | Fire & flames 0.056 | Snow & ice 0.093 | Lightning & storms 0.072 | Snow & ice 0.101 | Ocean & water 0.052 | Fire & flames 0.083 | Lightning & storms 0.039 | Spooky & dark 0.048 | Spooky & dark 0.039 | Spooky & dark 0.061 | Snow & ice 0.031 | Trainers & friends 0.030 | Gold & shiny 0.033 | Lightning & storms 0.027 | Cozy indoors 0.057 | Rainbow 0.025 | Sleepy & relaxed 0.025 | Flowers & blossoms 0.045 | Snow & ice 0.059 | Ocean & water 0.067 | Fire & flames 0.044 | City & streets 0.025 | Lightning & storms 0.039 | Night sky 0.031 | Flowers & blossoms 0.045 | Fire & flames 0.073 | Food & treats 0.061 | Fire & flames 0.075 | Spooky & dark 0.059 | Ocean & water 0.059 | City & streets 0.058 | Rainbow 0.032 | Snow & ice 0.082 | Rainbow 0.029 | Lightning & storms 0.041
 sets: SWSH: Crown Zenith 20/159 +1/1 cost 122 | SWSH: Crown Zenith: Galarian Gallery 7/70 +0/0 cost 1706 | SWSH10: Astral Radiance Trainer Gallery 2/30 +0/0 cost 252 | Hidden Fates 2/68 +1/1 cost 132 | SV: Scarlet & Violet 151 4/165 +18/42 cost 47 | SWSH09: Brilliant Stars 4/172 +0/14 cost 254 | Hidden Fates: Shiny Vault 2/94 +0/0 cost 3372 | SV: Prismatic Evolutions 1/131 +1/49 cost 62 | SV10: Destined Rivals 1/182 +8/62 cost 37 | SWSH12: Silver Tempest 1/195 +1/20 cost 669 | ME02: Phantasmal Flames 0/94 +2/36 cost 22 | SV: Paldean Fates 0/91 +5/154 cost 20
-story: {"month":"December 2026","since":"Dec 4","n":0,"got":0,"rise":74,"risers":["Charizard EX","Charizard ex","Team Rocket's Mewtwo ex"]}
+story: {"month":"December 2026","since":"Dec 7","n":0,"got":0,"rise":74,"risers":["Charizard EX","Charizard ex","Team Rocket's Mewtwo ex"]}
 story picture saved
 match: Dustin: give  || get Charizard || maybe 2
 stars: 71
