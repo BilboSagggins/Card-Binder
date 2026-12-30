@@ -1,42 +1,52 @@
 ok
 
-index.html
-tw.css
-version.json
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm done
+
+wrote out/themes.json 81055 themes 21
 
 
-recs: profile: {"sp":[["Charizard",13.3],["Mew",10.600000000000001],["Moltres",7.566666666666666],["Lugia",7.499999999999999],["Mewtwo",6.6],["Zapdos",6.266666666666667],["Articuno",5.966666666666666],["Pikachu",5.8999999999999995]],"tr":[["Misty",7.199999999999999],["Team Rocket",4.6]],"rar":[["Promo",27.000000000000007],["Ultra Rare",24.60000000000001],["Special Illustration Rare",9.2],["Illustration Rare",7],["Secret Rare",5.8999999999999995]],"lo":11.16,"hi":506.704}
-Charizard G Lv.X 143 $447.01 [Supreme Victors] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
-Reshiram & Charizard GX (Full Art) 194/214 $104.13 [SM - Unbroken Bonds] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
-Mega Charizard X ex 109/094 $20.25 [ME02: Phantasmal Flames] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
-Reshiram & Charizard GX 20/214 $57.75 [SM - Unbroken Bonds] Ultra Rare :: You have 13 Charizard / Ultra Rare, like 25 of yours
-Mewtwo & Mew GX (Full Art) 222/236 $233.13 [SM - Unified Minds] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
-Mewtwo & Mew GX 71/236 $160.98 [SM - Unified Minds] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
-Mew VMAX 114/264 $336.67 [Prize Pack Series Cards] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
-Mew V 113/264 $244.8 [Prize Pack Series Cards] Ultra Rare :: You have 11 Mew / Ultra Rare, like 25 of yours
-Lugia EX (Team Plasma) 108/135 $178.29 [Plasma Storm] Ultra Rare :: You have 7 Lugia / ▲ 8% this week / Ultra Rare, like 25 of yours
-Lugia Legend (Bottom) 114/123 $369.99 [HeartGold SoulSilver] Ultra Rare :: You have 7 Lugia / ▲ 10% this week / Ultra Rare, like 25 of yours
-Galarian Moltres V 097/198 $52.3 [Prize Pack Series Cards] Ultra Rare :: You have 8 Moltres / ▲ 26% this week / Ultra Rare, like 25 of yours
-Pikachu ex 150/128 $36.16 [ME: 30th Celebration] Special Illustration Rare :: You have 6 Pikachu / New · ME: 30th Celebration / ▲ 13% this week
-Team Rocket's Zapdos (EB Games Exclusive) 070/182 $101.08 [Miscellaneous Cards & Products] Promo :: You have 6 Zapdos / You collect Team Rocket's cards
-Moltres EX (Team Plasma) 14/135 $24.4 [Plasma Storm] Ultra Rare :: You have 8 Moltres / Ultra Rare, like 25 of yours
-Zapdos EX (Team Plasma) 48/135 $36.85 [Plasma Storm] Ultra Rare :: You have 6 Zapdos / Ultra Rare, like 25 of yours
-Pikachu & Zekrom GX (Full Art) 162/181 $181.32 [SM - Team Up] Ultra Rare :: You have 6 Pikachu / Ultra Rare, like 25 of yours
-Rocket's Articuno ex 96/109 $450 [EX Team Rocket Returns] Ultra Rare :: You have 6 Articuno / Ultra Rare, like 25 of yours
-Articuno GX (Full Art) 154/168 $40.43 [SM - Celestial Storm] Ultra Rare :: You have 6 Articuno / Ultra Rare, like 25 of yours
-Slowpoke & Psyduck GX (Alternate Full Art) 218/236 $438 [SM - Unified Minds] Ultra Rare :: You have 4 Psyduck / Ultra Rare, like 25 of yours
-Rayquaza C Lv.X 146 $300 [Supreme Victors] Ultra Rare :: You have 4 Rayquaza / Ultra Rare, like 25 of yours
-Rayquaza EX (104 Full Art) 104/108 $336.32 [XY - Roaring Skies] Ultra Rare :: You have 4 Rayquaza / Ultra Rare, like 25 of yours
-Team Rocket's Handiwork (Full Art) 124/124 $26.96 [XY - Fates Collide] Ultra Rare :: You collect Team Rocket's cards / Ultra Rare, like 25 of yours
-Psyduck - 28/149 (Build-A-Bear Workshop Exclusive) 028/149 $202.26 [Miscellaneous Cards & Products] Promo :: You have 4 Psyduck
-Misty's Psyduck [W Stamped] 054/132 $163.72 [WoTC Promo] Promo :: You have 4 Psyduck / You collect Misty's cards
-under 25: Mega Charizard X ex $20.25 | Charizard ex $17.6 | Team Rocket's Moltres ex $3.29 | Team Rocket's Mewtwo ex $16.73 | Mew ex $0.87 | Mew V $7.18 | Reshiram & Charizard GX $18.97 | Lugia VSTAR $8.25
-300+: Charizard Star (Delta Species) $39500 | Charizard VMAX $1600 | Mew Star (Delta Species) $2999.99 | Mew $3913.44 | Lugia Legend (Bottom) $369.99 | Lugia ex $2500 | Rocket's Moltres ex $999.99 | Articuno EX (Team Plasma) (132 Full Art) $822.49
+APP_VERSION = '2026-12-30.106
+
+u have 4 Psyduck / You collect Misty's cards
+under 25: Charizard EX $21 | Mega Charizard X ex $19.82 | Mew V $6.09 | Mew V $6.54 | Team Rocket's Moltres ex $3.23 | Team Rocket's Mewtwo ex $16.38 | Reshiram & Charizard GX $18.97 | Lugia VSTAR $8.57
+300+: Charizard Star (Delta Species) $39500 | Charizard VMAX $1600 | Mew Star (Delta Species) $2999.99 | Mew $3855.37 | Lugia Legend (Bottom) $369.99 | Lugia ex $2500 | Rocket's Moltres ex $999.99 | Articuno EX (Team Plasma) (132 Full Art) $822.49
+ideas: show: 💎 Showcase (12) Pikachu EX, Mega Charizard X ex, Mega Charizard X ex, Mew EX (Full Art), Blastoise EX, Charizard EX, Charizard EX (100 Full Art), Team Rocket's Mewtwo ex, Venusaur EX
+species: Charizard (28) Charizard (Celebrations Metal Card), Charizard VMAX, Charizard EX, Mega Charizard X ex, Charizard ex, Charizard ex, Charizard V, Charizard V, Charizard VMAX
+species: Mew (12) Mew ex, Mew ex, Mew ex, Mew ex - 205/165 (151 Metal Card), Mew ex, Mew EX (Full Art), Mew ex, Mew ex, Mew ex
+art: 🌊 Ocean & water (16) Poliwhirl, Lugia V, Squirtle, Misty's Psyduck, Omanyte, Blastoise ex, Kingler V, Dragonair, Zapdos ex
+art: 🔥 Fire & flames (38) Team Rocket's Moltres ex - 229/182 (Destined Rivals Stamp), Charizard VSTAR, Charizard VSTAR, Ho-Oh EX (Full Art), Charizard V, Charizard VSTAR, Charizard EX, Charizard V, Radiant Charizard
+art: 🌸 Flowers & blossoms (13) Gardenia's Vigor, Erika's Tangela, Erika's Invitation, Mew ex, Venusaur ex, Erika's Invitation, Maushold, Psyduck, Lacey
+art: ❄️ Snow & ice (18) Articuno, Articuno, Cetitan ex, Galarian Articuno V (Alternate Full Art), Squirtle, Articuno GX, Greninja ex, Larry's Skill, Lugia
+art: ⚡ Lightning & storms (39) Jamming Tower, Zapdos, Rocket's Zapdos, Pikachu EX, Greninja BREAK, Joltik, Zeraora VSTAR, Charizard (Celebrations Metal Card), Magneton
+art: 👻 Spooky & dark (15) Haunter, Mewtwo, Gengar, Gengar ex, Gastly, Team Rocket's Mewtwo ex, Mewtwo ex, Okidogi ex, Mewtwo ex
+art: ✨ Gold & shiny (21) Greninja BREAK, Ancient Mew, Team Rocket's Meowth, Switch, Regigigas VSTAR, Mewtwo ex, Moltres & Zapdos & Articuno GX, Pikachu (Pokemon Day 2026), Alakazam ex
+art: 🌈 Rainbow (19) Zeraora VMAX, Moltres & Zapdos & Articuno GX (Secret), Rabsca ex, Sylveon ex, Lugia VSTAR (Secret) (202), Rayquaza VMAX (102), Pikachu (Secret), Mew (8), Mimikyu VMAX
+art: 🧑 Trainers & friends (19) Roxanne, Erika's Invitation, N's Zorua, N's Zorua - 189 (Pokemon Center Exclusive), Erika's Invitation, Cynthia's Ambition, Team Rocket's Mewtwo ex, Kleavor, N's Zoroark ex
+art: 😴 Sleepy & relaxed (11) Psyduck, Eevee - 173 (Pokemon Center Exclusive), Eevee, Meditite, Cleffa, Nidoking, Mew ex, Radiant Charjabug, Mew ex
+species: Articuno (10) Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX (Full Art), Moltres & Zapdos & Articuno GX (Secret), Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX, Articuno, Articuno, Galarian Articuno V (Alternate Full Art), Articuno GX
+art: 🍬 Soft pastel (10) Ralts, Maushold, Drifloon, Lacey, Mew EX (Full Art), Mew (8), Hatterene VMAX, Mew ex, Noibat
+species: Zapdos (9) Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX (Full Art), Moltres & Zapdos & Articuno GX (Secret), Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX, Zapdos, Zapdos ex, Galarian Zapdos, Rocket's Zapdos
+art: 🌲 Forest & nature (9) Exeggutor, Yanma, Psyduck, Meditite, Bulbasaur, Kleavor, Spearow, Pikachu, Rayquaza VMAX (102)
+art: 🏠 Cozy indoors (9) Bulbasaur, Altaria, Vulpix, Alakazam ex, Charmander, Mew ex, Charmander, Squirtle, Erika's Invitation
+species: Moltres (8) Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX (Full Art), Moltres & Zapdos & Articuno GX (Secret), Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX, Moltres, Team Rocket's Moltres ex - 229/182 (Destined Rivals Stamp), Galarian Moltres
+art: 🍰 Food & treats (8) Alcremie, Greedent V, Raticate, Crispin, Squirtle, Regigigas V, Mew ex, Scraggy
+species: Mewtwo (7) Team Rocket's Mewtwo ex, Mewtwo ex, Mewtwo, Mewtwo VSTAR, Mewtwo (Movie Promo), Mewtwo ex, Mewtwo VSTAR
+set: SV: Scarlet & Violet 151 (23) Pikachu, Zapdos ex, Mew ex, Mew ex, Mew ex - 205/165 (151 Metal Card), Squirtle, Venusaur ex, Gengar, Erika's Invitation
+set: SWSH: Crown Zenith (21) Professor's Research [Professor Rowan] (Full Art), Duraludon V, Zamazenta VSTAR, Charizard VSTAR, Pikachu (Secret), Zamazenta V, Regigigas V, Mew V, Zacian VSTAR
+set: ME: 30th Celebration (13) Moltres, Articuno, Zapdos, Mewtwo ex, Mew ex, Mew ex, Maushold, Mewtwo ex, Scraggy
+set: SV: Scarlet & Violet Promo Cards (9) Charmander, Mewtwo, Mew ex, N's Zorua - 189 (Pokemon Center Exclusive), Eevee - 173 (Pokemon Center Exclusive), Greninja ex, Eevee, Magneton, N's Zorua
+rarity: Ultra Rares (57) Charizard EX, Charizard V, Starmie V, Moltres & Zapdos & Articuno GX, Moltres & Zapdos & Articuno GX (Full Art), Mewtwo VSTAR, Mew ex, Mew EX (Full Art), Galarian Articuno V (Alternate Full Art)
+rarity: Illustration Rares (37) Bulbasaur, Squirtle, Pikachu, Moltres, Articuno, Zapdos, Articuno, Squirtle, Raticate
+rarity: Special Illustration Rares (12) Zapdos ex, Team Rocket's Mewtwo ex, Mewtwo ex, Mew ex, Blastoise ex, Jirachi ex, Mega Charizard X ex, Alakazam ex, Erika's Invitation
+themes loaded: 21
+art debug: Lightning & storms 0.056 | Fire & flames 0.039 | Forest & nature 0.039 | Cozy indoors 0.046 | City & streets 0.029 | Cozy indoors 0.081 | Cozy indoors 0.060 | Ocean & water 0.051 | City & streets 0.035 | Fire & flames 0.065 | Lightning & storms 0.071 | Lightning & storms 0.038 | Rainbow 0.035 | Lightning & storms 0.027 | Lightning & storms 0.037 | Fire & flames 0.056 | Snow & ice 0.093 | Lightning & storms 0.072 | Snow & ice 0.101 | Ocean & water 0.052 | Fire & flames 0.083 | Lightning & storms 0.039 | Spooky & dark 0.048 | Spooky & dark 0.039 | Spooky & dark 0.061 | Snow & ice 0.031 | Trainers & friends 0.030 | Gold & shiny 0.033 | Lightning & storms 0.027 | Cozy indoors 0.057 | Rainbow 0.025 | Sleepy & relaxed 0.025 | Flowers & blossoms 0.045 | Snow & ice 0.059 | Ocean & water 0.067 | Fire & flames 0.044 | City & streets 0.025 | Lightning & storms 0.039 | Night sky 0.031 | Flowers & blossoms 0.045 | Fire & flames 0.073 | Food & treats 0.061 | Fire & flames 0.075 | Spooky & dark 0.059 | Ocean & water 0.059 | City & streets 0.058 | Rainbow 0.032 | Snow & ice 0.082 | Rainbow 0.029 | Lightning & storms 0.041
 home text: Home
     
       Kyle
       $5,984
-      Today−$1.38▼ 0.0%7 days+$5.39▲ 0.1%30 days+$88.52▲ 1.5%
+      Today+$5.83▲ 0.1%7 days+$15.00▲ 0.3%30 days+$74.10▲ 1.3%
       53 owned32 need9 pages
     
     
@@ -53,26 +63,28 @@ home text: Home
     Because you collect Charizard, Mew, Misty's cards and Ultra Rares
     
     
+      Charizard EX$21.00You have 13 Charizard
       Charizard G Lv.X$447.01You have 13 Charizard
       Reshiram & Charizard GX (Full Art)$104.13You have 13 Charizard
-      Mega Charizard X ex$20.25You have 13 Charizard
-      Reshiram & Charizard GX$57.75You have 13 Charizard
+      Reshiram & Charizard GX$56.98You have 13 Charizard
       Mewtwo & Mew GX (Full Art)$233.13You have 11 Mew
-      Mewtwo & Mew GX$160.98You have 11 Mew
+      Mewtwo & Mew GX$161.46You have 11 Mew
       Mew VMAX$336.67You have 11 Mew
       Mew V$244.80You have 11 Mew
+    🧩 Page ideasSee all ›
+      Make theme pages from cards you ownSame Pokémon, art themes like ocean or night sky, one set, or a showcase of your best
     Biggest moverslast 7 days
     
-    Lugia$110.11 → $116.72+$6.61▲ 6%
-    Moltres & Zapdos & Articuno GX$137.16 → $142.06+$4.90▲ 4%
-    Mew ex - 205/165 (151 Metal Card)$21.05 → $24.23+$3.18▲ 15%
-    Charizard ex$301.39 → $304.31+$2.92▲ 1%
-    Mega Charizard X ex$521.01 → $505.10−$15.91▼ 3%
-    Charizard (Celebrations Metal Card)$257.45 → $251.78−$5.67▼ 2%
-    Squirtle$93.82 → $90.87−$2.95▼ 3%
-    Mew ex$63.51 → $60.69−$2.82▼ 4%
+    Lugia$110.37 → $118.54+$8.17▲ 7%
+    Moltres & Zapdos & Articuno GX$137.55 → $143.76+$6.21▲ 5%
+    Mew ex$24.83 → $29.13+$4.30▲ 17%
+    Charizard ex$301.27 → $304.44+$3.17▲ 1%
+    Mega Charizard X ex$516.27 → $505.18−$11.09▼ 2%
+    Charizard (Celebrations Metal Card)$257.45 → $250.02−$7.43▼ 3%
+    Mew ex$64.14 → $60.84−$3.30▼ 5%
+    Venusaur EX$317.21 → $314.53−$2.68▼ 1%
     Most valuable$3585.45 in your top 10
-      Pikachu EX$639.591Mega Charizard X ex$503.532Mew EX (Full Art)$342.503Blastoise EX$330.174Charizard EX$326.325Team Rocket's Mewtwo ex$316.696Venusaur EX$312.047Charizard ex$305.318Charizard V$257.52
-errors: []
+      Pikachu EX$639.591Mega Charizard X ex$503.532Mew EX (Full Art)$342.503Bla
+errors: ['error: Failed to load resource: the server responded with a status of 404 ()']
 
 
