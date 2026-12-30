@@ -1245,6 +1245,26 @@ button { -webkit-tap-highlight-color: transparent; }
 .tm-e { font: 600 .64rem/1.4 Inter, system-ui, sans-serif; color: #5d6680; margin: 0; }
 .tm-more { margin-top: .6rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); } .tm-more summary { cursor: pointer; margin-bottom: .3rem; }
 .tm-go { width: 100%; margin-top: .7rem; }
+#shoplist-page { z-index: 62; }
+.sl-open { appearance: none; display: inline-flex; align-items: center; gap: .4rem; margin: .1rem 0 .35rem; padding: .5rem .8rem; border-radius: 99px; border: 1px solid rgba(34,211,238,.45); background: rgba(34,211,238,.12); color: #cffafe; font: 800 .72rem/1 Inter, system-ui, sans-serif; }
+.sl-open b { min-width: 1.2rem; padding: .15rem .35rem; border-radius: 99px; background: #0e7490; color: #fff; font-size: .64rem; text-align: center; }
+.cs-v { position: relative; padding-left: 2.1rem !important; }
+.sl-star { appearance: none; position: absolute; left: .3rem; top: 50%; transform: translateY(-50%); width: 1.55rem; height: 1.55rem; border-radius: 8px; border: 1px solid var(--line2); background: rgba(255,255,255,.04); color: #5d6680; font-size: .85rem; line-height: 1; }
+.sl-star.on { background: rgba(251,191,36,.18); border-color: rgba(251,191,36,.6); color: var(--gold); }
+.sl-sum { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .8rem .2rem .6rem; font: 600 .74rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sl-sum b { color: #fff; font: 800 1rem Sora, Inter, system-ui, sans-serif; margin-right: .2rem; } .sl-sum .g b { color: var(--own); }
+.sl-seg { margin: 0 0 .7rem; align-items: center; } .sl-seg > span { padding: 0 .4rem; font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sl-list { display: flex; flex-direction: column; gap: .5rem; }
+.sl-row { appearance: none; width: 100%; display: grid; grid-template-columns: 4.6rem 1fr auto; gap: .8rem; align-items: center; padding: .6rem; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); color: var(--tx); text-align: left; transition: transform .12s, opacity .2s; }
+.sl-row:active { transform: scale(.98); }
+.sl-row img, .sl-ph { width: 4.6rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 8px; background: var(--s3); display: grid; place-items: center; font-size: 1.4rem; }
+.sl-t { display: flex; flex-direction: column; gap: .25rem; min-width: 0; } .sl-t b { font: 800 .92rem/1.2 Sora, Inter, system-ui, sans-serif; } .sl-t > small { font: 600 .68rem/1.3 Inter, system-ui, sans-serif; color: var(--mut); }
+.sl-tags { display: flex; flex-wrap: wrap; gap: .3rem; } .sl-tags em { font-style: normal; padding: .2rem .45rem; border-radius: 7px; background: var(--s3); font: 800 .68rem/1.1 Inter, system-ui, sans-serif; color: #dfe4f0; }
+.sl-tags em.n { background: rgba(124,107,255,.2); color: #e4e0ff; font-size: .8rem; } .sl-tags em.c { background: rgba(34,211,238,.14); color: #a5f3fc; }
+.sl-warn { color: var(--gold) !important; font-weight: 700 !important; }
+.sl-p { text-align: right; display: flex; flex-direction: column; gap: .2rem; } .sl-p b { font: 800 1.05rem Sora, Inter, system-ui, sans-serif; color: #67e8f9; } .sl-p small { font: 600 .58rem Inter, system-ui, sans-serif; color: var(--mut); }
+.sl-p i { font: 700 .58rem Inter, system-ui, sans-serif; font-style: normal; color: #5d6680; }
+.sl-row.got { opacity: .55; } .sl-row.got b { text-decoration: line-through; } .sl-row.got .sl-p i { color: var(--own); }
 .id-body { max-width: 44rem; margin: 0 auto; padding: 1rem .9rem 2rem; }
 .id-undo { width: 100%; margin: 0 0 .8rem; }
 .id-lead { margin: 0 .2rem .9rem; font: 600 .72rem/1.45 Inter, system-ui, sans-serif; color: var(--mut); }
@@ -1394,6 +1414,7 @@ button { -webkit-tap-highlight-color: transparent; }
         <button type="button" onclick="openSealedPage()" class="tt" style="--tt:#d97706"><span>🎁</span>Sealed</button>
         <button type="button" onclick="openGiftList()" class="tt" style="--tt:#be185d"><span>💝</span>Gifts</button>
         <button type="button" onclick="openTradePage()" class="tt" style="--tt:#0369a1"><span>⚖️</span>Trade</button>
+        <button type="button" onclick="openShopList()" class="tt" style="--tt:#0e7490"><span>🛍️</span>Shop list</button>
         <button type="button" onclick="openSetsPage()" class="tt" style="--tt:#059669"><span>📚</span>Sets</button>
         <button type="button" onclick="openGradePage()" class="tt" style="--tt:#ca8a04"><span>🏅</span>Grade it?</button>
         <button type="button" onclick="openStoryPage()" class="tt" style="--tt:#db2777"><span>📅</span>Story</button>
@@ -1451,6 +1472,13 @@ button { -webkit-tap-highlight-color: transparent; }
   <div class="np-head"><button type="button" class="np-x" onclick="closeMatchPage()" aria-label="Close">✕</button>
     <div class="np-titles"><h2 id="match-title">🤝 Trade match</h2><p>Your spares for their Need list, and theirs for yours</p></div></div>
   <div class="id-body" id="match-body"></div>
+</div>
+
+<!-- 🛍️ Shop list: copies you starred at a shop, to look for when you're there -->
+<div id="shoplist-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sl-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeShopList()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="sl-title">🛍️ Shop list</h2><p id="sl-sub">What to look for when you're there</p></div></div>
+  <div class="id-body" id="sl-body"></div>
 </div>
 
 <!-- Home: the binder at a glance (value and how it moved, biggest movers, most valuable, pages, Need list, shortcuts) -->
@@ -1727,6 +1755,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div id="cs-ctrl" class="sc-ctrl" hidden>
       <input type="search" id="cs-q" class="tk-find" placeholder="Pokémon or card name, e.g. Charizard, Umbreon ex" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="csSoon()">
       <div id="cs-shops"></div>
+      <button type="button" id="sl-open" class="sl-open" onclick="openShopList()">🛍️ My list for the shop <b id="sl-n">0</b></button>
       <div class="tk-tabs" id="cs-games" role="tablist" aria-label="Game"></div>
       <div class="sc-opts" id="cs-opts"></div>
     </div>
@@ -1934,7 +1963,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-30.t1';
+const APP_VERSION = '2026-12-30.t2';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -4435,7 +4464,7 @@ function go(d) { const pages = getPagesArray(); const n = S.cur + d; if (n >= 0 
 // The Tools row (cover, exports, backups, clear) folds away; the phone remembers if you left it open
 /* --- Tab bar and More page --- */
 function closeAllPages() {
-  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas(); closeSetsPage(); closeGradePage(); closeStoryPage(); closeMatchPage();
+  closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas(); closeSetsPage(); closeShopList(); closeGradePage(); closeStoryPage(); closeMatchPage();
   if (typeof closePhotoPage === 'function' && $('photo-page') && !$('photo-page').hidden) closePhotoPage();
   if (typeof closeSlabPage === 'function' && $('slab-page') && !$('slab-page').hidden) closeSlabPage();
 }
@@ -4868,6 +4897,69 @@ function addNeedCard(card) {   // first free pocket on an unlocked page, or a ne
   return at;
 }
 
+/* ===== 🛍️ Shop list =====
+   A ☆ on every copy a shop has (Prices → 🏪 Shops) puts that exact copy (card, condition, printing, price) on your list for that
+   shop, kept with your collection so it's on every phone: collections/<you>/shoplist/<shop>/<copy>. At the shop, open the list:
+   pictures, set and number, condition and price, sorted the way you like; tap a card when you've found it. Each copy is checked
+   against the shop's latest stock, so a sold or repriced copy says so. */
+const SL = { items: {}, ref: null, owner: '', sort: 'set', reg: {} };
+const slPath = (shop) => `collections/${ownerOf(currentUser)}/shoplist/${shop || SHOP.key}`;
+const slKey = (it, v) => String(it[5] + '|' + v[0] + '|' + (v[1] || '')).toLowerCase().replace(/[.#$\[\]\/]/g, '_').slice(0, 300);
+function slWatch() {
+  const want = slPath(); if (SL.ref && SL.owner === want) return;
+  if (SL.ref) SL.ref.off(); SL.owner = want; SL.items = {};
+  SL.ref = db.ref(want); SL.ref.on('value', v => { SL.items = v.val() || {}; slPaintCount(); document.querySelectorAll('.sl-star').forEach(b => b.classList.toggle('on', !!SL.items[b.dataset.k])); if (!$('shoplist-page').hidden) slPaint(); }, () => {});
+}
+function slPaintCount() { const n = Object.values(SL.items).filter(x => !x.got).length, b = $('sl-n'); if (b) b.textContent = n; }
+function slStar(it, v, m) {
+  if (peerUser) return '';
+  slWatch();
+  const k = slKey(it, v); SL.reg[k] = { it, v, img: m ? (m.c.thumb || m.c.image || '') : '', mk: m && m.c.price != null ? +m.c.price : null };
+  return `<button type="button" class="sl-star${SL.items[k] ? ' on' : ''}" data-k="${esc(k)}" onclick="slToggle(event,this.dataset.k)" aria-label="Add this copy to my shop list" title="Add to my shop list">★</button>`;
+}
+function slToggle(ev, k) {
+  ev.stopPropagation(); const r = SL.reg[k]; if (!r && !SL.items[k]) return;
+  const ref = db.ref(slPath() + '/' + k);
+  if (SL.items[k]) { ref.remove(); toast('Taken off your shop list'); return; }
+  const { it, v } = r;
+  ref.set({ name: it[0], num: it[1] || '', label: it[2] || '', set: it[3] || '', ja: it[4] ? 1 : 0, product: it[5], cond: v[0] || '', printing: v[1] || '', price: v[2], img: r.img || '', market: r.mk, game: CS.game || 'pokemon', addedAt: Date.now(), got: false })
+    .then(() => toast(`On your ${shopName()} list: ${it[0]} · ${v[0]} ${fmt(v[2])}`)).catch(() => toast('Couldn\'t save it. Check your connection.', 'error'));
+}
+function openShopList() { if (peerUser) return toast('Open one of your own binders first', 'error'); npOpen('shoplist-page'); slWatch(); slPaint(); loadShop().then(() => slPaint()); }
+function closeShopList() { npClose('shoplist-page'); }
+function slNow(x) {   // the same copy in the shop's latest stock
+  const d = SHOP.data; if (!d) return null;
+  const it = (d.games[x.game] || []).find(i => i[5] === x.product); if (!it) return { gone: true };
+  const v = it[6].find(c => c[0] === x.cond && (c[1] || '') === (x.printing || '')); if (!v) return { gone: true };
+  return { price: v[2], left: v[3] };
+}
+function slPaint() {
+  const body = $('sl-body'); if (!body) return;
+  const list = Object.entries(SL.items).map(([k, x]) => ({ k, ...x, now: slNow(x) }));
+  $('sl-sub').textContent = `${shopName()}${SHOP.data ? ' · stock checked ' + nwAgo(SHOP.data.updated) : ''}`;
+  const num = n => parseInt(String(n).replace(/^\D+/, '')) || 0;
+  const sorts = { set: (a, b) => String(a.set).localeCompare(String(b.set)) || num(a.num) - num(b.num), price: (a, b) => (b.price || 0) - (a.price || 0), name: (a, b) => String(a.name).localeCompare(String(b.name)) };
+  const todo = list.filter(x => !x.got).sort(sorts[SL.sort]), got = list.filter(x => x.got).sort(sorts[SL.sort]);
+  const price = x => x.now && x.now.price != null ? x.now.price : x.price, total = todo.reduce((a, x) => a + (+price(x) || 0), 0), spent = got.reduce((a, x) => a + (+price(x) || 0), 0);
+  const row = x => `<button type="button" class="sl-row${x.got ? ' got' : ''}" onclick="slGot('${esc(x.k)}')">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<span class="sl-ph">🃏</span>'}
+    <span class="sl-t"><b>${esc(x.name)}</b><small>${esc(x.set)}</small><span class="sl-tags"><em class="n">#${esc(x.num || '—')}</em>${x.label ? `<em>${esc(x.label)}</em>` : ''}<em class="c">${esc(x.cond)}${x.printing && !/^normal$/i.test(x.printing) ? ' · ' + esc(x.printing) : ''}</em>${x.ja ? '<em>Japanese</em>' : ''}</span>
+      ${x.now && x.now.gone ? '<small class="sl-warn">⚠️ Not in their stock any more</small>' : x.now && x.now.price != null && Math.abs(x.now.price - x.price) >= 0.01 ? `<small class="sl-warn">Price changed: was ${fmt(x.price)}</small>` : ''}</span>
+    <span class="sl-p"><b>${fmt(price(x))}</b>${x.market != null ? `<small>market ${fmt(x.market)}</small>` : ''}<i>${x.got ? '✓ Got it' : 'Tap when found'}</i></span></button>`;
+  if (!list.length) { body.innerHTML = `<div class="id-wait" style="flex-direction:column">Nothing on your ${esc(shopName())} list yet.<br>In Prices → 🏪 Shops, tap ★ on any copy you want, then come back here at the shop.<button type="button" class="lb-btn primary" style="margin-top:1rem" onclick="closeShopList(); tabGo('prices'); pcMode('shop')">Browse ${esc(shopName())}</button></div>`; return; }
+  body.innerHTML = `${shopPicker()}<div class="sl-sum"><span><b>${todo.length}</b> to find</span><span><b>${fmt(total)}</b> at their prices</span>${got.length ? `<span class="g"><b>${got.length}</b> found · ${fmt(spent)}</span>` : ''}</div>
+    <div class="seg sl-seg"><span>Sort</span>${[['set', 'Set & number'], ['price', 'Price'], ['name', 'Name']].map(([k, l]) => `<button class="${SL.sort === k ? 'on' : ''}" onclick="SL.sort='${k}';slPaint()">${l}</button>`).join('')}</div>
+    <div class="sl-list">${todo.map(row).join('')}</div>
+    ${got.length ? `<p class="tm-h" style="margin-top:1rem">Found</p><div class="sl-list">${got.map(row).join('')}</div>` : ''}
+    <div class="lb-row" style="margin-top:1rem">${got.length ? `<button type="button" class="lb-btn" onclick="slClear(true)">Clear found (${got.length})</button>` : ''}<button type="button" class="lb-btn quiet" onclick="slClear(false)">Clear the list</button></div>`;
+}
+function slGot(k) { const x = SL.items[k]; if (!x) return; db.ref(slPath() + '/' + k + '/got').set(!x.got); if (!x.got && navigator.vibrate) navigator.vibrate(15); }
+function slClear(onlyGot) {
+  const ks = Object.entries(SL.items).filter(([, x]) => !onlyGot || x.got).map(([k]) => k); if (!ks.length) return;
+  const go = () => { const up = {}; ks.forEach(k => { up[k] = null; }); db.ref(slPath()).update(up); };
+  if (onlyGot) return go();
+  sheet(`<h2 id="lb-sheet-title">Clear your ${esc(shopName())} list?</h2><p class="sub">Takes all ${ks.length} cards off the list.</p><div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Keep it</button><button type="button" class="lb-btn danger" id="sl-clr">Clear</button></div>`);
+  $('sl-clr').onclick = () => { closeSheet(); go(); };
+}
 /* ===== 📚 Set completion =====
    For every set you own cards from (this binder and your collection): how many of its numbers you have against the set's printed
    count (secret rares past it counted on top), and what finishing it would cost, cheapest missing cards first. */
@@ -7768,7 +7860,7 @@ function csRowHTML(r) {
       ${r.mk != null ? `<span class="cs-nm">TCGplayer NM market <b>${fmt(r.mk)}</b>${shVintage(it) ? ' (may be the 1st Edition price)' : ''}</span>` : ''}
       ${!m ? '<span class="warn">No TCGplayer match to compare with</span>' : m.exact ? '' : `<span class="warn">Compared with ${esc(m.c.set)}; check the printing</span>`}
       ${vs.some(csHot) || vs.some(x => x.big) || r.gap ? `<div class="cs-flags">${vs.some(csHot) ? '<span class="cs-flag">🔥 NM 20%+ under market</span>' : ''}${vs.some(x => x.isNM && x.diff != null && x.diff / x.nm <= -0.7) ? '<span class="cs-flag gap">⚠️ Unusually low: check the printing and photos</span>' : ''}${vs.some(x => x.big) ? '<span class="cs-flag gap">📉 Big gap vs NM</span>' : ''}${r.gap ? '<span class="cs-flag gap">⚖️ Their own prices</span>' : ''}</div>` : ''}
-      <div class="cs-vs">${vs.map(x => `<div class="cs-v${csHot(x) ? ' hot' : ''}"><span>${esc(x.v[0])}${x.v[1] && !/^normal$/i.test(x.v[1]) ? ` · ${esc(x.v[1])}` : ''} <span class="q">· ${shLeft(x.v)}</span></span><span class="pr">${fmt(x.v[2])}</span>
+      <div class="cs-vs">${vs.map(x => `<div class="cs-v${csHot(x) ? ' hot' : ''}">${slStar(it, x.v, m)}<span>${esc(x.v[0])}${x.v[1] && !/^normal$/i.test(x.v[1]) ? ` · ${esc(x.v[1])}` : ''} <span class="q">· ${shLeft(x.v)}</span></span><span class="pr">${fmt(x.v[2])}</span>
         ${badge(x)}</div>`).join('')}</div>
       ${r.gap ? `<div class="cs-gap">⚖️ ${r.gap.html}</div>` : ''}
       <div class="cs-links"><a class="cs-open" href="${esc(d.url)}/products/${esc(it[5])}" target="_blank" rel="noopener noreferrer">${esc(d.name)} ↗</a>${m && m.c.url ? `<a class="cs-open tcg" href="${esc(m.c.url)}" target="_blank" rel="noopener noreferrer">TCGplayer ↗</a>` : ''}</div>
@@ -8457,7 +8549,7 @@ function setShop(k) {
   if (!SHOP_LIST.some(x => x[0] === k) || k === SHOP.key) return;
   SHOP.key = k; try { localStorage.setItem('cardBinder.shop', k); } catch (e) {}
   const c = SHOP.cache[k]; SHOP.data = c ? c.data : null; SHOP.idx = c ? c.idx : null; SHOP.loading = null; SHOP.all = false;
-  const again = () => { if (PC.mode === 'shop' && !$('price-page').hidden) csRender(); renderNeedPage(); renderGiftList(); renderGiftPicker(); };
+  const again = () => { if (PC.mode === 'shop' && !$('price-page').hidden) csRender(); renderNeedPage(); renderGiftList(); renderGiftPicker(); if ($('shoplist-page') && !$('shoplist-page').hidden) { slWatch(); slPaint(); } };
   again(); loadShop().then(again);
 }
 const shopPicker = () => `<div class="shop-pick" role="tablist" aria-label="Shop">${SHOP_LIST.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === SHOP.key}" onclick="event.stopPropagation();setShop('${k}')">🏪 ${esc(l)}</button>`).join('')}</div>`;
