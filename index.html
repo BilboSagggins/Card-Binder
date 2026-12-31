@@ -1542,7 +1542,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .mk-set { grid-template-columns: 1fr auto auto !important; } .mk-set .pd-t { grid-column: auto !important; }
 .mk-eras { margin-bottom: .6rem; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; } .mk-eras .hc-a { flex: none; white-space: nowrap; }
 /* watchlist */
-.wl-ch { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; margin-top: .1rem; font: 600 .58rem Inter, system-ui, sans-serif; color: var(--mut); }
+.wl-ch { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .05rem .45rem; margin-top: .1rem; font: 600 .58rem Inter, system-ui, sans-serif; color: var(--mut); }
 .wl-ch em { font: 800 .62rem Inter, system-ui, sans-serif; font-style: normal; margin-right: .35rem; } .wl-ch em.up { color: var(--own); } .wl-ch em.down { color: var(--need); }
 .hm-card small.up { color: var(--own); } .hm-card small.down { color: var(--need); } .hm-card small { font: 800 .58rem Inter, system-ui, sans-serif; }
 .lb-btn.on { border-color: rgba(56,189,248,.6) !important; color: #7dd3fc !important; }
@@ -1554,7 +1554,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .ev-box summary { margin-top: .6rem; font: 700 .72rem Inter, system-ui, sans-serif; color: var(--ac-l); cursor: pointer; }
 .ev-t { width: 100%; margin-top: .5rem; border-collapse: collapse; font: 600 .7rem Inter, system-ui, sans-serif; }
 .ev-t td, .ev-t th { padding: .38rem .3rem; border-top: 1px solid var(--line); text-align: right; } .ev-t td:first-child, .ev-t th:first-child { text-align: left; } .ev-t th { font-weight: 800; color: var(--mut); font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
-.ev-t small { color: var(--mut); } .ev-t .up { color: var(--own); } .ev-t .down { color: var(--need); }
+.ev-t small { color: var(--mut); } .ev-t td:nth-child(2) { white-space: nowrap; } .ev-t .up { color: var(--own); } .ev-t .down { color: var(--need); }
 .pr-t { background: var(--s1); border-radius: 14px; overflow: hidden; }
 /* master set */
 .sc-bar.big { display: block; position: relative; height: 8px; margin: .5rem 0; border-radius: 99px; background: var(--s3); overflow: hidden; } .sc-bar.big::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--f); background: linear-gradient(90deg, var(--ac), var(--ac2)); border-radius: inherit; }
@@ -1573,6 +1573,7 @@ button { -webkit-tap-highlight-color: transparent; }
 #se-sold .pd-row, #sold-body .pd-row { grid-template-columns: 2.4rem 1fr auto auto; }
 .se-more { margin-bottom: .4rem; }
 .hm-act span .ic { width: 24px; height: 24px; stroke: var(--ac-l); stroke-width: 1.8; }
+.b6-prod .rc-big { max-height: 32vh; width: auto; max-width: 70%; margin: 0 auto; }
 .b6-steps { margin: .4rem 0 .8rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .45rem; font: 500 .82rem/1.45 Inter, system-ui, sans-serif; color: #d6dbe8; }
 </style>
 </head>
@@ -10695,7 +10696,7 @@ const B6 = { hist: {}, histP: {}, idx: null, idxP: null, vars: {}, varP: {}, ch:
 const B6_RAW = 'https://raw.githubusercontent.com/BilboSagggins/Card-Binder/';
 const b6Today = () => new Date().toISOString().slice(0, 10);
 async function b6Get(urls, ms = 25000) { for (const u of urls) { try { const d = await fetchJSON(u, ms); if (d) return d; } catch (e) {} } return null; }
-const b6Date = (d, long) => { const t = new Date(String(d).slice(0, 10) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString([], long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', year: '2-digit' }); };
+const b6Date = (d, long) => { const t = new Date(String(d).slice(0, 10) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString([], long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', year: 'numeric' }); };
 const b6Pct = (a, b) => b > 0 ? (a - b) / b * 100 : 0;
 const b6Sign = v => (v >= 0 ? '+' : '−');
 // value at the start of a window: the last point on or before `days` ago (null if the history doesn't reach back that far, or is stale)
@@ -10843,7 +10844,7 @@ function b6Notes(c, p, s, list, pid) {
 async function b6Product(list, pid) {
   const x = await b6Entry(list, pid); if (!x) return toast('Couldn\'t find that one in today\'s prices', 'error');
   const mine = !peerUser; wlWatch();
-  sheet(`<div class="rc-sheet"><img class="rc-big" src="${tcgImg(pid)}" alt="">
+  sheet(`<div class="rc-sheet b6-prod"><img class="rc-big" src="${tcgImg(pid)}" alt="">
     <h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${esc(x.set)}${x.num ? ' · ' + esc(x.num) : ''}${x.rarity ? ' · ' + esc(x.rarity) : ''}</p>
     <p class="rc-price">${fmt(x.price)} <small>TCGplayer market</small></p>
     <div id="b6p-ch" class="b6-chbox"><div class="sk sk-ch"></div></div><div id="b6p-pr"></div>
@@ -10918,9 +10919,10 @@ async function mkPaint() {
     const now = b6Now(ds, v) ?? Math.round(live[x[0]] || 0), was = b6Was(ds, v, 30); if (!(now > 0)) return;
     sets.push({ gid: x[0], name: x[1], date: x[2], code: x[3], now, was, pct: was ? b6Pct(now, was) : null, era: b6Era(M.list, x[2]), spark: v.slice(Math.max(0, v.length - 40)) });
   });
-  const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => s.era))];
+  const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).filter(s => !RC_GROUP.test(s.name)).map(s => s.era))];
   if (M.era && !eras.includes(M.era)) M.era = '';
-  const showSets = sets.filter(s => M.era ? s.era === M.era : !/promo|miscellaneous|prize pack|mcdonald|trick or trade|championship|league/i.test(s.name));
+  const junk = s => RC_GROUP.test(s.name) || /first partner|world championship|jumbo|oversize/i.test(s.name);
+  const showSets = sets.filter(s => !junk(s) && (!M.era || s.era === M.era));
   // indexes (English Pokémon only)
   const idx = M.list === 'pokemon' && I && I.idx ? Object.entries(I.idx) : [];
   const ent = pid => L.p[pid] || (SL && SL.p[pid]);
@@ -10952,7 +10954,7 @@ function mkBrief(I, L, mv, sets, chaseNow) {
     const x = I.idx.chase100, now = chaseNow, was = b6Was(x.d, x.v, 7);
     if (now && was) out.push(`The Chase 100 is ${fmtPct(b6Pct(now, was))} this week, at ${hmMoney(now)}.`);
   }
-  if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o >= 10) || e[0] / o > 4) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
+  if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o >= 10) || e[0] / o > 4 || RC_GROUP.test((L.groups && L.groups[e[3]]) || '')) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
     if (best && best.pc > 1) out.push(`Biggest jump since yesterday (cards $20+): <a href="#" onclick="b6Product('${B6.mk.list}','${best.pid}');return false">${esc(best.e[1])}</a> ${fmtPct(best.pc)} to ${fmt(best.e[0])}.`); }
   const hot = sets.filter(s => s.now >= 200 && s.pct != null && !RC_GROUP.test(s.name)).sort((a, b) => b.pct - a.pct);
   if (hot.length) out.push(`Hottest set this month: <a href="#" onclick="mkSet(${hot[0].gid});return false">${esc(hot[0].name)}</a> ${fmtPct(hot[0].pct)}. Coolest: ${esc(hot.at(-1).name)} ${fmtPct(hot.at(-1).pct)}.`);
@@ -10980,7 +10982,8 @@ async function mkSet(gid) {
     <div id="mks-ev"></div>
     <h3 class="hc-h" style="margin-top:1rem">Top cards</h3><div class="pd-list">${cards.slice(0, 15).map(([pid, e]) => `<button type="button" class="pd-row" onclick="b6Product('${list}','${pid}')"><img src="${tcgImg(pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(e[1])}</b><small>${esc(e[2] || '')} · ${esc(e[4] || '')}</small></span><span class="pd-g">${fmt(e[0])}</span></button>`).join('')}</div>
     <div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
-  if (ser) b6RangeBox($('mks-ch'), SI.d, ser, { range: '1Y', note: false }); else $('mks-ch').innerHTML = '<div class="ch-none">No value history for this set yet.</div>';
+  const tot = Math.round(cards.reduce((a, [, e]) => a + e[0], 0));
+  if (ser) { const d = SI.d.slice(), v = ser.slice(); if (d.at(-1) < b6Today()) { d.push(b6Today()); v.push(tot); } b6RangeBox($('mks-ch'), d, v, { range: '1Y', note: false, fmt: y => hmMoney(y) }); } else $('mks-ch').innerHTML = '<div class="ch-none">No value history for this set yet.</div>';
   if (list === 'pokemon') packEV(gid).then(ev => { const el = $('mks-ev'); if (el && ev) el.innerHTML = evHTML(ev); });
 }
 
