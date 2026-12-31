@@ -277,7 +277,7 @@ def fill(n):
                 pass
     today = datetime.datetime.now(datetime.timezone.utc).date()
     want, d = [], FIRST
-    while d < today - datetime.timedelta(days=DAYS + 3):
+    while d < today:
         iso = d.isoformat()
         if not any(abs((datetime.date.fromisoformat(h) - d).days) <= 3 for h in have):
             want.append(iso)
@@ -285,7 +285,10 @@ def fill(n):
     print(f"fill: {len(want)} weekly points missing", flush=True)
     work = tempfile.mkdtemp()
     known = {g: set(cur) for g, cur in today_lists().items()}
+    stop = time.time() + float(os.environ.get("HIST_DEADLINE", "1e9"))
     for i, iso in enumerate(want[:n]):
+        if time.time() > stop:
+            break
         if i:
             time.sleep(4)
         data = archive_day(iso, work)
@@ -315,6 +318,8 @@ def fill(n):
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         backfill()
+    elif "--fill" in sys.argv:
+        fill(int(os.environ.get("HIST_FILL", "200")))
     elif "--index" not in sys.argv:
         daily()
         if shutil.which("7z") or shutil.which("7zz") or shutil.which("7za"):
