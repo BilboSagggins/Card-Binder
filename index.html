@@ -5461,9 +5461,9 @@ async function pkPaint() {
 }
 async function pkNew() {
   const lists = pkLists(), sets = [];
-  for (const l of lists) { const L = await loadTcgList(l).catch(() => null); (L && L.sets || []).forEach(x => { if (!/promo|miscellaneous|prize pack|trainer kit|deck/i.test(x[1])) sets.push({ list: l, gid: x[0], name: x[1], date: x[2] || '' }); }); }
+  for (const l of lists) { const L = await loadTcgList(l).catch(() => null); (L && L.sets || []).forEach(x => { if (!RC_GROUP.test(x[1]) && !/promo|jumbo|world championship/i.test(x[1])) sets.push({ list: l, gid: x[0], name: x[1], date: x[2] || '' }); }); }
   sets.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  const today = new Date().toISOString().slice(0, 10); let pick = null, kind = PK_KINDS[0];
+  const d0 = new Date(), today = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`; let pick = null, kind = PK_KINDS[0];
   const paint = () => {
     const q = (PK.q || '').toLowerCase(), list = sets.filter(x => !q || x.name.toLowerCase().includes(q)).slice(0, 30);
     sheet(`<h2 id="lb-sheet-title">🎴 Log an opening</h2>
@@ -5492,12 +5492,12 @@ async function pkOpen(id) {
   let q = '', hitsOnly = true;
   const paint = () => {
     const pulls = o.pulls || {}, ql = q.toLowerCase();
-    const shown = all.filter(x => (!hitsOnly || !/^(common|uncommon)$/i.test(x.e[4] || '') || pulls[x.pid]) && (!ql || (x.e[1] + ' ' + x.e[2]).toLowerCase().includes(ql)));
+    const shown = all.filter(x => (!hitsOnly || pulls[x.pid] || (!/^(common|uncommon|c|u)$/i.test(x.e[4] || '') && (x.e[0] == null || +x.e[0] >= 0.75))) && (!ql || (x.e[1] + ' ' + x.e[2]).toLowerCase().includes(ql)));
     const v = Object.entries(pulls).reduce((a, [pid, n]) => a + ((L.p[pid] && +L.p[pid][0]) || 0) * n, 0);
     sheet(`<h2 id="lb-sheet-title">${esc(o.set)}</h2><p class="sub">${esc(o.kind)}${o.packs > 1 ? ` · ${o.packs} packs` : ''} · ${esc(o.date)} · cost ${fmt(o.cost)}</p>
       <div class="pd-sum"><span><small>Pulled</small><b>${fmt(v)}</b></span><span class="${v >= o.cost ? 'up' : 'down'}"><small>${v >= o.cost ? 'Ahead' : 'Behind'}</small><b>${v >= o.cost ? '+' : '−'}${fmt(Math.abs(v - o.cost))}</b></span></div>
       <p class="id-lead">Tap the cards you pulled (tap again for another copy, hold for one less).</p>
-      <div class="pk-tools"><input type="search" id="pk-cq" class="se-q" placeholder="Find a card" value="${esc(q)}"><label class="pk-hits"><input type="checkbox" id="pk-ho" ${hitsOnly ? 'checked' : ''}> Rares and up</label></div>
+      <div class="pk-tools"><input type="search" id="pk-cq" class="se-q" placeholder="Find a card" value="${esc(q)}"><label class="pk-hits"><input type="checkbox" id="pk-ho" ${hitsOnly ? 'checked' : ''}> Hits only</label></div>
       <div class="pk-grid">${shown.slice(0, 200).map(x => `<button type="button" class="${pulls[x.pid] ? 'on' : ''}" data-pid="${x.pid}"><img src="${tcgImg(x.pid, true)}" alt="" loading="lazy">${pulls[x.pid] ? `<b>×${pulls[x.pid]}</b>` : ''}<small>${esc(x.e[2])} · ${x.e[0] != null ? fmt(x.e[0]) : '—'}</small></button>`).join('')}</div>
       <div class="lb-row"><button type="button" class="lb-btn danger" id="pk-del">Delete</button><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
     const save = () => db.ref(`${PK.path}/${id}/pulls`).set(o.pulls || {}).catch(() => toast('Couldn\'t save. Check your connection.', 'error'));
