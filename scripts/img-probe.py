@@ -1,8 +1,6 @@
 import subprocess
-sh = lambda c: print(subprocess.run(c, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout[-5000:], flush=True)
-sh('command -v 7z || (sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full) >/dev/null 2>&1; command -v 7z')
-sh('rm -rf site && git clone -q --depth 1 https://github.com/BilboSagggins/Card-Binder.git site && cd site && git fetch -q --depth 1 origin batch6 && git show FETCH_HEAD:scripts/build-history.py > scripts/build-history.py && git show FETCH_HEAD:scripts/build-prices.py > scripts/build-prices.py && cp -r ../hist hist')
-sh('[ -f hist/var-pokemon.json ] || (cd site && (time env CARDTRADER_TOKEN= python3 scripts/build-prices.py) 2>&1 | grep -i "printing\\|real" | head; ls -la prices/*-var.json)')
-sh('cd site && (time env HIST_PATIENT=0 HIST_DEADLINE=7200 python3 scripts/build-history.py --fill) 2>&1 | tail -25; du -sh hist')
-sh('cp hist/var-*.json /tmp/ 2>/dev/null; rm -rf hist && cp -r site/hist hist && for g in pokemon pokemon-jp onepiece; do [ -f site/prices/$g-var.json ] && cp site/prices/$g-var.json hist/var-$g.json || cp /tmp/var-$g.json hist/ 2>/dev/null; done; du -sh hist; ls hist')
-# hist 6
+sh = lambda c: print(subprocess.run(c, shell=True, capture_output=True, text=True).stdout[-3000:])
+sh('pip install -q playwright pillow 2>&1 | tail -1; python3 -m playwright install --with-deps chromium >/dev/null 2>&1; echo ok')
+sh('rm -rf site ui && git clone -q --depth 1 https://github.com/BilboSagggins/Card-Binder.git site && cd site && git fetch -q --depth 1 origin batch6 && git show FETCH_HEAD:index.html > index.html && grep -o "APP_VERSION = .[0-9.a-z-]*" index.html | head -1')
+r = subprocess.run(['python3', 'scripts/b6_shots.py'], capture_output=True, text=True); print(r.stdout[-8000:]); print(r.stderr[-3000:])
+# b6 1
