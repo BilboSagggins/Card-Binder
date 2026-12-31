@@ -1437,6 +1437,143 @@ button { -webkit-tap-highlight-color: transparent; }
 .tabbar .nw-alert { font-size: .5rem !important; padding: .14rem .3rem !important; top: .18rem !important; right: calc(50% - 1.55rem) !important; box-shadow: 0 0 0 2px rgba(17,20,31,.9); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
+<style id="v3">/* batch 6: charts, market, watchlist, master sets, lot, settings, bottom sheets, skeletons */
+/* skeleton placeholders */
+.sk { display: block; border-radius: 12px; background: linear-gradient(90deg, var(--s1) 0%, var(--s3) 40%, var(--s1) 80%); background-size: 300% 100%; animation: sk 1.3s ease-in-out infinite; }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+.sk-chip { flex: 1; height: 3rem; border-radius: 14px; }
+.sk-ch { height: 9.5rem; border-radius: 16px; }
+.sk-row { height: 3.3rem; margin-bottom: .45rem; border-radius: 14px; }
+.sk-card { flex: none; width: 6.6rem; aspect-ratio: 2.5 / 4.3; border-radius: 12px; }
+.sk-tile { height: 6.2rem; border-radius: 18px; }
+.sk-brief { height: 7rem; margin-bottom: .8rem; border-radius: 18px; }
+.hm-chg .sk-chip { min-width: 0; }
+/* price on pockets */
+.px-off .own-px, .px-big .grid-layout-4x3 .own-px { display: none !important; }
+/* More: search, line icons */
+.more-find { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .2rem .85rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line2); color: var(--mut); }
+.more-find:focus-within { border-color: rgba(var(--acr),.6); box-shadow: 0 0 0 3px rgba(var(--acr),.15); }
+.more-find input { flex: 1; min-width: 0; padding: .7rem 0; background: none; border: 0; outline: 0; color: #fff; font: 600 .9rem Inter, system-ui, sans-serif; }
+.more-find .ic { width: 19px; height: 19px; }
+.more-none { margin: 1.5rem 0; text-align: center; color: var(--mut); font: 600 .82rem Inter, system-ui, sans-serif; }
+.more-tiles .tt span .ic { width: 25px; height: 25px; stroke-width: 1.7; stroke: color-mix(in srgb, var(--tt) 55%, #fff); }
+.mu span .ic { width: 20px; height: 20px; stroke: var(--ac-l); }
+.mu.danger span .ic { stroke: #fda4af; }
+.mg [hidden], .more-tiles [hidden] { display: none !important; }
+.st-row { display: grid; grid-template-columns: 2.3rem 1fr; column-gap: .75rem; align-items: center; padding: .7rem .8rem; border-top: 1px solid var(--line); }
+.st-row::after { display: none !important; }
+.st-row > span { grid-row: 1 / 3; }
+.st-row .seg { grid-column: 1 / -1; margin-top: .6rem; } .st-row .seg button { flex: 1; }
+/* card detail: a bottom sheet with tabs */
+#i-modal { align-items: flex-end !important; padding: 0 !important; }
+#i-modal > div { max-width: 34rem !important; max-height: 94vh !important; border-radius: 28px 28px 0 0 !important; border-bottom: 0 !important; padding: 1.4rem 1rem calc(1.2rem + env(safe-area-inset-bottom)) !important; gap: .9rem !important; animation: sheet-up .28s cubic-bezier(.2,.8,.2,1); }
+#i-modal > div::before { content: ""; position: absolute; top: .5rem; left: 50%; width: 2.6rem; height: 4px; margin-left: -1.3rem; border-radius: 99px; background: rgba(255,255,255,.18); }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #i-modal > div, #s-modal > div { animation: none; } }
+#i-modal .persp { width: 11.5rem !important; }
+.i-tabs { display: flex; width: 100%; gap: 2px; padding: 3px; border-radius: 14px; background: rgb(var(--z925)); border: 1px solid var(--line); position: sticky; top: -1.4rem; z-index: 3; }
+.i-tabs button { flex: 1; appearance: none; border: 0; background: none; color: var(--mut); padding: .6rem; border-radius: 11px; font: 800 .78rem/1 Inter, system-ui, sans-serif; }
+.i-tabs button.on { background: var(--ac); color: #fff; box-shadow: 0 4px 12px rgba(var(--acr),.35); }
+.i-pane { width: 100%; display: flex; flex-direction: column; gap: .7rem; }
+.i-pane[hidden] { display: none; }
+.i-hist { width: 100%; }
+.i-print .ip-h { font: 700 .68rem Inter, system-ui, sans-serif; color: var(--mut); margin-bottom: .4rem; } .i-print .ip-h small { font-weight: 600; opacity: .8; margin-left: .3rem; }
+.ip-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ip-chips button, .ip-chips span { appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; padding: .5rem .7rem; border-radius: 12px; background: var(--s1); border: 1px solid var(--line2); color: var(--tx); font: 700 .72rem Inter, system-ui, sans-serif; }
+.ip-chips small { font: 800 .8rem Sora, Inter, system-ui, sans-serif; color: var(--own); }
+.ip-chips button.on { border-color: var(--ac); background: rgba(var(--acr),.16); box-shadow: 0 0 0 1px var(--ac) inset; }
+.ip-chips.ro { margin-top: .6rem; }
+.i-note { display: flex; flex-direction: column; gap: .35rem; font: 700 .7rem Inter, system-ui, sans-serif; color: var(--mut); }
+.i-note textarea { width: 100%; resize: vertical; padding: .6rem .7rem; border-radius: 12px; background: rgb(var(--z925)); border: 1px solid var(--line2); color: #fff; font: 500 .84rem/1.4 Inter, system-ui, sans-serif; }
+.i-grade { display: grid; grid-template-columns: auto 1fr 4.2rem; gap: .45rem; align-items: center; padding: .7rem; border-radius: 14px; background: var(--s1); border: 1px solid var(--line); font: 700 .7rem Inter, system-ui, sans-serif; color: var(--mut); }
+.i-grade[hidden] { display: none; }
+.i-grade select, .i-grade input { min-width: 0; padding: .45rem .5rem; border-radius: 9px; background: rgb(var(--z925)); border: 1px solid var(--line2); color: #fff; font: 700 .8rem Inter, system-ui, sans-serif; }
+.i-grade label { grid-column: 1 / -1; display: flex; align-items: center; gap: .4rem; } .i-grade label input { flex: 1; }
+.i-grade small { grid-column: 1 / -1; font-weight: 600; opacity: .8; }
+.i-watch { appearance: none; padding: .7rem; border-radius: 14px; background: var(--s1); border: 1px solid var(--line2); color: var(--tx); font: 800 .78rem Inter, system-ui, sans-serif; }
+.i-watch.on { border-color: rgba(56,189,248,.6); background: rgba(56,189,248,.12); color: #7dd3fc; }
+/* add card: bottom sheet */
+#s-modal { align-items: flex-end !important; padding: 0 !important; }
+#s-modal > div { max-width: 40rem !important; max-height: 94vh !important; border-radius: 28px 28px 0 0 !important; border-bottom: 0 !important; animation: sheet-up .28s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom); }
+#s-modal > div > div:first-child { padding-top: 1.3rem !important; position: relative; }
+#s-modal > div > div:first-child::before { content: ""; position: absolute; top: .45rem; left: 50%; width: 2.6rem; height: 4px; margin-left: -1.3rem; border-radius: 99px; background: rgba(255,255,255,.18); }
+#s-filters > div:first-child { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+#s-filters > div:first-child > div:first-child { flex-wrap: nowrap !important; flex: none; }
+#s-filters > div:first-child button { white-space: nowrap; }
+/* charts */
+.b6-chbox { width: 100%; }
+.ch { position: relative; color: var(--own); } .ch.down { color: var(--need); }
+.ch-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; flex-wrap: wrap; }
+.ch-chg { font: 800 .9rem Sora, Inter, system-ui, sans-serif; } .ch-chg i { font-style: normal; font-size: .75rem; margin-left: .2rem; } .ch-chg small { display: block; font: 700 .6rem Inter, system-ui, sans-serif; color: var(--mut); }
+.ch-chg.up { color: var(--own); } .ch-chg.down { color: var(--need); }
+.ch-seg button { padding: .42rem .55rem; font-size: .68rem; }
+.ch-tip { display: flex; align-items: baseline; gap: .5rem; min-height: 1.4rem; margin-bottom: .2rem; }
+.ch-tip b { font: 800 1.05rem Sora, Inter, system-ui, sans-serif; color: #fff; } .ch-tip small { font: 700 .66rem Inter, system-ui, sans-serif; color: var(--mut); }
+.ch-plot { position: relative; height: 8rem; border-radius: 12px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 100% 25%; }
+.ch-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; overflow: visible; }
+.ch-l { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.ch-x { stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+.ch.scrub .ch-x { opacity: 1; }
+.ch-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgb(var(--z900)), 0 0 12px currentColor; pointer-events: none; }
+.ch-ax { display: flex; justify-content: space-between; gap: .4rem; margin-top: .35rem; font: 700 .6rem Inter, system-ui, sans-serif; color: var(--mut); }
+.ch-note { margin: .4rem 0 0; font: 600 .6rem Inter, system-ui, sans-serif; color: var(--mut); opacity: .8; }
+.ch-none { padding: 1rem; border-radius: 14px; background: var(--s1); border: 1px dashed var(--line2); text-align: center; font: 600 .74rem Inter, system-ui, sans-serif; color: var(--mut); }
+.b6-sp { width: 5rem; height: 1.7rem; flex: none; } .b6-sp path { fill: none; stroke-width: 1.8; } .b6-sp.up path { stroke: var(--own); } .b6-sp.down path { stroke: var(--need); }
+#hm-chart .b6-chbox, .b6-chbox { padding: .2rem 0; }
+/* market */
+.mk-games { margin-bottom: .8rem; }
+.mk-brief { margin-bottom: .9rem; padding: .9rem 1rem; border-radius: 18px; background: radial-gradient(120% 140% at 0% 0%, rgba(var(--acr),.22), transparent 60%), var(--s1); border: 1px solid var(--line2); }
+.mk-brief h3 { margin: 0 0 .5rem; font: 800 .9rem Sora, Inter, system-ui, sans-serif; } .mk-brief h3 small { display: block; margin-top: .15rem; font: 700 .62rem Inter, system-ui, sans-serif; color: var(--mut); }
+.mk-brief ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .4rem; font: 500 .8rem/1.45 Inter, system-ui, sans-serif; color: #d6dbe8; }
+.mk-brief a { color: var(--ac-l); text-decoration: none; font-weight: 700; } .mk-brief b.up { color: var(--own); } .mk-brief b.down { color: var(--need); }
+.mk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
+.mk-tile { appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; padding: .75rem .8rem .5rem; border-radius: 18px; background: var(--s1); border: 1px solid var(--line2); color: var(--tx); text-align: left; overflow: hidden; }
+.mk-tile small { font: 800 .58rem Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.mk-tile b { font: 800 1.15rem Sora, Inter, system-ui, sans-serif; color: #fff; }
+.mk-tile em { font: 800 .74rem Inter, system-ui, sans-serif; font-style: normal; } .mk-tile em i { font-style: normal; color: var(--mut); font-weight: 600; }
+.mk-tile em.up { color: var(--own); } .mk-tile em.down { color: var(--need); }
+.mk-tile .b6-sp { width: 100%; height: 2.1rem; margin-top: .2rem; }
+.mk-sec { margin-bottom: 1.2rem; }
+.mk-ctl { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; } .mk-ctl .seg { flex: 1; } .mk-ctl .seg button { flex: 1; padding: .45rem .3rem; font-size: .68rem; }
+.mk-two { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+@media (min-width: 640px) { .mk-two { grid-template-columns: 1fr 1fr; } }
+.mk-two h4 { margin: 0 0 .35rem .2rem; font: 800 .7rem Inter, system-ui, sans-serif; } .mk-two h4.up { color: var(--own); } .mk-two h4.down { color: var(--need); }
+.mk-set { grid-template-columns: 1fr auto auto !important; } .mk-set .pd-t { grid-column: auto !important; }
+.mk-eras { margin-bottom: .6rem; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; } .mk-eras .hc-a { flex: none; white-space: nowrap; }
+/* watchlist */
+.wl-ch { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; margin-top: .1rem; font: 600 .58rem Inter, system-ui, sans-serif; color: var(--mut); }
+.wl-ch em { font: 800 .62rem Inter, system-ui, sans-serif; font-style: normal; margin-right: .35rem; } .wl-ch em.up { color: var(--own); } .wl-ch em.down { color: var(--need); }
+.hm-card small.up { color: var(--own); } .hm-card small.down { color: var(--need); } .hm-card small { font: 800 .58rem Inter, system-ui, sans-serif; }
+.lb-btn.on { border-color: rgba(56,189,248,.6) !important; color: #7dd3fc !important; }
+/* pack EV and pull rates */
+.ev-box { margin-top: 1rem; padding: .8rem; border-radius: 16px; background: var(--s1); border: 1px solid var(--line2); }
+.ev-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.ev-top span { display: flex; flex-direction: column; gap: .15rem; } .ev-top small { font: 800 .55rem Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); } .ev-top b { font: 800 1.05rem Sora, Inter, system-ui, sans-serif; color: #fff; }
+.ev-top .up b { color: var(--own); } .ev-top .down b { color: var(--need); }
+.ev-box summary { margin-top: .6rem; font: 700 .72rem Inter, system-ui, sans-serif; color: var(--ac-l); cursor: pointer; }
+.ev-t { width: 100%; margin-top: .5rem; border-collapse: collapse; font: 600 .7rem Inter, system-ui, sans-serif; }
+.ev-t td, .ev-t th { padding: .38rem .3rem; border-top: 1px solid var(--line); text-align: right; } .ev-t td:first-child, .ev-t th:first-child { text-align: left; } .ev-t th { font-weight: 800; color: var(--mut); font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+.ev-t small { color: var(--mut); } .ev-t .up { color: var(--own); } .ev-t .down { color: var(--need); }
+.pr-t { background: var(--s1); border-radius: 14px; overflow: hidden; }
+/* master set */
+.sc-bar.big { display: block; position: relative; height: 8px; margin: .5rem 0; border-radius: 99px; background: var(--s3); overflow: hidden; } .sc-bar.big::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--f); background: linear-gradient(90deg, var(--ac), var(--ac2)); border-radius: inherit; }
+.ms-list { display: flex; flex-direction: column; max-height: 52vh; overflow-y: auto; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+.ms-row { display: grid; grid-template-columns: 2.2rem 1fr; gap: .2rem .6rem; align-items: center; padding: .5rem .6rem; border-top: 1px solid var(--line); } .ms-row:first-child { border-top: 0; }
+.ms-row img { width: 2.2rem; aspect-ratio: 2.5 / 3.5; object-fit: cover; border-radius: 4px; grid-row: 1 / 3; }
+.ms-p { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ms-p button { appearance: none; display: flex; align-items: baseline; gap: .3rem; padding: .3rem .5rem; border-radius: 9px; background: rgb(var(--z925)); border: 1px dashed var(--line2); color: var(--tx); font: 700 .62rem Inter, system-ui, sans-serif; }
+.ms-p button small { font-weight: 800; color: var(--mut); }
+.ms-p button.own { border-style: solid; border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.12); color: #6ee7b7; }
+/* lot, sold, exports */
+.qc-lot { margin-top: 1rem; }
+.lot { padding: .8rem; border-radius: 18px; background: var(--s1); border: 1px solid var(--line2); }
+.lot .pd-row { grid-template-columns: 2.4rem 1fr auto auto; }
+.lot-x { appearance: none; width: 1.9rem; height: 1.9rem; border-radius: 9px; border: 1px solid var(--line2); background: none; color: var(--mut); font-size: .75rem; }
+#se-sold .pd-row, #sold-body .pd-row { grid-template-columns: 2.4rem 1fr auto auto; }
+.se-more { margin-bottom: .4rem; }
+.b6-steps { margin: .4rem 0 .8rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .45rem; font: 500 .82rem/1.45 Inter, system-ui, sans-serif; color: #d6dbe8; }
+</style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans antialiased flex flex-col">
 
@@ -1522,49 +1659,91 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="np-titles"><h2 id="more-title">More</h2><p>Every tool, in one place</p></div>
   </div>
   <div class="more-body">
+    <label class="more-find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="more-q" placeholder="Find a tool: sell, market, backup…" autocomplete="off" oninput="moreFind(this.value)"></label>
     <div id="tools-row">
-      <section class="mg"><h3>Add cards</h3><div class="more-list">
-        <button type="button" class="mu" onclick="openPhotoPage()"><span>📷</span><b>Photo page</b><small>Photograph a page of your real binder and add it here</small></button>
-        <button type="button" class="mu" onclick="openIdeas()"><span>🧩</span><b>Page ideas</b><small>Theme pages from cards you own: same Pokémon, art, set, showcase</small></button>
-        <button type="button" class="mu" onclick="tabGo('coll')"><span>📦</span><b>Collection</b><small>Tap or drag your cards into pockets</small></button>
-        <button type="button" class="mu" onclick="openDuplicates()"><span>🔁</span><b>Duplicates</b><small>Cards you have more than once across your binders</small></button>
+      <section class="mg"><h3>Collect</h3><div class="more-tiles">
+        <button type="button" onclick="openPhotoPage()" class="tt" style="--tt:#0891b2" data-q="photo page add scan picture"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Photo page</button>
+        <button type="button" onclick="tabGo('coll')" class="tt" style="--tt:#4f46e5" data-q="collection cards"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span>Collection</button>
+        <button type="button" onclick="openSetsPage()" class="tt" style="--tt:#059669" data-q="sets complete master set"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15 6.2l3.4-.9 3 13.5-3.4.9z"/></svg></span>Sets</button>
+        <button type="button" onclick="openIdeas()" class="tt" style="--tt:#7c3aed" data-q="page ideas theme layout"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span>Page ideas</button>
+        <button type="button" onclick="openPackPage()" class="tt" style="--tt:#9333ea" data-q="pack log opening pulls rates"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 3 1 3-1 3 1 3-1 3 1 3H7l1-3-1-3 1-3-1-3 1-3z"/><path d="M10 9h4"/></svg></span>Pack log</button>
+        <button type="button" onclick="openDuplicates()" class="tt" style="--tt:#475569" data-q="duplicates doubles spares"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h8"/></svg></span>Duplicates</button>
+        <button type="button" onclick="openSealedPage()" class="tt" style="--tt:#d97706" data-q="sealed boxes etb"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span>Sealed</button>
+        <button type="button" onclick="openGiftList()" class="tt" style="--tt:#be185d" data-q="gifts wishlist"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Gifts</button>
+        <button type="button" onclick="openStoryPage()" class="tt" style="--tt:#db2777" data-q="story month share picture"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>Story</button>
       </div></section>
-      <section class="mg"><h3>Your stuff</h3><div class="more-tiles">
-        <button type="button" onclick="openSealedPage()" class="tt" style="--tt:#d97706"><span>🎁</span>Sealed</button>
-        <button type="button" onclick="openGiftList()" class="tt" style="--tt:#be185d"><span>💝</span>Gifts</button>
-        <button type="button" onclick="openTradePage()" class="tt" style="--tt:#0369a1"><span>⚖️</span>Trade</button>
-        <button type="button" onclick="openShopList()" class="tt" style="--tt:#0e7490"><span>🛍️</span>Shop list</button>
-        <button type="button" onclick="openQuickCompare()" class="tt" style="--tt:#0891b2"><span>🔍</span>Quick compare</button>
-        <button type="button" onclick="openPackPage()" class="tt" style="--tt:#7c3aed"><span>🎴</span>Pack log</button>
-        <button type="button" onclick="openPaidPage()" class="tt" style="--tt:#15803d"><span>💵</span>What I paid</button>
-        <button type="button" onclick="openSellPage()" class="tt" style="--tt:#b91c1c"><span>💸</span>Sell</button>
-        <button type="button" onclick="openSetsPage()" class="tt" style="--tt:#059669"><span>📚</span>Sets</button>
-        <button type="button" onclick="openGradePage()" class="tt" style="--tt:#ca8a04"><span>🏅</span>Grade it?</button>
-        <button type="button" onclick="openStoryPage()" class="tt" style="--tt:#db2777"><span>📅</span>Story</button>
-        <button type="button" onclick="openMatchPage()" class="tt" style="--tt:#2563eb"><span>🤝</span>Trade match</button>
-        <button type="button" id="tt-news" onclick="openNewsPage()" class="tt" style="--tt:#7c3aed"><span>📰</span>News</button>
-        <button type="button" onclick="openCover()" class="tt" style="--tt:#b45309"><span>🎨</span>Cover</button>
+      <section class="mg"><h3>Money</h3><div class="more-tiles">
+        <button type="button" onclick="openMarket()" class="tt" style="--tt:#16a34a" data-q="market index gainers losers trends brief pack ev"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/></svg></span>Market</button>
+        <button type="button" onclick="openWatch()" class="tt" style="--tt:#0284c7" data-q="watchlist follow price"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Watchlist</button>
+        <button type="button" onclick="openPaidPage()" class="tt" style="--tt:#15803d" data-q="what i paid profit cost"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>What I paid</button>
+        <button type="button" onclick="openSellPage()" class="tt" style="--tt:#b91c1c" data-q="sell ebay list price"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Sell</button>
+        <button type="button" onclick="openSold()" class="tt" style="--tt:#0f766e" data-q="sold sales history profit"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span>Sold</button>
+        <button type="button" onclick="openGradePage()" class="tt" style="--tt:#ca8a04" data-q="grade it? psa grading"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.8 6 3h4l2 4.2L14 3h4l-2.5 6.8"/></svg></span>Grade it?</button>
       </div></section>
-      <section class="mg"><h3>Look</h3><div class="more-list">
-        <button type="button" class="mu" onclick="openThemes()"><span>🎨</span><b>Theme</b><small id="th-cur">Midnight · pick the app's colours</small></button>
-        <button type="button" class="mu" onclick="tabGo('home'); setTimeout(hmCustomize, 300)"><span>✏️</span><b>Customize Home</b><small>What shows on Home, and in what order</small></button>
+      <section class="mg"><h3>Shop &amp; trade</h3><div class="more-tiles">
+        <button type="button" onclick="openShopList()" class="tt" style="--tt:#0e7490" data-q="shop list store budget"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Shop list</button>
+        <button type="button" onclick="openQuickCompare()" class="tt" style="--tt:#0891b2" data-q="quick compare camera price lot value calculator"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg></span>Quick compare</button>
+        <button type="button" onclick="openQuickCompare()" class="tt" style="--tt:#ea580c" data-q="lot value pile binder offer calculator"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>Lot value</button>
+        <button type="button" onclick="openTradePage()" class="tt" style="--tt:#0369a1" data-q="trade swap"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span>Trade</button>
+        <button type="button" onclick="openMatchPage()" class="tt" style="--tt:#2563eb" data-q="trade match friends"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3 6"/></svg></span>Trade match</button>
+        <button type="button" onclick="openNewsPage()" class="tt" style="--tt:#7c3aed" data-q="news releases lottery" id="tt-news"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>News</button>
       </div></section>
       <section class="mg"><h3>Share</h3><div class="more-list">
-        <button type="button" class="mu" onclick="openShareSheet()"><span>🔗</span><b>Share a link</b><small>A link to this binder or its Need List that anyone can open</small></button>
-        <button type="button" class="mu" onclick="exportBinderHTML()"><span>📖</span><b>Export the binder</b><small>A page you can keep: flip through it in 3D</small></button>
+        <button type="button" class="mu" onclick="openShareSheet()" data-q="share a link a link to this binder or its need list that anyone can open "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>Share a link</b><small>A link to this binder or its Need List that anyone can open</small></button>
+        <button type="button" class="mu" onclick="exportBinderHTML()" data-q="export the binder a page you can keep: flip through it in 3d "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><b>Export the binder</b><small>A page you can keep: flip through it in 3D</small></button>
+        <button type="button" class="mu" onclick="openCover()" data-q="cover your binder's cover picture "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16c1.2 0 1.6-.8 1.3-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3 8 8 0 0 0-8-9z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg></span><b>Cover</b><small>Your binder's cover picture</small></button>
+        <button type="button" class="mu" onclick="exportCSV()" data-q="spreadsheet (csv) every card in this binder, for excel or google sheets export download"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></span><b>Spreadsheet (CSV)</b><small>Every card in this binder, for Excel or Google Sheets</small></button>
       </div></section>
-      <section class="mg"><h3>Prices &amp; backups</h3><div class="more-list">
-        <button type="button" class="mu" onclick="refreshPrices()"><span>🔄</span><b>Refresh prices</b><small>Update every card in this binder to today's price</small></button>
-        <button type="button" class="mu" onclick="openOfflineSheet()"><span>📴</span><b>Offline</b><small>Save binders, pictures and prices on this phone for no-signal places</small></button>
-        <button type="button" class="mu" onclick="openBackups()"><span>🛟</span><b>Backups &amp; restore</b><small>Go back to an earlier copy of this binder</small></button>
-        <button type="button" class="mu" onclick="exportData()"><span>⬇️</span><b>Save a backup file</b><small>Download this binder as a file</small></button>
-        <label class="mu"><span>⬆️</span><b>Load a backup file</b><small>Replace this binder with a saved file</small><input type="file" accept=".json" onchange="importData(event)" class="hidden"></label>
+      <section class="mg"><h3>Settings</h3><div class="more-list">
+        <button type="button" class="mu" onclick="openSettings()" data-q="settings theme, home, pocket prices, offline, backups preferences options"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><b>Settings</b><small>Theme, Home, pocket prices, offline, backups</small></button>
+        <button type="button" class="mu" onclick="refreshPrices()" data-q="refresh prices update every card in this binder to today's price "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10A8 8 0 0 0 5.6 7.2L4 9M4 4.5V9h4.5M4.5 14a8 8 0 0 0 13.9 2.8L20 15M20 19.5V15h-4.5"/></svg></span><b>Refresh prices</b><small>Update every card in this binder to today's price</small></button>
       </div></section>
-      <div class="more-danger">
-        <button type="button" class="mu danger" onclick="clearBinder()"><span>🗑️</span><b>Clear this binder</b><small>Removes every card from every page</small></button>
-      </div>
+    </div>
+    <p class="more-none" id="more-none" hidden>No tool called that. Try another word.</p>
+  </div>
+</div>
+
+<!-- ⚙️ Settings -->
+<div id="settings-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeSettings()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="settings-title">⚙️ Settings</h2><p>How the app looks and works on this phone</p></div></div>
+  <div class="more-body">
+    <section class="mg"><h3>Look</h3><div class="more-list">
+      <button type="button" class="mu" onclick="openThemes()"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16c1.2 0 1.6-.8 1.3-1.7-.4-1.1.3-2.3 1.5-2.3H17a3 3 0 0 0 3-3 8 8 0 0 0-8-9z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg></span><b>Theme</b><small id="st-theme">Midnight</small></button>
+      <button type="button" class="mu" onclick="closeSettings(); tabGo('home'); setTimeout(hmCustomize, 300)"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></span><b>Customize Home</b><small>What shows on Home, and in what order</small></button>
+      <div class="mu st-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><b>Prices on pockets</b><small>The little price under each card you own</small>
+        <div class="seg" id="st-px"><button type="button" data-v="on" onclick="setPxMode('on')">Show</button><button type="button" data-v="big" onclick="setPxMode('big')">Not on 4×3</button><button type="button" data-v="off" onclick="setPxMode('off')">Hide</button></div></div>
+    </div></section>
+    <section class="mg"><h3>Offline &amp; backups</h3><div class="more-list">
+      <button type="button" class="mu" onclick="openOfflineSheet()" data-q="offline save binders, pictures and prices on this phone for no-signal places "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.5-1.7M2 9a15 15 0 0 1 4.4-2.6M22 9a15 15 0 0 0-11-3.9"/><circle cx="12" cy="19.5" r=".9"/></svg></span><b>Offline</b><small>Save binders, pictures and prices on this phone for no-signal places</small></button>
+      <button type="button" class="mu" onclick="openBackups()" data-q="backups &amp; restore go back to an earlier copy of this binder "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></svg></span><b>Backups &amp; restore</b><small>Go back to an earlier copy of this binder</small></button>
+      <button type="button" class="mu" onclick="exportData()" data-q="save a backup file download this binder as a file "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></span><b>Save a backup file</b><small>Download this binder as a file</small></button>
+      <label class="mu" data-q="load a backup file replace this binder with a saved file "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></svg></span><b>Load a backup file</b><small>Replace this binder with a saved file</small><input type="file" accept=".json" onchange="importData(event)" class="hidden"></label>
+      <button type="button" class="mu" onclick="exportCSV()" data-q="spreadsheet (csv) every card in this binder, for excel or google sheets "><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></span><b>Spreadsheet (CSV)</b><small>Every card in this binder, for Excel or Google Sheets</small></button>
+    </div></section>
+    <div class="more-danger" style="margin-top:1.2rem">
+      <button type="button" class="mu danger" onclick="clearBinder()"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></span><b>Clear this binder</b><small>Removes every card from every page</small></button>
     </div>
   </div>
+</div>
+
+<!-- 📈 Market -->
+<div id="market-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="market-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeMarket()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="market-title">📈 Market</h2><p>What's moving today, across every card</p></div></div>
+  <div class="id-body" id="market-body"></div>
+</div>
+<!-- 👁 Watchlist -->
+<div id="watch-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="watch-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeWatch()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="watch-title">👁 Watchlist</h2><p>Cards you're keeping an eye on</p></div></div>
+  <div class="id-body" id="watch-body"></div>
+</div>
+<!-- ✓ Sold -->
+<div id="sold-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sold-title">
+  <div class="np-head"><button type="button" class="np-x" onclick="closeSold()" aria-label="Close">✕</button>
+    <div class="np-titles"><h2 id="sold-title">✓ Sold</h2><p>What you sold, and what you made</p></div></div>
+  <div class="id-body" id="sold-body"></div>
 </div>
 
 <!-- Page ideas: suggested pages made from cards you own (same Pokémon, trainer, set, rarity, art theme, showcase) -->
@@ -1618,7 +1797,7 @@ button { -webkit-tap-highlight-color: transparent; }
 <div id="sell-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="sell-title">
   <div class="np-head"><button type="button" class="np-x" onclick="closeSellPage()" aria-label="Close">✕</button>
     <div class="np-titles"><h2 id="sell-title">💸 Sell helper</h2><p>Pick cards, set your price, copy the list</p></div></div>
-  <div class="id-body" id="sell-body"></div>
+  <div class="id-body"><div id="sell-body"></div><div id="se-sold"></div></div>
 </div>
 <!-- 🔍 Quick compare: point the camera at a card in a shop case -->
 <div id="qc-page" class="np" hidden role="dialog" aria-modal="true" aria-labelledby="qc-title">
@@ -1629,6 +1808,7 @@ button { -webkit-tap-highlight-color: transparent; }
       <div class="ph-live-t"><span id="qc-t">Starting the camera…</span><i class="ph-live-bar"><b id="qc-fill"></b></i></div></div>
     <div class="lb-row qc-btns"><button type="button" class="lb-btn quiet" id="qc-torch" hidden onclick="qcTorch()">🔦 Light</button><button type="button" class="lb-btn" id="qc-now" onclick="qcShow()">Show best match</button></div>
     <div id="qc-res"></div>
+    <div id="qc-lot" class="qc-lot"></div>
   </div>
 </div>
 <!-- 📦 Pack opening log -->
@@ -1879,6 +2059,8 @@ button { -webkit-tap-highlight-color: transparent; }
       </div>
     </div>
     
+    <div class="i-tabs" role="tablist" aria-label="Card details"><button type="button" role="tab" data-t="price" class="on" onclick="inspTab('price')">Price</button><button type="button" role="tab" data-t="where" onclick="inspTab('where')">Where</button><button type="button" role="tab" data-t="notes" onclick="inspTab('notes')">Notes</button></div>
+    <div class="i-pane" data-t="price">
     <!-- Card Info Details -->
     <div class="w-full panel p-4 text-xs space-y-2">
       <div class="flex justify-between border-b border-zinc-800 pb-1.5"><span class="text-zinc-400">Set:</span><b id="i-set"></b></div>
@@ -1887,19 +2069,36 @@ button { -webkit-tap-highlight-color: transparent; }
       <div class="flex justify-between"><span id="i-price-label" class="text-zinc-400">TCGplayer Market:</span><b id="i-price" class="text-emerald-400 text-sm"></b></div>
       <a id="i-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition mt-3">🔗 View on TCGplayer</a>
     </div>
+    <div id="i-hist" class="b6-chbox i-hist"></div>
+    <div id="i-print" class="i-print" hidden></div>
     <!-- Card detail: prices by condition, where else you have it, and quick actions -->
     <div id="i-extra" class="w-full flex flex-col gap-2.5">
       <div class="w-full panel p-3"><div class="text-[11px] text-zinc-400 mb-1.5">Price by condition <span class="text-zinc-500">(other conditions estimated from Near Mint)</span></div><div id="i-conds"></div></div>
+      <div id="i-paid-slot"></div>
+    </div>
+    </div>
+    <div class="i-pane" data-t="where" hidden>
+    <div class="w-full flex flex-col gap-2.5">
       <div class="w-full panel p-3 text-xs"><div class="text-[11px] text-zinc-400 mb-1.5">Where you have it</div><div id="i-where" class="dup-where"></div></div>
       <div id="i-acts" class="grid grid-cols-3 gap-2">
         <button type="button" id="i-move" onclick="inspMove()" class="btn !py-2 !text-[11px]">📦 Move</button>
         <button type="button" id="i-trade" onclick="inspTrade()" class="btn !py-2 !text-[11px]">⚖️ Add to trade</button>
         <button type="button" id="i-alert" onclick="inspAlert()" class="btn !py-2 !text-[11px]">🔔 Price alert</button>
       </div>
-      <div id="i-paid" class="i-paid"><label>💵 You paid $<input id="i-paid-in" type="number" inputmode="decimal" min="0" step="0.01" placeholder="add it"></label><span id="i-paid-pl"></span></div>
     </div>
+    </div>
+    <div class="i-pane" data-t="notes" hidden>
+      <div id="i-paid" class="i-paid"><label>💵 You paid $<input id="i-paid-in" type="number" inputmode="decimal" min="0" step="0.01" placeholder="add it"></label><span id="i-paid-pl"></span></div>
+      <label class="i-note"><span>📝 Note</span><textarea id="i-note" rows="3" maxlength="1000" placeholder="Where you got it, condition, who it's for…"></textarea></label>
+      <div id="i-grade" class="i-grade"><span>🏅 Graded</span>
+        <select id="i-gco" aria-label="Grading company"><option value="">Not graded</option><option>PSA</option><option>BGS</option><option>CGC</option><option>TAG</option><option>ACE</option><option>SGC</option></select>
+        <input id="i-gg" type="text" inputmode="decimal" maxlength="8" placeholder="Grade" aria-label="Grade">
+        <label>Value $<input id="i-gv" type="number" inputmode="decimal" min="0" step="0.01" placeholder="slab price"></label>
+        <small>A graded value counts instead of the raw price in your totals.</small></div>
+      <button type="button" id="i-watch" class="i-watch">👁 Watch price</button>
     <button id="i-tcg-btn" type="button" onclick="linkTcgSheet()" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 rounded-xl text-xs font-semibold border border-zinc-700">🔗 Link TCGplayer page <span class="text-zinc-500 font-normal">· wrong card or no price?</span></button>
     <button id="i-del-btn" onclick="delInspect()" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900 text-rose-300 rounded-xl text-xs font-semibold border border-rose-800/80">🗑️ Delete Card</button>
+    </div>
   </div>
 </div>
 
@@ -2368,13 +2567,16 @@ async function fillMissing(cards) {
   });
 }
 
+// A card's value in your totals: its graded value when you've given one, else today's market price
+const cardWorth = c => c && c.graded && +c.graded.v > 0 ? +c.graded.v : c && +c.price > 0 ? +c.price : 0;
 async function refreshPrices() {
   if (peerUser) return toast('Cannot refresh prices in read-only peer mode', 'error');
   const cards = getPagesArray().flatMap(p => p.cards).filter(c => c && c.source !== 'custom');
   if (!cards.length) return toast('No cards to refresh', 'error');
   toast(`Refreshing ${cards.length} price${cards.length > 1 ? 's' : ''}…`);
   let ok = 0;
-  await pool(cards, 4, async c => { const r = await lookupPrice(c); if (r) { c.price = r.price; if (r.url) c.url = r.url; ok++; } });
+  if (cards.some(c => c.printing)) await b6Load().catch(() => {});
+  await pool(cards, 4, async c => { const r = await lookupPrice(c); if (r) { const vp = c.printing && typeof b6VarPrice === 'function' ? await b6VarPrice(c).catch(() => null) : null; c.price = vp != null ? vp : r.price; if (r.url) c.url = r.url; ok++; } });
   saveActivePages(getPagesArray()); render(); toast(`Updated ${ok} of ${cards.length} prices`, ok ? 'info' : 'error');
   checkNeedAlerts();   // new prices may set off a price alert
 }
@@ -4595,7 +4797,7 @@ function render() {
   $('prev').disabled = S.cur === 0; $('next').disabled = S.cur === pages.length - 1;
   
   let total = 0, own = 0, need = 0;
-  pages.forEach(p => p.cards.forEach(c => { if (!c) return; if (c.status === 'needed') need++; else { own++; if (c.price) total += +c.price; } }));
+  pages.forEach(p => p.cards.forEach(c => { if (!c) return; if (c.status === 'needed') need++; else { own++; total += cardWorth(c); } }));
   const v = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   $('val').textContent = v; $('val-m').textContent = v; $('n-own').textContent = own; $('n-need').textContent = need;
   if (dragSt && dragSt.active) markSource();
@@ -4627,6 +4829,7 @@ function go(d) { const pages = getPagesArray(); const n = S.cur + d; if (n >= 0 
 // The Tools row (cover, exports, backups, clear) folds away; the phone remembers if you left it open
 /* --- Tab bar and More page --- */
 function closeAllPages() {
+  ['market-page', 'watch-page', 'sold-page', 'settings-page'].forEach(npClose);
   closeNeedPage(); closeTradePicker(); closeTradePage(); closeSealedPage(); closePricePage(); closeNewsPage(); closeGiftPicker(); closeGiftList(); closeMore(); closeHome(); closeIdeas(); closeSetsPage(); closeShopList(); closePaidPage(); closeSellPage(); closeQuickCompare(); closePackPage(); closeGradePage(); closeStoryPage(); closeMatchPage();
   if (typeof closePhotoPage === 'function' && $('photo-page') && !$('photo-page').hidden) closePhotoPage();
   if (typeof closeSlabPage === 'function' && $('slab-page') && !$('slab-page').hidden) closeSlabPage();
@@ -4679,7 +4882,7 @@ async function renderHome() {
   const body = $('hm-body'); if (!body || $('home-page').hidden) return;
   const pages = getPagesArray(), mine = !peerUser, owned = [], need = [];
   pages.forEach((p, pi) => (p.cards || []).forEach((c, si) => { if (!c) return; (c.status === 'needed' ? need : owned).push({ c, pi, si }); }));
-  const total = owned.reduce((a, x) => a + (+x.c.price > 0 ? +x.c.price : 0), 0);
+  const total = owned.reduce((a, x) => a + cardWorth(x.c), 0);
   const needCost = need.reduce((a, x) => a + (+x.c.price > 0 ? +x.c.price : 0), 0);
   const drops = need.filter(x => typeof needHit === 'function' && needHit(x.c)).length;
   const firstEmpty = (() => { for (let pi = S.cur, k = 0; k < pages.length; k++, pi = (pi + 1) % pages.length) { const i = (pages[pi].cards || []).findIndex(c => !c); if (i >= 0 && !pages[pi].locked) return [pi, i]; } return null; })();
@@ -4692,19 +4895,21 @@ async function renderHome() {
     <div class="hm-blk" data-hm="hero"><section class="hm-hero">
       <p class="hm-eyebrow">${esc(name)}</p>
       <div class="hm-total"><span id="hm-val">${hmMoney(total)}</span>${hmSparkSlot()}</div>
-      <div id="hm-chg" class="hm-chg"><span class="hm-wait">Working out how it moved…</span></div>
+      <div id="hm-chg" class="hm-chg"><span class="sk sk-chip"></span><span class="sk sk-chip"></span><span class="sk sk-chip"></span></div>
       <div class="hm-stats"><span><b>${owned.length}</b> owned</span><span><b>${need.length}</b> need</span><span><b>${pages.length}</b> page${pages.length === 1 ? '' : 's'}</span>${(() => { const pd = owned.filter(x => +x.c.paid > 0); if (!pd.length) return ''; const g = pd.reduce((a, x) => a + (+x.c.price || 0) - +x.c.paid, 0); return `<span class="hm-pl ${g >= 0 ? 'up' : 'down'}" onclick="openPaidPage()"><b>${hmMoney(g, true)}</b> vs paid</span>`; })()}</div>
     </section></div>
     <div class="hm-blk" data-hm="acts"><section class="hm-acts">
       ${HM_ACTS.filter(a => hmPrefs().acts.includes(a[0])).sort((a, b) => hmPrefs().acts.indexOf(a[0]) - hmPrefs().acts.indexOf(b[0])).map(([k, on, icon, label, own]) => act(k, k === 'add' ? (firstEmpty ? `hmAdd(${firstEmpty[0]},${firstEmpty[1]})` : 'addPage()') : on, icon, label, own && !mine)).join('')}
     </section></div>
     <div class="hm-blk" data-hm="story"><button type="button" class="hm-story" onclick="openStoryPage()"${mine ? '' : ' hidden'}><span>📅</span><span><b>Your ${esc(new Date().toLocaleDateString([], { month: 'long' }))} story</b><small>What you added, what rose, your best pull: a picture to share</small></span><i>›</i></button></div>
-    <div class="hm-blk" data-hm="sets"><section class="hm-sec" id="hm-sets" hidden></section></div>
-    <div class="hm-blk" data-hm="rec"><section class="hm-sec" id="hm-rec" hidden></section></div>
+    <div class="hm-blk" data-hm="chart"><section class="hm-sec" id="hm-chart"${owned.length ? '' : ' hidden'}><div class="hm-h"><h3>📈 Value over time</h3></div><div class="sk sk-ch"></div></section></div>
+    <div class="hm-blk" data-hm="watch"><section class="hm-sec" id="hm-watch" hidden></section></div>
+    <div class="hm-blk" data-hm="sets"><section class="hm-sec" id="hm-sets"${mine && owned.length ? '' : ' hidden'}><div class="hm-h"><h3>📚 Closest to complete</h3></div><div class="sk sk-row"></div><div class="sk sk-row"></div></section></div>
+    <div class="hm-blk" data-hm="rec"><section class="hm-sec" id="hm-rec"${owned.length || need.length ? '' : ' hidden'}><div class="hm-h"><h3>✨ For you</h3></div><div class="hm-row">${'<div class="sk sk-card"></div>'.repeat(4)}</div></section></div>
     <div class="hm-blk" data-hm="ideas"><section class="hm-sec" id="hm-ideas"${mine ? '' : ' hidden'}><div class="hm-h"><h3>🧩 Page ideas</h3><button type="button" class="hm-link" onclick="openIdeas()">See all ›</button></div>
       <button type="button" class="hm-idt" onclick="openIdeas()"><span class="hm-idg">${top.slice(0, 4).map(x => `<img src="${esc(x.c.image || '')}" alt="" loading="lazy">`).join('')}</span><span><b>Make theme pages from cards you own</b><small>Same Pokémon, art themes like ocean or night sky, one set, or a showcase of your best</small></span></button></section>
 </div>
-    <div class="hm-blk" data-hm="movers"><section class="hm-sec" id="hm-movers" hidden></section></div>
+    <div class="hm-blk" data-hm="movers"><section class="hm-sec" id="hm-movers"${owned.length ? '' : ' hidden'}><div class="hm-h"><h3>Biggest movers</h3></div><div class="hm-mvs"><div class="sk sk-row"></div><div class="sk sk-row"></div></div></section></div>
     <div class="hm-blk" data-hm="top">${top.length ? `<section class="hm-sec"><div class="hm-h"><h3>Most valuable</h3><span>${fmt(top.slice(0, 10).reduce((a, x) => a + +x.c.price, 0))} in your top ${top.length}</span></div>
       <div class="hm-row">${top.map((x, k) => card(x, `<i>${fmt(x.c.price)}</i><em class="hm-rank">${k + 1}</em>`)).join('')}</div></section>` : ''}</div>
     <div class="hm-blk" data-hm="need"><section class="hm-sec"><div class="hm-h"><h3>Need list</h3><button type="button" class="hm-link" onclick="tabGo('need')">Open ›</button></div>
@@ -4721,8 +4926,10 @@ async function renderHome() {
   const on = k => !hmPrefs().hide.includes(k);
   hmMoves(owned, total);
   if (on('rec')) hmRecs(owned, need);
-  if (on('sets')) hmSets();
+  if (on('sets')) hmSets().then(() => { const x = $('hm-sets'); if (x && x.querySelector('.sk')) x.hidden = true; }).catch(() => {});
   if (on('news')) hmNews();
+  if (on('chart') && owned.length) b6Load().then(() => hmValueChart(owned)).catch(() => { const x = $('hm-chart'); if (x) x.hidden = true; });
+  if (on('watch') && mine) b6Load().then(() => hmWatch()).catch(() => {});
 }
 /* ===== Themes =====
    Five colour sets for the whole app; the choice is kept on this phone (applied before the page paints, so no flash) and with your
@@ -4761,14 +4968,15 @@ function openThemes() {
 /* ===== Customize Home =====
    Which sections show, in what order, and which shortcuts: kept with your collection (collections/<you>/prefs/home), so it's the
    same on every phone, with a copy on this phone for a quick start. New sections added later show up at the end, switched on. */
-const HM_SECTIONS = [['hero', '💰', 'Value & how it moved'], ['acts', '⚡', 'Shortcuts'], ['story', '📅', 'Monthly story'], ['sets', '📚', 'Closest to complete'],
+const HM_SECTIONS = [['hero', '💰', 'Value & how it moved'], ['chart', '📈', 'Value over time'], ['acts', '⚡', 'Shortcuts'], ['watch', '👁', 'Watchlist'], ['story', '📅', 'Monthly story'], ['sets', '📚', 'Closest to complete'],
   ['rec', '✨', 'For you'], ['ideas', '🧩', 'Page ideas'], ['movers', '📈', 'Biggest movers'], ['top', '💎', 'Most valuable'], ['need', '📋', 'Need list'], ['pages', '📄', 'Pages'], ['news', '📰', 'Coming up']];
 const HM_ACTS = [['add', '', '＋', 'Add a card', 1], ['coll', "tabGo('coll')", '📦', 'Collection', 1], ['photo', 'openPhotoPage()', '📷', 'Photo page', 1], ['prices', "tabGo('prices')", '🏷️', 'Price check'],
   ['trade', 'openTradePage()', '⚖️', 'Trade'], ['share', 'openShareSheet()', '🔗', 'Share', 1], ['sets', 'openSetsPage()', '📚', 'Sets'], ['match', 'openMatchPage()', '🤝', 'Trade match', 1],
   ['grade', 'openGradePage()', '🏅', 'Grade it?', 1], ['need', "tabGo('need')", '📋', 'Need list'], ['shop', 'openShopList()', '🛍️', 'Shop list', 1], ['ideas', 'openIdeas()', '🧩', 'Page ideas', 1],
   ['story', 'openStoryPage()', '📅', 'Story', 1], ['qc', 'openQuickCompare()', '🔍', 'Quick compare'], ['packs', 'openPackPage()', '🎴', 'Pack log', 1],
-  ['paid', 'openPaidPage()', '💵', 'What I paid', 1], ['sell', 'openSellPage()', '💸', 'Sell', 1], ['dups', 'openDuplicates()', '🔁', 'Duplicates', 1], ['news', 'openNewsPage()', '📰', 'News'], ['gifts', 'openGiftList()', '💝', 'Gifts'], ['sealed', 'openSealedPage()', '🎁', 'Sealed']];
-const HM_DEF = { order: HM_SECTIONS.map(x => x[0]), hide: [], acts: ['add', 'coll', 'photo', 'prices', 'trade', 'share', 'sets', 'match', 'grade'] };
+  ['paid', 'openPaidPage()', '💵', 'What I paid', 1], ['sell', 'openSellPage()', '💸', 'Sell', 1], ['dups', 'openDuplicates()', '🔁', 'Duplicates', 1], ['news', 'openNewsPage()', '📰', 'News'], ['gifts', 'openGiftList()', '💝', 'Gifts'], ['sealed', 'openSealedPage()', '🎁', 'Sealed'],
+  ['market', 'openMarket()', '📈', 'Market'], ['watch', 'openWatch()', '👁', 'Watchlist', 1], ['sold', 'openSold()', '✓', 'Sold', 1], ['lot', 'openQuickCompare()', '🧮', 'Lot value'], ['settings', 'openSettings()', '⚙️', 'Settings']];
+const HM_DEF = { order: HM_SECTIONS.map(x => x[0]), hide: [], acts: ['add', 'coll', 'photo', 'prices', 'market', 'trade', 'share', 'sets', 'match'] };
 const HMP = { v: null, ref: null, owner: '' };
 const hmPrefKey = () => 'cardBinder.home.' + ownerOf(currentUser);
 function hmPrefs() {
@@ -4777,7 +4985,7 @@ function hmPrefs() {
 }
 function hmFix(v) {
   const keys = HM_SECTIONS.map(x => x[0]), o = (v && Array.isArray(v.order) ? v.order : []).filter(k => keys.includes(k));
-  keys.forEach(k => { if (!o.includes(k)) o.push(k); });
+  keys.forEach(k => { if (o.includes(k)) return; const after = { chart: 'hero', watch: 'acts' }[k], i = after ? o.indexOf(after) : -1; if (i >= 0) o.splice(i + 1, 0, k); else o.push(k); });
   return { order: o, hide: (v && Array.isArray(v.hide) ? v.hide : []).filter(k => keys.includes(k)), acts: (v && Array.isArray(v.acts) ? v.acts : HM_DEF.acts).filter(k => HM_ACTS.some(a => a[0] === k)) };
 }
 function hmWatchPrefs() {
@@ -5147,6 +5355,27 @@ function idMake(d) {
   S.cur = pages.length - 1; go.dir = 1; closeSheet(); closeIdeas(); ID.ideas = null; render(); paintTabs();
   toast(`Made "${page.title}" · page ${pages.length}. Changed your mind? Page ideas has Undo.`);
 }
+/* ===== Rarely used tools load on first use (their code sits in the text/plain block "b6-src" at the end) ===== */
+let b6P = null;
+function b6Load() {
+  if (!b6P) b6P = new Promise((res, rej) => { try { const el = $('b6-src'), s = document.createElement('script'); s.textContent = el.textContent; document.body.appendChild(s); el.remove(); res(); } catch (e) { b6P = null; rej(e); } });
+  return b6P;
+}
+['openMarket', 'openWatch', 'openSold', 'exportCSV', 'ebayCSV', 'b6MarkSold', 'b6Product', 'b6Master', 'mkSet', 'mkIndex', 'b6LotAdd', 'lotPaint', 'stPaint'].forEach(n => { window[n] = (...a) => b6Load().then(() => window[n](...a)); });
+(window.requestIdleCallback || (f => setTimeout(f, 1)))(() => setTimeout(() => b6Load().catch(() => {}), 5000));
+const closeMarket = () => npClose('market-page'), closeWatch = () => npClose('watch-page'), closeSold = () => npClose('sold-page'), closeSettings = () => npClose('settings-page');
+function openSettings() { npOpen('settings-page'); stPaint(); }
+// Prices on pockets: show, hide on the small 4×3 pockets, or hide (this phone)
+const pxMode = () => { try { return localStorage.getItem('cardBinder.px') || 'on'; } catch (e) { return 'on'; } };
+function applyPx() { const v = pxMode(); document.body.classList.toggle('px-off', v === 'off'); document.body.classList.toggle('px-big', v === 'big'); }
+function setPxMode(v) { try { localStorage.setItem('cardBinder.px', v); } catch (e) {} applyPx(); stPaint(); toast(v === 'on' ? 'Prices show on every pocket' : v === 'off' ? 'Pocket prices hidden' : 'Pocket prices hidden on 4×3 pages'); }
+applyPx();
+// More: find a tool by name
+function moreFind(q) {
+  q = String(q || '').trim().toLowerCase(); let any = false;
+  document.querySelectorAll('#tools-row .mg').forEach(sec => { let n = 0; sec.querySelectorAll('[data-q]').forEach(b => { const hit = !q || b.dataset.q.includes(q) || b.textContent.toLowerCase().includes(q); b.hidden = !hit; if (hit) n++; }); sec.hidden = !n; if (n) any = true; });
+  $('more-none').hidden = any;
+}
 /* ===== Shared for the four tools ===== */
 const npOpen = id => { closeHome(); $(id).hidden = false; $(id).scrollTop = 0; paintTabs(); };
 const npClose = id => { const p = $(id); if (p) p.hidden = true; };
@@ -5277,7 +5506,7 @@ function pdPaint() {
    Tick the cards you want to sell, choose your asking price as a % of market (rounded the way you like), and see each card's
    eBay sold listings and TCGplayer page. "Copy list" gives text ready to paste into a post or a message. */
 const SE = { pick: new Set(), pct: 90, round: 1, q: '' };
-function openSellPage() { npOpen('sell-page'); sePaint(); }
+function openSellPage() { npOpen('sell-page'); sePaint(); if (!peerUser) b6Load().then(() => { soldWatch(); soldPaint(); }).catch(() => {}); }
 function closeSellPage() { npClose('sell-page'); }
 const seKey = x => x.p + ':' + x.s;
 function seAsk(price) { const v = (+price || 0) * SE.pct / 100, r = SE.round; return r ? Math.max(r, Math.round(v / r) * r) : Math.round(v * 100) / 100; }
@@ -5295,6 +5524,7 @@ function sePaint() {
       <div class="seg"><button class="${SE.round === 0 ? 'on' : ''}" data-r="0">Exact</button><button class="${SE.round === 0.5 ? 'on' : ''}" data-r="0.5">Nearest 50¢</button><button class="${SE.round === 1 ? 'on' : ''}" data-r="1">Whole $</button><button class="${SE.round === 5 ? 'on' : ''}" data-r="5">Nearest $5</button></div>
     </div>
     <div class="pd-sum"><span><small>${picked.length} picked</small><b>${fmt(ask)}</b></span><span><small>Market</small><b>${fmt(mk)}</b></span>${paidOnes.length ? `<span class="${prof >= 0 ? 'up' : 'down'}"><small>Profit vs paid</small><b>${prof >= 0 ? '+' : '−'}${fmt(Math.abs(prof))}</b><i>${paidOnes.length} with paid</i></span>` : ''}</div>
+    ${picked.length ? `<div class="lb-row se-more"><button type="button" class="lb-btn" onclick="b6MarkSold()">✓ Mark sold</button><button type="button" class="lb-btn" onclick="ebayCSV()">⬇️ eBay drafts</button></div>` : ''}
     ${picked.length ? `<div class="lb-row"><button type="button" class="lb-btn primary" onclick="seCopy()">📋 Copy list</button>${navigator.share ? '<button type="button" class="lb-btn" onclick="seCopy(true)">📤 Share</button>' : ''}<button type="button" class="lb-btn quiet" onclick="SE.pick.clear();sePaint()">Clear</button></div>` : ''}
     <input type="search" class="se-q" id="se-q" placeholder="Find a card in this binder" value="${esc(SE.q)}">
     <div class="se-list">${shown.slice(0, 150).map(x => { const on = SE.pick.has(seKey(x)), a = seAsk(x.c.price);
@@ -5328,7 +5558,7 @@ function slSetBudget(v) { try { if (v > 0) localStorage.setItem(slBudgetKey(), S
    Then: today's market price, whether you own it (this binder and your collection) or have it on your Need list, what the shop
    in Prices asks for it, and a box for the price on the tag to see how it compares. "Scan next" carries on with the camera. */
 const QC = { stream: null, raf: 0, last: 0, prev: null, sharpMax: 0, steady: 0, busy: false, embs: [], hits: null, rect: null, tries: 0, torch: false, paused: false };
-function openQuickCompare() { npOpen('qc-page'); $('qc-res').innerHTML = ''; qcStart(); }
+function openQuickCompare() { npOpen('qc-page'); $('qc-res').innerHTML = ''; qcStart(); b6Load().then(lotPaint).catch(() => {}); }
 function closeQuickCompare() { qcStop(); npClose('qc-page'); }
 async function qcStart() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('qc-t').textContent = 'This browser can\'t use the camera here.'; return; }
@@ -5419,11 +5649,12 @@ async function qcShow(k = 0) {
         ${sh && sh.best && sh.exact ? `<em class="shop">${esc(shopName())}: ${esc(shCond(sh.best[0]))} ${fmt(sh.best[2])}</em>` : ''}</div>
       <label class="qc-tag">Price on the tag $<input type="number" inputmode="decimal" min="0" step="0.01" id="qc-ask" placeholder="0.00"></label><p id="qc-verdict" class="qc-v"></p>
     </div></div>
-    <div class="lb-row"><button type="button" class="lb-btn primary" onclick="qcNext()">📷 Scan next</button>${o.need || peerUser ? '' : `<button type="button" class="lb-btn" id="qc-need">＋ Need</button>`}</div>
+    <div class="lb-row"><button type="button" class="lb-btn primary" onclick="qcNext()">📷 Scan next</button><button type="button" class="lb-btn" id="qc-lotadd">＋ Lot</button>${o.need || peerUser ? '' : `<button type="button" class="lb-btn" id="qc-need">＋ Need</button>`}</div>
     ${alts.length ? `<p class="tm-h" style="margin-top:.8rem">Not this one?</p><div class="qc-alts">${alts.map(a => `<button type="button" data-i="${hits.indexOf(a)}"><img src="${esc(a.card.thumb || a.card.image || '')}" alt=""><span>${esc(a.card.name)}</span><small>${esc(a.card.number || '')}</small></button>`).join('')}</div>` : ''}`;
   $('qc-res').querySelectorAll('.qc-alts button').forEach(b => b.onclick = () => qcShow(+b.dataset.i));
   const ask = $('qc-ask'); ask.oninput = () => { const a = +ask.value, m = +c.price; const vv = $('qc-verdict'); if (!(a > 0) || !(m > 0)) { vv.textContent = ''; return; } const pct = a / m * 100;
     vv.className = 'qc-v ' + (pct <= 85 ? 'up' : pct <= 105 ? 'ok' : 'down'); vv.textContent = `${pct.toFixed(0)}% of market · ${pct <= 85 ? '🔥 Good deal' : pct <= 105 ? '👍 Fair price' : '✋ Over market'} (${a >= m ? '+' : '−'}${fmt(Math.abs(a - m))})`; };
+  $('qc-lotadd').onclick = () => { b6LotAdd(c); $('qc-lotadd').disabled = true; $('qc-lotadd').textContent = '✓ In the lot'; };
   if ($('qc-need')) $('qc-need').onclick = () => { const at = addNeedCard({ ...c, status: 'needed' }); toast(`${c.name} is on your Need list · page ${at[0] + 1}`); $('qc-need').remove(); };
   $('qc-res').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -5457,7 +5688,8 @@ async function pkPaint() {
     ${Object.keys(bySet).length > 1 ? `<h3 class="hc-h" style="margin-top:1rem">By set</h3><div class="pd-list">${Object.entries(bySet).sort((a, b) => b[1].cost - a[1].cost).map(([k, x]) => `<div class="pd-row"><span class="pd-t"><b>${esc(k)}</b><small>${x.n} pack${x.n === 1 ? '' : 's'} · spent ${fmt(x.cost)} · ${fmt(x.cost / Math.max(1, x.n))} a pack</small></span><span class="pd-g ${x.v >= x.cost ? 'up' : 'down'}">${fmt(x.v)}<i>${x.cost ? (x.v / x.cost * 100).toFixed(0) + '% back' : ''}</i></span></div>`).join('')}</div>` : ''}
     <h3 class="hc-h" style="margin-top:1rem">Openings <small>${ents.length} logged · ${packs} pack${packs === 1 ? '' : 's'}</small></h3>
     ${ents.length ? `<div class="pd-list">${ents.map((o, i) => `<button type="button" class="pd-row" onclick="pkOpen('${o.id}')"><span class="pk-ic">🎴</span><span class="pd-t"><b>${esc(o.set)}</b><small>${esc(o.kind)}${+o.packs > 1 ? ` · ${o.packs} packs` : ''} · ${esc(o.date || '')} · ${Object.values(o.pulls || {}).reduce((a, n) => a + n, 0)} pulls noted</small></span>
-      <span class="pd-g ${vals[i].v >= (+o.cost || 0) ? 'up' : 'down'}">${fmt(vals[i].v)}<i>cost ${fmt(o.cost)}</i></span></button>`).join('')}</div>` : '<div class="id-wait">Nothing logged yet. Tap "Log an opening" next time you rip some packs.</div>'}`;
+      <span class="pd-g ${vals[i].v >= (+o.cost || 0) ? 'up' : 'down'}">${fmt(vals[i].v)}<i>cost ${fmt(o.cost)}</i></span></button>`).join('')}</div><div id="pk-rates"></div>` : '<div class="id-wait">Nothing logged yet. Tap "Log an opening" next time you rip some packs.</div>'}`;
+  if (ents.length) b6Load().then(() => b6PullRates(ents)).catch(() => {});
 }
 async function pkNew() {
   const lists = pkLists(), sets = [];
@@ -5563,7 +5795,7 @@ async function hmSets() {
   const sec = $('hm-sets'); if (!sec) return;
   if (!SCP.sets) SCP.sets = await scCompute().catch(() => []);
   if ($('home-page').hidden) return;
-  const top = (SCP.sets || []).filter(x => x.pct < 1).slice(0, 3); if (!top.length) return;
+  const top = (SCP.sets || []).filter(x => x.pct < 1).slice(0, 3); if (!top.length) { sec.hidden = true; return; }
   sec.hidden = false;
   sec.innerHTML = `<div class="hm-h"><h3>📚 Closest to complete</h3><button type="button" class="hm-link" onclick="openSetsPage()">All sets ›</button></div>
     ${top.map(x => `<button type="button" class="sc-row sm" onclick="openSetsPage(); scOpen(${SCP.sets.indexOf(x)})"><span class="sc-t"><b>${esc(x.name)}</b><small>${x.total - x.haveMain} to go · ${fmt(x.cost)}</small></span><span class="sc-n"><b>${Math.round(x.pct * 100)}%</b></span><i class="sc-bar" style="--f:${(x.pct * 100).toFixed(1)}%"></i></button>`).join('')}`;
@@ -5577,7 +5809,7 @@ function scOpen(k) {
     <div class="sc-miss">${miss.map((m, i) => `<div class="sc-m"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span><b>${esc(m.e[1])}</b><small>${esc(m.e[2])}${m.e[4] ? ' · ' + esc(m.e[4]) : ''}${m.main ? '' : ' · secret'}</small></span>
       <i>${m.e[0] != null ? fmt(m.e[0]) : '—'}</i>${peerUser ? '' : m.onNeed ? '<em>On Need</em>' : `<button type="button" data-i="${i}">＋ Need</button>`}</div>`).join('')}</div>
     ${x.missing.length > 80 ? `<p class="sub">…and ${x.missing.length - 80} more</p>` : ''}
-    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
+    <div class="lb-row"><button type="button" class="lb-btn" onclick="b6Master(${k})">🏆 Master set</button>${x.list === 'pokemon' ? `<button type="button" class="lb-btn" onclick="closeSheet(); openMarket(); setTimeout(() => mkSet(${x.gid}), 400)">🎲 Pack EV</button>` : ''}<button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
   const mk = m => { const c = cardFromTcg(m.pid, game, L); if (c && x.list === 'pokemon-jp') c.lang = 'ja'; return c; };
   $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
   $('lb-sheet').querySelectorAll('.sc-m button[data-i]').forEach(b => b.onclick = () => { const m = miss[+b.dataset.i], c = mk(m); if (!c) return; addNeedCard(c); m.onNeed = true; b.outerHTML = '<em>On Need</em>'; toast(`${c.name} is on your Need list`); });
@@ -7229,7 +7461,13 @@ function openInspect(p, s) {
   $('i-tcg-btn').classList.toggle('hidden', !!peerUser || c.source === 'custom');
   paintCardBack(c);
   paintInspectExtra(c, p, s);
+  if (!openInspect.keepTab) inspTab('price'); openInspect.keepTab = false;
+  b6Load().then(() => b6Detail(c, p, s)).catch(() => {});
   $('flip').classList.remove('ry180');$('i-modal').classList.remove('hidden');
+}
+function inspTab(t) {
+  document.querySelectorAll('#i-modal .i-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
+  document.querySelectorAll('#i-modal .i-pane').forEach(el => { el.hidden = el.dataset.t !== t; });
 }
 /* Card detail extras: condition prices, every place you have this card, and quick actions */
 function paintInspectExtra(c, p, s) {
@@ -10444,6 +10682,486 @@ window.addEventListener('DOMContentLoaded', async () => {
     else offlineTimer = setTimeout(() => { if (!bannerKind) dbProblem('📴 No signal. Keep using your binder: changes are kept on this phone and sync when you\'re back online.', 'offline'); }, 6000);
   });
 });
+</script>
+<script type="text/plain" id="b6-src">
+/* ===== Batch 6 tools (this block is loaded the first time one of them is used, so the app starts faster) =====
+   Price history (hist/<list>/<set>.json, built daily from TCGCSV's archive), market page, watchlist, printings and master
+   sets, lot value, exports, sold history, Pack EV and pull rates. */
+const B6 = { hist: {}, histP: {}, idx: null, idxP: null, vars: {}, varP: {}, ch: {}, mk: { list: 'pokemon', win: 7, min: 5, era: '' } };
+const B6_RAW = 'https://raw.githubusercontent.com/BilboSagggins/Card-Binder/';
+const b6Today = () => new Date().toISOString().slice(0, 10);
+async function b6Get(urls, ms = 25000) { for (const u of urls) { try { const d = await fetchJSON(u, ms); if (d) return d; } catch (e) {} } return null; }
+const b6Date = (d, long) => { const t = new Date(String(d).slice(0, 10) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString([], long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', year: '2-digit' }); };
+const b6Pct = (a, b) => b > 0 ? (a - b) / b * 100 : 0;
+const b6Sign = v => (v >= 0 ? '+' : '−');
+
+/* --- data --- */
+function histSet(list, gid) {
+  const k = list + '|' + gid; if (B6.hist[k]) return Promise.resolve(B6.hist[k]);
+  if (!B6.histP[k]) B6.histP[k] = b6Get([`${B6_RAW}main/hist/${list}/${gid}.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/${list}/${gid}.json?d=${b6Today()}`])
+    .then(h => { B6.histP[k] = null; if (h && h.p) { h.dates = (h.w || []).concat(h.d || []); return (B6.hist[k] = h); } return null; });
+  return B6.histP[k];
+}
+function histIndex() {
+  if (B6.idx) return Promise.resolve(B6.idx);
+  if (!B6.idxP) B6.idxP = b6Get([`${B6_RAW}main/hist/index.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/index.json?d=${b6Today()}`], 30000).then(d => { B6.idxP = null; return (B6.idx = d); });
+  return B6.idxP;
+}
+function loadVars(list) {
+  if (!list) return Promise.resolve(null);
+  if (B6.vars[list]) return Promise.resolve(B6.vars[list]);
+  if (!B6.varP[list]) B6.varP[list] = b6Get([`${B6_RAW}main/prices/${list}-var.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/var-${list}.json?d=${b6Today()}`]).then(d => { B6.varP[list] = null; return (B6.vars[list] = d || { p: {} }); });
+  return B6.varP[list];
+}
+// Which set a product is in (cards first, then sealed)
+async function b6Gid(list, pid) {
+  const L = await loadTcgList(list).catch(() => null); if (L && L.p && L.p[pid]) return L.p[pid][3];
+  const S2 = await loadTcgList(list + '-sealed').catch(() => null); if (S2 && S2.p && S2.p[pid]) return S2.p[pid][2];
+  return null;
+}
+async function histOf(list, pid) {
+  const gid = await b6Gid(list, pid); if (gid == null) return null;
+  const h = await histSet(list, gid), v = h && h.p[pid]; if (!v) return null;
+  return { dates: h.dates, vals: v[0].concat(v[1]) };
+}
+async function b6Entry(list, pid) {   // { name, set, num, rarity, price, sealed }
+  const L = await loadTcgList(list).catch(() => null), e = L && L.p && L.p[pid];
+  if (e) return { name: e[1], set: (L.groups && L.groups[e[3]]) || '', num: e[2], rarity: e[4], price: e[0], gid: e[3], e, L };
+  const S2 = await loadTcgList(list + '-sealed').catch(() => null), s = S2 && S2.p && S2.p[pid];
+  if (s) return { name: s[1], set: (S2.groups && S2.groups[s[2]]) || '', num: '', rarity: s[3], price: s[0], gid: s[2], sealed: true, e: s, L: S2 };
+  return null;
+}
+const B6_PRINT = { N: 'Normal', H: 'Holo', R: 'Reverse holo', '1H': '1st Ed. holo', '1N': '1st Edition', UH: 'Unlimited holo', U: 'Unlimited', F: 'Foil' };
+const B6_PREF = ['H', 'N', 'F', 'R', '1H', '1N', 'UH', 'U'];
+const b6DefPrint = pv => B6_PREF.find(k => pv[k] != null) || Object.keys(pv)[0];
+async function b6VarPrice(c) {   // today's price of the printing set on a card, or null
+  if (!c || !c.printing) return null;
+  const V = await loadVars(cardList(c)), pv = V && V.p && V.p[String(hmPid(c) || '')];
+  return pv && pv[c.printing] != null ? pv[c.printing] : null;
+}
+
+/* --- charts --- */
+function b6Chart(id, dates, vals, o = {}) {
+  const f = o.fmt || fmt, pts = [];
+  dates.forEach((d, i) => { const v = vals[i]; if (v != null && isFinite(v)) pts.push([Date.parse(d + 'T12:00:00'), +v, d]); });
+  if (pts.length < 2) return `<div class="ch-none">${o.empty || 'No price history for this one yet. It builds up a day at a time.'}</div>`;
+  const W = 320, H = o.h || 120, t0 = pts[0][0], t1 = pts.at(-1)[0], vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), r = hi - lo || hi || 1;
+  const xy = pts.map(p => [(p[0] - t0) / ((t1 - t0) || 1) * W, H - 6 - (p[1] - lo) / r * (H - 14)]);
+  const d = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  B6.ch[id] = { pts, xy, f, W, H };
+  return `<div class="ch ${pts.at(-1)[1] >= pts[0][1] ? 'up' : 'down'}" id="${id}"><div class="ch-tip"><b></b><small></small></div>
+    <div class="ch-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ch-svg" aria-label="Price chart"><defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${id}-g)"/><path d="${d}" class="ch-l" vector-effect="non-scaling-stroke"/><line class="ch-x" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/></svg><i class="ch-dot"></i></div>
+    <div class="ch-ax"><span>${b6Date(pts[0][2])}</span><span>High ${f(hi)} · Low ${f(lo)}</span><span>${b6Date(pts.at(-1)[2])}</span></div></div>`;
+}
+function b6Wire(id) {
+  const el = $(id), c = B6.ch[id]; if (!el || !c) return;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.ch-tip'), dot = el.querySelector('.ch-dot'), ln = el.querySelector('.ch-x');
+  const show = i => { const p = c.pts[i], q = c.xy[i]; tip.querySelector('b').textContent = c.f(p[1]); tip.querySelector('small').textContent = b6Date(p[2], true);
+    dot.style.left = q[0] / c.W * 100 + '%'; dot.style.top = q[1] / c.H * 100 + '%'; ln.setAttribute('x1', q[0]); ln.setAttribute('x2', q[0]); };
+  const at = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * c.W; let b = 0; c.xy.forEach((q, i) => { if (Math.abs(q[0] - x) < Math.abs(c.xy[b][0] - x)) b = i; }); return b; };
+  svg.onpointerdown = svg.onpointermove = e => { el.classList.add('scrub'); show(at(e)); };
+  svg.onpointerleave = svg.onpointerup = svg.onpointercancel = () => { el.classList.remove('scrub'); show(c.pts.length - 1); };
+  show(c.pts.length - 1);
+}
+const B6_RANGES = [['1M', 31], ['3M', 92], ['6M', 183], ['1Y', 366], ['All', 1e5]];
+function b6RangeBox(box, dates, vals, o = {}) {
+  let rg = o.range || '3M'; const f = o.fmt || fmt;
+  const paint = () => {
+    const days = B6_RANGES.find(r => r[0] === rg)[1], cut = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+    const ds = [], vs = []; dates.forEach((d, i) => { if (d >= cut) { ds.push(d); vs.push(vals[i]); } });
+    const ok = vs.filter(v => v != null), a = ok[0], b = ok.at(-1), ch = ok.length > 1 ? b - a : 0;
+    const id = 'ch' + Math.random().toString(36).slice(2, 9);
+    box.innerHTML = `<div class="ch-top">${ok.length > 1 ? `<span class="ch-chg ${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'} ${f(Math.abs(ch))} <i>${a ? b6Sign(ch) + Math.abs(ch / a * 100).toFixed(1) + '%' : ''}</i><small>${rg === 'All' ? 'since ' + b6Date(ds[vs.findIndex(v => v != null)]) : 'in ' + rg}</small></span>` : '<span></span>'}
+      <div class="seg ch-seg">${B6_RANGES.map(([k]) => `<button type="button" class="${k === rg ? 'on' : ''}" data-r="${k}">${k}</button>`).join('')}</div></div>${b6Chart(id, ds, vs, o)}
+      ${o.note === false ? '' : '<p class="ch-note">Daily for the last 5 weeks, weekly before that · TCGplayer market price</p>'}`;
+    box.querySelectorAll('[data-r]').forEach(x => x.onclick = () => { rg = x.dataset.r; paint(); });
+    b6Wire(id);
+  };
+  paint();
+}
+function b6Spark(vals, w = 90, h = 28) {
+  const v = vals.filter(x => x != null); if (v.length < 2) return '';
+  const lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+  const d = v.map((x, i) => (i ? 'L' : 'M') + (i * w / (v.length - 1)).toFixed(1) + ' ' + (h - 3 - (x - lo) / r * (h - 6)).toFixed(1)).join('');
+  return `<svg class="b6-sp ${v.at(-1) >= v[0] ? 'up' : 'down'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+/* --- card detail: history chart, printings, notes, graded value, watch --- */
+async function b6Detail(c, p, s) {
+  const box = $('i-hist'); if (!box) return; const open = { ...insp };
+  const list = cardList(c), pid = String(hmPid(c) || '');
+  b6Notes(c, p, s, list, pid);
+  const pr = $('i-print'); pr.hidden = true;
+  if (!list || !pid || c.source === 'custom') { box.innerHTML = '<div class="ch-none">No price history for this card.</div>'; return; }
+  box.innerHTML = '<div class="sk sk-ch"></div>';
+  const [h, V] = await Promise.all([histOf(list, pid).catch(() => null), loadVars(list).catch(() => null)]);
+  if (insp.p !== open.p || insp.s !== open.s || $('i-modal').classList.contains('hidden')) return;
+  if (h) b6RangeBox(box, h.dates, h.vals); else box.innerHTML = '<div class="ch-none">No price history for this card yet. It builds up a day at a time.</div>';
+  const pv = V && V.p && V.p[pid];
+  if (pv && Object.keys(pv).length > 1) {
+    const cur = c.printing || b6DefPrint(pv);
+    pr.hidden = false;
+    pr.innerHTML = `<div class="ip-h">Printing <small>${peerUser ? '' : 'Tap the one you have; its price is used'}</small></div><div class="ip-chips">${Object.entries(pv).map(([k, v]) => `<button type="button" class="${k === cur ? 'on' : ''}" data-k="${esc(k)}"${peerUser ? ' disabled' : ''}><b>${esc(B6_PRINT[k] || k)}</b><small>${fmt(v)}</small></button>`).join('')}</div>`;
+    if (!peerUser) pr.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const pages = getPagesArray(), cc = pages[p] && pages[p].cards[s]; if (!cc) return;
+      cc.printing = b.dataset.k; cc.price = pv[b.dataset.k]; saveActivePages(pages); render(); toast(`${B6_PRINT[b.dataset.k] || b.dataset.k} · ${fmt(cc.price)}`); openInspect(p, s);
+    });
+  }
+}
+function b6Notes(c, p, s, list, pid) {
+  const ro = !!peerUser, cardAt = () => { const pages = getPagesArray(); return [pages, pages[p] && pages[p].cards[s]]; };
+  const n = $('i-note'); n.value = c.note || ''; n.readOnly = ro;
+  n.onchange = () => { const [pages, cc] = cardAt(); if (!cc) return; const v = n.value.trim().slice(0, 1000); if (v) cc.note = v; else delete cc.note; saveActivePages(pages); toast(v ? 'Note saved' : 'Note removed'); };
+  const g = c.graded || {}, gb = $('i-grade'); gb.hidden = c.status === 'needed' || c.source === 'custom';
+  $('i-gco').value = g.co || ''; $('i-gg').value = g.g || ''; $('i-gv').value = +g.v > 0 ? g.v : '';
+  [$('i-gco'), $('i-gg'), $('i-gv')].forEach(el => { el.disabled = ro; el.onchange = () => {
+    const [pages, cc] = cardAt(); if (!cc) return; const co = $('i-gco').value, gr = $('i-gg').value.trim().slice(0, 8), v = Math.round(+$('i-gv').value * 100) / 100;
+    if (co) cc.graded = { co, g: gr, ...(v > 0 ? { v } : {}) }; else delete cc.graded;
+    saveActivePages(pages); render(); toast(co ? `${co} ${gr} saved${v > 0 ? ' · counts as ' + fmt(v) : ''}` : 'Not graded');
+  }; });
+  const wb = $('i-watch'); wb.hidden = ro || !list || !pid;
+  if (!wb.hidden) { wlWatch(); const k = wlKey(list, pid); wb.dataset.wl = k; wb.classList.toggle('on', !!WL.items[k]); wb.textContent = WL.items[k] ? '👁 Watching' : '👁 Watch price';
+    wb.onclick = async () => { const on = await wlToggle(list, pid); wb.classList.toggle('on', on); wb.textContent = on ? '👁 Watching' : '👁 Watch price'; }; }
+}
+
+/* --- product sheet (any card or sealed product: market lists, watchlist, indexes) --- */
+async function b6Product(list, pid) {
+  const x = await b6Entry(list, pid); if (!x) return toast('Couldn\'t find that one in today\'s prices', 'error');
+  const mine = !peerUser; wlWatch();
+  sheet(`<div class="rc-sheet"><img class="rc-big" src="${tcgImg(pid)}" alt="">
+    <h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${esc(x.set)}${x.num ? ' · ' + esc(x.num) : ''}${x.rarity ? ' · ' + esc(x.rarity) : ''}</p>
+    <p class="rc-price">${fmt(x.price)} <small>TCGplayer market</small></p>
+    <div id="b6p-ch" class="b6-chbox"><div class="sk sk-ch"></div></div><div id="b6p-pr"></div>
+    <div class="lb-row" style="flex-wrap:wrap">${mine ? `<button type="button" class="lb-btn${WL.items[wlKey(list, pid)] ? ' on' : ''}" id="b6p-w" data-wl="${wlKey(list, pid)}">👁 ${WL.items[wlKey(list, pid)] ? 'Watching' : 'Watch'}</button>${x.sealed ? '' : '<button type="button" class="lb-btn primary" id="b6p-n">＋ Need list</button>'}` : ''}
+      <a class="lb-btn" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.tcgplayer.com/product/${pid}">TCGplayer ↗</a></div></div>`);
+  $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
+  if ($('b6p-w')) $('b6p-w').onclick = async () => { const on = await wlToggle(list, pid); const b = $('b6p-w'); if (b) { b.classList.toggle('on', on); b.textContent = '👁 ' + (on ? 'Watching' : 'Watch'); } };
+  if ($('b6p-n')) $('b6p-n').onclick = () => { const card = cardFromTcg(pid, list === 'onepiece' ? 'onepiece' : 'pokemon', x.L); if (list === 'pokemon-jp') card.lang = 'ja'; const at = addNeedCard(card); closeSheet(); toast(`${x.name} is on your Need list · page ${at[0] + 1}`); };
+  const [h, V] = await Promise.all([histOf(list, pid).catch(() => null), loadVars(list).catch(() => null)]);
+  const box = $('b6p-ch'); if (!box) return;
+  if (h) b6RangeBox(box, h.dates, h.vals); else box.innerHTML = '<div class="ch-none">No price history for this one yet.</div>';
+  const pv = V && V.p && V.p[pid];
+  if (pv && Object.keys(pv).length > 1) $('b6p-pr').innerHTML = `<div class="ip-chips ro">${Object.entries(pv).map(([k, v]) => `<span><b>${esc(B6_PRINT[k] || k)}</b><small>${fmt(v)}</small></span>`).join('')}</div>`;
+}
+
+/* --- 👁 Watchlist: cards you're keeping an eye on, without putting them on the Need list. collections/<you>/watch/<list_pid> --- */
+const WL = { items: {}, ref: null, path: '', sort: 'move' };
+const wlKey = (list, pid) => list + '_' + pid;
+function wlWatch() {
+  if (peerUser || !currentUser) return; const path = `collections/${ownerOf(currentUser)}/watch`; if (WL.ref && WL.path === path) return;
+  if (WL.ref) WL.ref.off(); WL.path = path; WL.items = {}; WL.ref = db.ref(path);
+  WL.ref.on('value', v => { WL.items = v.val() || {}; WL.loaded = true; document.querySelectorAll('[data-wl]').forEach(b => b.classList.toggle('on', !!WL.items[b.dataset.wl])); if ($('watch-page') && !$('watch-page').hidden) wlPaint(); }, () => {});
+}
+async function wlToggle(list, pid) {
+  if (peerUser) return false; wlWatch(); const k = wlKey(list, pid), ref = db.ref(WL.path + '/' + k);
+  if (WL.items[k]) { delete WL.items[k]; ref.remove().catch(() => {}); toast('Off your watchlist'); return false; }
+  const x = await b6Entry(list, pid); if (!x) return false;
+  const o = { list, pid: String(pid), name: x.name, set: x.set, num: x.num || '', price: x.price ?? null, at: Date.now(), ...(x.sealed ? { sealed: 1 } : {}) };
+  WL.items[k] = o; ref.set(o).then(() => toast(`👁 Watching ${x.name}`)).catch(() => toast('Couldn\'t save it. Check your connection.', 'error'));
+  return true;
+}
+function openWatch() { if (peerUser) return toast('Open one of your own binders first', 'error'); npOpen('watch-page'); wlWatch(); wlPaint(); }
+async function wlPaint() {
+  const body = $('watch-body'); if (!body) return;
+  const items = Object.entries(WL.items).map(([k, o]) => ({ k, ...o }));
+  if (!items.length) { body.innerHTML = `<div class="id-wait" style="flex-direction:column;text-align:center">Nothing on your watchlist yet.<br><small>Tap 👁 Watch on any card's details, or on cards in 📈 Market, to follow its price without adding it to your Need list.</small><button type="button" class="lb-btn primary" style="margin-top:.8rem" onclick="closeWatch();openMarket()">Open Market</button></div>`; return; }
+  if (!body.querySelector('.pd-list')) body.innerHTML = '<div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>';
+  const lists = [...new Set(items.map(o => o.list))], got = {};
+  await Promise.all(lists.map(async l => { got[l] = { L: await loadTcgList(l).catch(() => null), S: await loadTcgList(l + '-sealed').catch(() => null), m: await loadMoves(l).catch(() => null) }; }));
+  items.forEach(o => { const g = got[o.list] || {}, e = (g.L && g.L.p[o.pid]) || (g.S && g.S.p[o.pid]); o.now = e ? e[0] : null; const m = g.m && g.m.p && g.m.p[o.pid]; o.w7 = m && m[1] != null && o.now != null ? o.now - m[1] : null; o.since = o.price != null && o.now != null ? o.now - o.price : null; });
+  const sorts = { move: (a, b) => Math.abs(b.w7 || 0) - Math.abs(a.w7 || 0), price: (a, b) => (b.now || 0) - (a.now || 0), since: (a, b) => (b.since || 0) - (a.since || 0), new: (a, b) => (b.at || 0) - (a.at || 0) };
+  items.sort(sorts[WL.sort] || sorts.move);
+  const tot = items.reduce((a, o) => a + (+o.now || 0), 0), chg = items.reduce((a, o) => a + (o.w7 || 0), 0);
+  const ch = (v, base) => v == null ? '<em>—</em>' : `<em class="${v >= 0 ? 'up' : 'down'}">${b6Sign(v)}${fmt(Math.abs(v))}${base > 0 ? ` · ${Math.abs(v / base * 100).toFixed(0)}%` : ''}</em>`;
+  body.innerHTML = `<div class="pd-sum"><span><small>${items.length} watched</small><b>${fmt(tot)}</b></span><span class="${chg >= 0 ? 'up' : 'down'}"><small>This week</small><b>${b6Sign(chg)}${fmt(Math.abs(chg))}</b></span></div>
+    <div class="seg sl-seg"><span>Sort</span>${[['move', 'Moving most'], ['since', 'Since added'], ['price', 'Price'], ['new', 'Newest']].map(([k, l]) => `<button class="${WL.sort === k ? 'on' : ''}" onclick="WL.sort='${k}';wlPaint()">${l}</button>`).join('')}</div>
+    <div class="pd-list">${items.map(o => `<button type="button" class="pd-row wl-row" onclick="b6Product('${o.list}','${o.pid}')"><img src="${tcgImg(o.pid, true)}" alt="" loading="lazy">
+      <span class="pd-t"><b>${esc(o.name)}</b><small>${esc(shortSet(o.set))}${o.num ? ' · ' + esc(o.num) : ''}</small><span class="wl-ch"><small>7 days</small>${ch(o.w7, o.now - (o.w7 || 0))}<small>since added</small>${ch(o.since, o.price)}</span></span>
+      <span class="pd-g">${fmt(o.now)}<i>added at ${fmt(o.price)}</i></span></button>`).join('')}</div>
+    <p class="id-lead" style="margin-top:.7rem">Watched cards are kept with your collection, so they're on every phone. Tap one for its price history.</p>`;
+}
+
+/* --- 📈 Market: daily brief, market indexes, gainers and losers, and every set's value over time --- */
+const B6_ERAS = [['2025-09-01', 'Mega Evolution'], ['2023-03-01', 'Scarlet & Violet'], ['2020-02-01', 'Sword & Shield'], ['2017-02-01', 'Sun & Moon'], ['2014-02-01', 'XY'], ['2011-04-01', 'Black & White'], ['2007-05-01', 'Diamond & Pearl / HGSS'], ['0000', 'Classic']];
+const b6Era = (list, date) => list === 'pokemon' ? (B6_ERAS.find(e => String(date || '') >= e[0]) || B6_ERAS.at(-1))[1] : (String(date || '').slice(0, 4) || 'Older');
+function openMarket() { npOpen('market-page'); mkPaint(); }
+async function mkPaint() {
+  const body = $('market-body'); if (!body) return; const M = B6.mk;
+  if (!body.dataset.ok) body.innerHTML = '<div class="sk sk-brief"></div><div class="mk-tiles"><div class="sk sk-tile"></div><div class="sk sk-tile"></div></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>';
+  const [I, L, mv, SL] = await Promise.all([histIndex().catch(() => null), loadTcgList(M.list).catch(() => null), loadMoves(M.list).catch(() => null), loadTcgList(M.list + '-sealed').catch(() => null)]);
+  if ($('market-page').hidden) return;
+  if (!L) { body.innerHTML = '<div class="id-wait">Couldn\'t load today\'s prices. Check your connection.</div>'; return; }
+  body.dataset.ok = 1;
+  const w = [1, 7, 30].indexOf(M.win), movers = [];
+  for (const pid in (mv && mv.p) || {}) { const e = L.p[pid]; if (!e || !(e[0] >= M.min)) continue; const old = mv.p[pid][w]; if (!(old > 0)) continue; movers.push({ pid, e, old, d: e[0] - old, pct: (e[0] - old) / old * 100 }); }
+  const up = movers.filter(m => m.d > 0).sort((a, b) => b.pct - a.pct).slice(0, 12), down = movers.filter(m => m.d < 0).sort((a, b) => a.pct - b.pct).slice(0, 12);
+  // sets: value now, and its change over 30 days, from the index file
+  const SI = I && I.sets && I.sets[M.list], sets = [];
+  (L.sets || []).forEach(x => {
+    const ser = SI && SI.s[String(x[0])]; if (!ser) return; const ds = SI.d, v = ser;
+    const now = v.at(-1), cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10); let i30 = ds.findIndex(d => d >= cut); if (i30 < 0) i30 = 0;
+    const was = v.slice(i30).find(y => y != null); if (!(now > 0)) return;
+    sets.push({ gid: x[0], name: x[1], date: x[2], code: x[3], now, was, pct: was ? b6Pct(now, was) : 0, era: b6Era(M.list, x[2]), spark: v.slice(Math.max(0, v.length - 40)) });
+  });
+  const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => s.era))];
+  if (M.era && !eras.includes(M.era)) M.era = '';
+  const showSets = sets.filter(s => !M.era || s.era === M.era && !/promo|miscellaneous|prize pack|mcdonald|trick or trade/i.test(s.name) || M.era === s.era);
+  // indexes (English Pokémon only)
+  const idx = M.list === 'pokemon' && I && I.idx ? Object.entries(I.idx) : [];
+  const idxTile = ([k, x]) => { const v = x.v, now = v.filter(y => y != null).at(-1), i30 = x.d.findIndex(d => d >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)), was = v.slice(Math.max(0, i30)).find(y => y != null), pc = b6Pct(now, was);
+    return `<button type="button" class="mk-tile" onclick="mkIndex('${k}')"><small>${esc(x.name)}</small><b>${fmt(now)}</b><em class="${pc >= 0 ? 'up' : 'down'}">${b6Sign(pc)}${Math.abs(pc).toFixed(1)}% <i>30d</i></em>${b6Spark(v.slice(-40), 140, 34)}</button>`; };
+  // daily brief
+  const brief = mkBrief(I, L, mv, sets);
+  const row = m => `<button type="button" class="pd-row mk-row" onclick="b6Product('${M.list}','${m.pid}')"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(m.e[1])}</b><small>${esc(shortSet((L.groups && L.groups[m.e[3]]) || ''))}${m.e[2] ? ' · ' + esc(m.e[2]) : ''}</small></span>
+    <span class="pd-g ${m.d >= 0 ? 'up' : 'down'}">${fmt(m.e[0])}<i>${m.d >= 0 ? '▲' : '▼'} ${Math.abs(m.pct).toFixed(0)}% · was ${fmt(m.old)}</i></span></button>`;
+  const lists = [['pokemon', 'Pokémon'], ['pokemon-jp', 'Japanese'], ['onepiece', 'One Piece']];
+  body.innerHTML = `<div class="tk-tabs mk-games">${lists.map(([k, l]) => `<button type="button" class="${M.list === k ? 'on' : ''}" onclick="B6.mk.list='${k}';B6.mk.era='';$('market-body').dataset.ok='';mkPaint()">${l}</button>`).join('')}</div>
+    ${brief ? `<section class="mk-brief"><h3>☀️ Market brief <small>${esc(new Date().toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}</small></h3><ul>${brief.map(b => `<li>${b}</li>`).join('')}</ul></section>` : ''}
+    ${idx.length ? `<div class="mk-tiles">${idx.map(idxTile).join('')}</div>` : ''}
+    <section class="mk-sec"><div class="hm-h"><h3>Top gainers & losers</h3></div>
+      <div class="mk-ctl"><div class="seg">${[[1, '1 day'], [7, '7 days'], [30, '30 days']].map(([k, l]) => `<button class="${M.win === k ? 'on' : ''}" onclick="B6.mk.win=${k};mkPaint()">${l}</button>`).join('')}</div>
+        <div class="seg">${[1, 5, 20, 100].map(k => `<button class="${M.min === k ? 'on' : ''}" onclick="B6.mk.min=${k};mkPaint()">$${k}+</button>`).join('')}</div></div>
+      <div class="mk-two"><div><h4 class="up">▲ Gainers</h4><div class="pd-list">${up.map(row).join('') || '<p class="id-lead">None</p>'}</div></div>
+        <div><h4 class="down">▼ Losers</h4><div class="pd-list">${down.map(row).join('') || '<p class="id-lead">None</p>'}</div></div></div></section>
+    <section class="mk-sec"><div class="hm-h"><h3>Set values</h3><span>All cards in the set, added up</span></div>
+      ${sets.length ? `<div class="hc-acts mk-eras"><button type="button" class="hc-a${!M.era ? ' on' : ''}" onclick="B6.mk.era='';mkPaint()">All</button>${eras.map(e => `<button type="button" class="hc-a${M.era === e ? ' on' : ''}" onclick="B6.mk.era='${esc(e)}';mkPaint()">${esc(e)}</button>`).join('')}</div>
+      <div class="pd-list">${showSets.slice(0, M.era ? 200 : 40).map(s => `<button type="button" class="pd-row mk-set" onclick="mkSet(${s.gid})"><span class="pd-t"><b>${esc(s.name)}</b><small>${esc(s.code ? s.code + ' · ' : '')}${esc(String(s.date).slice(0, 7))}</small></span>${b6Spark(s.spark)}
+        <span class="pd-g ${s.pct >= 0 ? 'up' : 'down'}">${fmt(s.now)}<i>${b6Sign(s.pct)}${Math.abs(s.pct).toFixed(1)}% · 30d</i></span></button>`).join('')}</div>` : '<p class="id-lead">Set values appear once the price history is in.</p>'}</section>
+    <p class="hm-foot">TCGplayer market prices, updated daily. Indexes add up a fixed basket of cards; set values add up every card in the set.</p>`;
+}
+function mkBrief(I, L, mv, sets) {
+  const out = [], fmtPct = v => `<b class="${v >= 0 ? 'up' : 'down'}">${b6Sign(v)}${Math.abs(v).toFixed(1)}%</b>`;
+  if (B6.mk.list === 'pokemon' && I && I.idx && I.idx.chase100) {
+    const x = I.idx.chase100, v = x.v.filter(y => y != null), now = v.at(-1), i7 = x.d.findIndex(d => d >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)), was = x.v.slice(Math.max(0, i7)).find(y => y != null);
+    if (now && was) out.push(`The Chase 100 is ${fmtPct(b6Pct(now, was))} this week, at ${fmt(now)}.`);
+  }
+  if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o > 0)) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
+    if (best && best.pc > 1) out.push(`Biggest jump since yesterday (cards $20+): <a href="#" onclick="b6Product('${B6.mk.list}','${best.pid}');return false">${esc(best.e[1])}</a> ${fmtPct(best.pc)} to ${fmt(best.e[0])}.`); }
+  const hot = sets.filter(s => s.now >= 200 && !/promo/i.test(s.name)).sort((a, b) => b.pct - a.pct);
+  if (hot.length) out.push(`Hottest set this month: <a href="#" onclick="mkSet(${hot[0].gid});return false">${esc(hot[0].name)}</a> ${fmtPct(hot[0].pct)}. Coolest: ${esc(hot.at(-1).name)} ${fmtPct(hot.at(-1).pct)}.`);
+  const newest = (L.sets || []).filter(x => x[2] && x[2] <= b6Today() && !/promo|miscellaneous|prize/i.test(x[1])).sort((a, b) => String(b[2]).localeCompare(String(a[2])))[0];
+  if (newest) { const top = Object.entries(L.p).filter(([, e]) => e[3] === newest[0] && e[0]).sort((a, b) => b[1][0] - a[1][0])[0];
+    if (top) out.push(`Newest set: ${esc(newest[1])} (${esc(b6Date(newest[2], true))}). Its top card is <a href="#" onclick="b6Product('${B6.mk.list}','${top[0]}');return false">${esc(top[1][1])}</a> at ${fmt(top[1][0])}.`); }
+  return out;
+}
+function mkIndex(k) {
+  const x = B6.idx && B6.idx.idx && B6.idx.idx[k]; if (!x) return;
+  const L = TCG_LISTS.pokemon, S2 = TCG_LISTS['pokemon-sealed'], ent = pid => (L && L.p[pid]) || (S2 && S2.p[pid]);
+  const mem = x.pids.map(pid => ({ pid, e: ent(pid) })).filter(m => m.e).sort((a, b) => b.e[0] - a.e[0]).slice(0, 25);
+  sheet(`<h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${esc(x.about)}. The index is their prices added up.</p><div id="mki-ch" class="b6-chbox"></div>
+    <h3 class="hc-h" style="margin-top:1rem">Biggest in the basket</h3><div class="pd-list">${mem.map(m => `<button type="button" class="pd-row" onclick="b6Product('pokemon','${m.pid}')"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(m.e[1])}</b></span><span class="pd-g">${fmt(m.e[0])}</span></button>`).join('')}</div>
+    <div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
+  b6RangeBox($('mki-ch'), x.d, x.v, { range: '1Y', note: false });
+}
+async function mkSet(gid) {
+  const list = B6.mk.list, L = await loadTcgList(list), I = await histIndex(), info = (L.sets || []).find(x => x[0] === gid) || [];
+  const cards = Object.entries(L.p).filter(([, e]) => e[3] === gid && e[0] != null).sort((a, b) => b[1][0] - a[1][0]);
+  const SI = I && I.sets && I.sets[list], ser = SI && SI.s[String(gid)];
+  sheet(`<h2 id="lb-sheet-title">${esc(info[1] || 'Set')}</h2><p class="sub">${esc(info[3] || '')}${info[2] ? ' · ' + esc(b6Date(info[2], true)) : ''} · ${cards.length} cards · ${fmt(cards.reduce((a, [, e]) => a + e[0], 0))} for one of each</p>
+    <div id="mks-ch" class="b6-chbox"></div>
+    <div id="mks-ev"></div>
+    <h3 class="hc-h" style="margin-top:1rem">Top cards</h3><div class="pd-list">${cards.slice(0, 15).map(([pid, e]) => `<button type="button" class="pd-row" onclick="b6Product('${list}','${pid}')"><img src="${tcgImg(pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(e[1])}</b><small>${esc(e[2] || '')} · ${esc(e[4] || '')}</small></span><span class="pd-g">${fmt(e[0])}</span></button>`).join('')}</div>
+    <div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
+  if (ser) b6RangeBox($('mks-ch'), SI.d, ser, { range: '1Y', note: false }); else $('mks-ch').innerHTML = '<div class="ch-none">No value history for this set yet.</div>';
+  if (list === 'pokemon') packEV(gid).then(ev => { const el = $('mks-ev'); if (el && ev) el.innerHTML = evHTML(ev); });
+}
+
+/* --- 🎲 Pack EV: what one booster pack of a set is worth on average, from today's prices and typical pull rates --- */
+// Typical odds per pack for English Scarlet & Violet / Mega Evolution sets (rough community averages; real odds vary by set)
+const EV_ODDS = [['Special Illustration Rare', 1 / 60], ['Hyper Rare', 1 / 110], ['Mega Hyper Rare', 1 / 900], ['Illustration Rare', 1 / 12], ['Ultra Rare', 1 / 15], ['Double Rare', 1 / 6], ['ACE SPEC Rare', 1 / 20], ['Shiny Rare', 1 / 15], ['Shiny Ultra Rare', 1 / 60], ['Black White Rare', 1 / 90]];
+async function packEV(gid) {
+  const L = await loadTcgList('pokemon'), V = await loadVars('pokemon').catch(() => null), SL = await loadTcgList('pokemon-sealed').catch(() => null);
+  const cards = Object.entries(L.p).filter(([, e]) => e[3] === gid && e[0] != null && !/code card/i.test(e[1]));
+  const by = {}; cards.forEach(([pid, e]) => { (by[e[4]] = by[e[4]] || []).push({ pid, e }); });
+  if (!by['Double Rare'] && !by['Illustration Rare']) return null;
+  const avg = a => a && a.length ? a.reduce((s, x) => s + x.e[0], 0) / a.length : 0;
+  const lines = []; let ev = 0, hitP = 0;
+  EV_ODDS.forEach(([r, p]) => { if (!by[r]) return; const a = avg(by[r]); ev += a * p; lines.push([r, p, a, by[r].length]); if (!/ACE|Illustration/.test(r)) hitP += p; });
+  const rare = avg(by.Rare); ev += rare * Math.max(0, 1 - hitP); lines.push(['Rare (when no hit)', Math.max(0, 1 - hitP), rare, (by.Rare || []).length]);
+  const com = avg(by.Common), unc = avg(by.Uncommon); ev += com * 4 + unc * 3; lines.push(['Commons ×4 + uncommons ×3', 1, com * 4 + unc * 3, 0]);
+  const rev = [...(by.Common || []), ...(by.Uncommon || []), ...(by.Rare || [])].map(x => V && V.p[x.pid] && V.p[x.pid].R).filter(v => v != null);
+  const ra = rev.length ? rev.reduce((a, b) => a + b, 0) / rev.length : 0; ev += ra * 1.5; lines.push(['Reverse holos (about 1.5)', 1, ra * 1.5, 0]);
+  const pack = SL ? Object.values(SL.p).filter(s => s[2] === gid && s[3] === 'Booster Pack' && s[0] && !/sleeved|art bundle|blister|bundle/i.test(s[1])).sort((a, b) => a[0] - b[0])[0] : null;
+  return { ev, lines, pack, gid };
+}
+function evHTML(x) {
+  const pp = x.pack && x.pack[0], d = pp ? x.ev - pp : 0;
+  return `<section class="ev-box"><div class="ev-top"><span><small>Pack EV</small><b>${fmt(x.ev)}</b></span>${pp ? `<span><small>Pack price</small><b>${fmt(pp)}</b></span><span class="${d >= 0 ? 'up' : 'down'}"><small>${d >= 0 ? 'Worth more opened' : 'Worth more sealed'}</small><b>${b6Sign(d)}${fmt(Math.abs(d))}</b></span>` : ''}</div>
+    <details><summary>How it's worked out</summary><table class="ev-t">${x.lines.map(([r, p, a, n]) => `<tr><td>${esc(r)}${n ? ` <small>(${n} cards, avg ${fmt(a)})</small>` : ''}</td><td>${p < 1 ? '1 in ' + Math.round(1 / p) : ''}</td><td>${fmt(a * p)}</td></tr>`).join('')}</table>
+    <p class="id-lead">A rough guide: typical odds for modern English packs, valued at today's market prices. Real pull rates differ from set to set, and selling cards costs fees.</p></details></section>`;
+}
+// Your own pull rates from the pack log, next to the typical odds
+async function b6PullRates(ents) {
+  const box = $('pk-rates'); if (!box) return;
+  const n = ents.filter(o => o.list === 'pokemon').reduce((a, o) => a + (+o.packs || 1), 0); if (n < 3) { box.innerHTML = ''; return; }
+  const L = await loadTcgList('pokemon').catch(() => null); if (!L) return;
+  const got = {}; ents.filter(o => o.list === 'pokemon').forEach(o => Object.entries(o.pulls || {}).forEach(([pid, k]) => { const e = L.p[pid]; if (e && e[4]) got[e[4]] = (got[e[4]] || 0) + k; }));
+  const rows = EV_ODDS.filter(([r]) => got[r]).map(([r, p]) => { const yours = n / got[r], typ = 1 / p; return `<tr><td>${esc(r)}</td><td><b>${got[r]}</b></td><td>1 in ${yours < 10 ? yours.toFixed(1) : Math.round(yours)}</td><td class="${yours <= typ ? 'up' : 'down'}">1 in ${Math.round(typ)}</td></tr>`; });
+  box.innerHTML = rows.length ? `<h3 class="hc-h" style="margin-top:1rem">Your pull rates <small>${n} English packs logged</small></h3><table class="ev-t pr-t"><tr><th>Rarity</th><th>Pulled</th><th>You</th><th>Typical</th></tr>${rows.join('')}</table><p class="id-lead">Green means you're pulling it more often than usual.</p>` : '';
+}
+
+/* --- 🏆 Master set: every card in a set in every printing (normal, reverse holo…), what you have and what's left --- */
+async function b6Master(k) {
+  const x = SCP.sets && SCP.sets[k]; if (!x) return;
+  const L = await loadTcgList(x.list), V = await loadVars(x.list).catch(() => null), cards = await idCards();
+  const have = new Set();
+  cards.forEach(y => { const pid = String(hmPid(y.c) || ''); if (!pid || !L.p[pid] || String(L.p[pid][3]) !== String(x.gid)) return; const pv = V && V.p[pid]; have.add(pid + '|' + (y.c.printing || (pv ? b6DefPrint(pv) : '-'))); });
+  const rows = Object.entries(L.p).filter(([, e]) => String(e[3]) === String(x.gid) && e[2] && !/code card/i.test(e[1])).sort((a, b) => (parseInt(a[1][2]) || 0) - (parseInt(b[1][2]) || 0) || String(a[1][2]).localeCompare(String(b[1][2])))
+    .map(([pid, e]) => { const pv = V && V.p[pid]; const prints = pv ? Object.entries(pv).filter(([kk]) => !/^(1|U)/.test(kk) || Object.keys(pv).length > 1) : [['-', e[0]]]; return { pid, e, prints: prints.map(([kk, v]) => ({ k: kk, v, own: have.has(pid + '|' + kk) })) }; });
+  const all = rows.flatMap(r => r.prints), own = all.filter(p => p.own).length, cost = all.filter(p => !p.own).reduce((a, p) => a + (+p.v || 0), 0);
+  let only = false;
+  const paint = () => {
+    sheet(`<h2 id="lb-sheet-title">🏆 ${esc(x.name)}: master set</h2><p class="sub">${own} of ${all.length} printings · ${fmt(cost)} to finish every printing</p>
+      <i class="sc-bar big" style="--f:${(own / Math.max(1, all.length) * 100).toFixed(1)}%"></i>
+      <label class="pk-hits" style="margin:.6rem 0"><input type="checkbox" id="ms-only" ${only ? 'checked' : ''}> Only what I'm missing</label>
+      <div class="ms-list">${rows.filter(r => !only || r.prints.some(p => !p.own)).map(r => `<div class="ms-row"><img src="${tcgImg(r.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(r.e[1])}</b><small>${esc(r.e[2])} · ${esc(r.e[4] || '')}</small></span>
+        <span class="ms-p">${r.prints.map(p => `<button type="button" class="${p.own ? 'own' : ''}" data-pid="${r.pid}" data-k="${esc(p.k)}" ${p.own || peerUser ? 'disabled' : ''} title="${p.own ? 'You have it' : 'Add to your Need list'}">${p.own ? '✓ ' : ''}${esc(p.k === '-' ? 'Card' : B6_PRINT[p.k] || p.k)}<small>${fmt(p.v)}</small></button>`).join('')}</span></div>`).join('')}</div>
+      <p class="id-lead">Counts this binder and your collection. Cards without a printing chosen count as their usual one; set it in a card's details. Tap a missing printing to put it on your Need list.</p>
+      <div class="lb-row"><button type="button" class="lb-btn" onclick="scOpen(${k})">‹ Back</button><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
+    $('ms-only').onchange = e => { only = e.target.checked; paint(); };
+    document.querySelectorAll('.ms-p button[data-k]').forEach(b => b.onclick = () => {
+      const pid = b.dataset.pid, kk = b.dataset.k, card = cardFromTcg(pid, x.list === 'onepiece' ? 'onepiece' : 'pokemon', L); if (x.list === 'pokemon-jp') card.lang = 'ja';
+      if (kk !== '-') { card.printing = kk; const pv = V && V.p[pid]; if (pv && pv[kk] != null) card.price = pv[kk]; }
+      const at = addNeedCard(card); b.disabled = true; b.textContent = 'On Need'; toast(`${card.name}${kk !== '-' ? ' (' + (B6_PRINT[kk] || kk) + ')' : ''} · Need list page ${at[0] + 1}`);
+    });
+  };
+  paint();
+}
+
+/* --- 🧮 Lot value: scan a pile (Quick compare), see the total, and what to offer at your % --- */
+const LOT = (() => { try { return JSON.parse(localStorage.getItem('cardBinder.lot') || 'null') || { cards: [], pct: 70 }; } catch (e) { return { cards: [], pct: 70 }; } })();
+const lotSave = () => { try { localStorage.setItem('cardBinder.lot', JSON.stringify(LOT)); } catch (e) {} };
+function b6LotAdd(c) { LOT.cards.push({ name: c.name, set: c.set || '', number: c.number || '', price: +c.price || 0, img: c.thumb || c.image || '', at: Date.now() }); lotSave(); lotPaint(); toast(`Added to the lot · ${LOT.cards.length} card${LOT.cards.length === 1 ? '' : 's'}`); }
+function lotPaint() {
+  const box = $('qc-lot'); if (!box) return; const n = LOT.cards.length;
+  if (!n) { box.innerHTML = `<p class="id-lead">🧮 <b>Lot value:</b> scan each card in a pile or binder and tap "＋ Lot" to total it up and work out an offer.</p>`; return; }
+  const tot = LOT.cards.reduce((a, c) => a + c.price, 0), offer = tot * LOT.pct / 100;
+  box.innerHTML = `<section class="lot"><div class="hm-h"><h3>🧮 Lot · ${n} card${n === 1 ? '' : 's'}</h3><button type="button" class="hm-link" id="lot-clr">Clear</button></div>
+    <div class="pd-sum"><span><small>Market total</small><b>${fmt(tot)}</b></span><span class="up"><small>Offer at ${LOT.pct}%</small><b>${fmt(offer)}</b></span></div>
+    <label class="se-pct">Offer <b id="lot-pv">${LOT.pct}%</b> of market<input type="range" min="30" max="100" step="5" value="${LOT.pct}" id="lot-pct"></label>
+    <div class="pd-list">${LOT.cards.map((c, i) => `<div class="pd-row"><img src="${esc(c.img)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(c.name)}</b><small>${esc(shortSet(c.set))}${c.number ? ' · ' + esc(c.number) : ''}</small></span><span class="pd-g">${fmt(c.price)}</span><button type="button" class="lot-x" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>
+    <div class="lb-row"><button type="button" class="lb-btn" id="lot-copy">📋 Copy the lot</button></div></section>`;
+  $('lot-pct').oninput = e => { LOT.pct = +e.target.value; lotSave(); clearTimeout(LOT.t); LOT.t = setTimeout(lotPaint, 120); $('lot-pv').textContent = LOT.pct + '%'; };
+  box.querySelectorAll('.lot-x').forEach(b => b.onclick = () => { LOT.cards.splice(+b.dataset.i, 1); lotSave(); lotPaint(); });
+  $('lot-clr').onclick = () => { LOT.cards = []; lotSave(); lotPaint(); };
+  $('lot-copy').onclick = async () => { const t = `Lot of ${n}:\n${LOT.cards.map(c => `• ${c.name}${c.number ? ' ' + c.number : ''} – ${fmt(c.price)}`).join('\n')}\n\nMarket ${fmt(tot)} · offer ${fmt(offer)} (${LOT.pct}%)`;
+    try { await navigator.clipboard.writeText(t); toast('Lot copied'); } catch (e) { sheet(`<h2 id="lb-sheet-title">The lot</h2><textarea class="se-txt" readonly>${esc(t)}</textarea><div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`); } };
+}
+
+/* --- ⬇️ Exports: the binder as a spreadsheet (CSV), and picked cards as eBay draft listings --- */
+const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function b6Download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+function exportCSV() {
+  const rows = [['Page', 'Pocket', 'Page name', 'Status', 'Name', 'Set', 'Number', 'Rarity', 'Language', 'Printing', 'Market price', 'Paid', 'Graded', 'Graded value', 'Note', 'TCGplayer']];
+  getPagesArray().forEach((pg, p) => (pg.cards || []).forEach((c, s) => { if (!c) return;
+    rows.push([p + 1, s + 1, pg.title || '', c.status === 'needed' ? 'Need' : 'Owned', c.name, c.set, c.number, c.rarity, c.lang || 'en', c.printing ? (B6_PRINT[c.printing] || c.printing) : '', c.price ?? '', c.paid ?? '', c.graded ? `${c.graded.co} ${c.graded.g || ''}`.trim() : '', c.graded && c.graded.v || '', c.note || '', c.url || (hmPid(c) ? 'https://www.tcgplayer.com/product/' + hmPid(c) : '')]); }));
+  const name = (($('who-name') && $('who-name').textContent) || 'binder').replace(/[^\w-]+/g, '_');
+  b6Download(`${name}_${b6Today()}.csv`, '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+  toast(`Saved ${rows.length - 1} cards as a spreadsheet`);
+}
+function ebayCSV() {
+  const all = []; getPagesArray().forEach((pg, p) => (pg.cards || []).forEach((c, s) => { if (c && SE.pick.has(p + ':' + s)) all.push(c); }));
+  if (!all.length) return toast('Tick the cards to list first', 'error');
+  const game = c => (c.game || S.game) === 'onepiece' ? 'One Piece Card Game' : 'Pokémon TCG';
+  const title = c => `${game(c) === 'Pokémon TCG' ? 'Pokemon' : 'One Piece'} ${c.name} ${c.number && c.number !== '—' ? c.number : ''} ${shortSet(c.set)} ${c.rarity && !/^(common|uncommon)$/i.test(c.rarity) ? c.rarity : ''}${c.lang === 'ja' ? ' Japanese' : ''}`.replace(/\s+/g, ' ').trim().slice(0, 80);
+  const head = ['Action(SiteID=US|Country=US|Currency=USD|Version=1193|CC=UTF-8)', 'Custom label (SKU)', 'Category ID', 'Title', 'UPC', 'Price', 'Quantity', 'Item photo URL', 'Condition ID', 'Description', 'Format'];
+  const rows = all.map(c => ['Draft', `${String(hmPid(c) || '')}-${(c.number || '').replace(/\W+/g, '')}`.slice(0, 50), '183454', title(c), '', seAsk(c.price).toFixed(2), '1', /^https:/.test(c.image || '') ? c.image : '', 'Ungraded',
+    `${c.name}${c.number && c.number !== '—' ? ' ' + c.number : ''} from ${c.set}${c.rarity ? ' (' + c.rarity + ')' : ''}. ${game(c)}${c.lang === 'ja' ? ', Japanese' : ''}. Ungraded, from a collection kept in sleeves.`, 'FixedPrice']);
+  const info = ['#INFO,Version=0.0.2,Template= eBay-draft-listings-template_US,,,,,,,,', '#INFO Action and Category ID are required fields. 1) Set Action to Draft 2) Please find the category ID for your listings here: https://pages.ebay.com/sellerinformation/news/categorychanges.html,,,,,,,,,,', '#INFO After you\'ve successfully uploaded your draft from the Seller Hub Reports tab, complete your drafts to active listings here: https://www.ebay.com/sh/lst/drafts,,,,,,,,,,', '#INFO,,,,,,,,,,'];
+  b6Download(`ebay-drafts_${b6Today()}.csv`, info.join('\r\n') + '\r\n' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'));
+  sheet(`<h2 id="lb-sheet-title">eBay drafts saved</h2><p class="sub">${all.length} card${all.length === 1 ? '' : 's'} at your asking prices.</p>
+    <ol class="b6-steps"><li>On eBay, open <b>Seller Hub → Reports → Uploads</b> and upload the file.</li><li>Open <b>Listings → Drafts</b>: each card is a draft.</li><li>Check each one (pictures, card condition, shipping), then list it.</li></ol>
+    <p class="id-lead">Pictures are TCGplayer's stock images; eBay asks for photos of your own card, so add yours before listing.</p>
+    <div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Got it</button></div>`);
+}
+
+/* --- ✓ Sold history: what you sold, for how much, and the profit against what you paid. collections/<you>/sold/<id> --- */
+const SOLD = { list: {}, ref: null, path: '' };
+function soldWatch() {
+  if (peerUser || !currentUser) return; const path = `collections/${ownerOf(currentUser)}/sold`; if (SOLD.ref && SOLD.path === path) return;
+  if (SOLD.ref) SOLD.ref.off(); SOLD.path = path; SOLD.list = {}; SOLD.ref = db.ref(path);
+  SOLD.ref.on('value', v => { SOLD.list = v.val() || {}; if (!$('sell-page').hidden) soldPaint(); if ($('sold-page') && !$('sold-page').hidden) soldPaint(true); }, () => {});
+}
+function b6MarkSold() {
+  const picked = []; getPagesArray().forEach((pg, p) => (pg.cards || []).forEach((c, s) => { if (c && SE.pick.has(p + ':' + s)) picked.push({ c, p, s }); }));
+  if (!picked.length) return toast('Tick the cards you sold first', 'error');
+  const d0 = new Date(), today = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`;
+  sheet(`<h2 id="lb-sheet-title">✓ Mark as sold</h2><p class="sub">What did each one sell for?</p>
+    <div class="pd-list">${picked.map((x, i) => `<div class="pd-row in"><img src="${esc(x.c.thumb || x.c.image || '')}" alt=""><span class="pd-t"><b>${esc(x.c.name)}</b><small>Market ${fmt(x.c.price)}${+x.c.paid > 0 ? ' · paid ' + fmt(x.c.paid) : ''}</small></span><label class="pd-in">$<input type="number" inputmode="decimal" min="0" step="0.01" data-i="${i}" value="${seAsk(x.c.price).toFixed(2)}"></label></div>`).join('')}</div>
+    <div class="pk-in"><label>Date<input type="date" id="sd-d" value="${today}"></label><label>Where<input type="text" id="sd-w" placeholder="eBay, show, friend…" maxlength="40"></label></div>
+    <label class="pk-hits" style="margin:.6rem 0"><input type="checkbox" id="sd-rm" checked> Take them out of this binder</label>
+    <div class="lb-row"><button type="button" class="lb-btn quiet" onclick="closeSheet()">Cancel</button><button type="button" class="lb-btn primary" id="sd-go">Save</button></div>`);
+  $('sd-go').onclick = async () => {
+    soldWatch(); const when = $('sd-d').value || today, where = $('sd-w').value.trim(), rm = $('sd-rm').checked, up = {};
+    picked.forEach((x, i) => { const v = Math.round((+document.querySelector(`.pd-in input[data-i="${i}"]`).value || 0) * 100) / 100, id = db.ref(SOLD.path).push().key;
+      up[id] = { name: x.c.name, set: x.c.set || '', num: x.c.number || '', img: x.c.thumb || x.c.image || '', pid: String(hmPid(x.c) || ''), sold: v, market: +x.c.price || 0, paid: +x.c.paid > 0 ? +x.c.paid : null, date: when, where, at: Date.now() }; });
+    try { await db.ref(SOLD.path).update(up); } catch (e) { return toast('Couldn\'t save. Check your connection.', 'error'); }
+    if (rm) { const pages = getPagesArray(); let n = 0; picked.forEach(x => { if (pages[x.p] && !pages[x.p].locked && pages[x.p].cards[x.s] === x.c) { pages[x.p].cards[x.s] = null; n++; } }); if (n) { saveActivePages(pages); render(); } }
+    SE.pick.clear(); closeSheet(); sePaint(); toast(`${picked.length} sale${picked.length === 1 ? '' : 's'} saved${rm ? ', taken out of the binder' : ''}`);
+  };
+}
+function openSold() { if (peerUser) return toast('Open one of your own binders first', 'error'); npOpen('sold-page'); soldWatch(); soldPaint(true); }
+function soldPaint(page) {
+  const box = page ? $('sold-body') : $('se-sold'); if (!box) return;
+  const ents = Object.entries(SOLD.list).map(([id, o]) => ({ id, ...o })).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.at || 0) - (a.at || 0));
+  if (!ents.length) { box.innerHTML = page ? '<div class="id-wait" style="flex-direction:column;text-align:center">No sales yet.<br><small>In 💸 Sell, tick what you sold and tap "✓ Mark sold".</small></div>' : ''; return; }
+  const rev = ents.reduce((a, o) => a + (+o.sold || 0), 0), paid = ents.filter(o => o.paid > 0), prof = paid.reduce((a, o) => a + o.sold - o.paid, 0);
+  const yr = String(new Date().getFullYear()), thisYr = ents.filter(o => String(o.date).startsWith(yr)).reduce((a, o) => a + (+o.sold || 0), 0);
+  box.innerHTML = `${page ? '' : '<h3 class="hc-h" style="margin-top:1.4rem">Sold history</h3>'}<div class="pd-sum"><span><small>${ents.length} sold</small><b>${fmt(rev)}</b></span><span><small>In ${yr}</small><b>${fmt(thisYr)}</b></span>${paid.length ? `<span class="${prof >= 0 ? 'up' : 'down'}"><small>Profit vs paid (${paid.length})</small><b>${b6Sign(prof)}${fmt(Math.abs(prof))}</b></span>` : ''}</div>
+    <div class="pd-list">${ents.slice(0, page ? 500 : 8).map(o => { const g = o.paid > 0 ? o.sold - o.paid : null; return `<div class="pd-row">${o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy">` : ''}<span class="pd-t"><b>${esc(o.name)}</b><small>${esc(o.date)}${o.where ? ' · ' + esc(o.where) : ''} · market was ${fmt(o.market)}</small></span>
+      <span class="pd-g ${g == null ? '' : g >= 0 ? 'up' : 'down'}">${fmt(o.sold)}<i>${g == null ? 'no paid price' : (g >= 0 ? '+' : '−') + fmt(Math.abs(g)) + ' profit'}</i></span>${page ? `<button type="button" class="lot-x" data-id="${o.id}" aria-label="Delete">✕</button>` : ''}</div>`; }).join('')}</div>
+    ${page ? `<div class="lb-row"><button type="button" class="lb-btn" onclick="soldCSV()">⬇️ Save as spreadsheet</button></div>` : ents.length > 8 ? `<button type="button" class="hm-link" onclick="openSold()">All ${ents.length} sales ›</button>` : ''}`;
+  box.querySelectorAll('.lot-x[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id, o = SOLD.list[id]; db.ref(SOLD.path + '/' + id).remove(); toastUndo(`Deleted the sale of ${o.name}`, () => db.ref(SOLD.path + '/' + id).set(o)); });
+}
+function soldCSV() {
+  const rows = [['Date', 'Name', 'Set', 'Number', 'Sold for', 'Paid', 'Profit', 'Market then', 'Where']];
+  Object.values(SOLD.list).sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(o => rows.push([o.date, o.name, o.set, o.num, o.sold, o.paid ?? '', o.paid > 0 ? (o.sold - o.paid).toFixed(2) : '', o.market, o.where || '']));
+  b6Download(`sold_${b6Today()}.csv`, '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+}
+
+/* --- 📈 Home: this binder's value over time (every owned card's price history, added up) --- */
+async function hmValueChart(owned) {
+  const sec = $('hm-chart'); if (!sec) return;
+  const key = 'cardBinder.valHist.' + currentUser, sig = owned.map(x => hmPid(x.c) + (x.c.printing || '')).sort().join(',').length + ':' + owned.length;
+  let cached = null; try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+  const draw = d => { if ($('home-page').hidden) return; sec.hidden = false; sec.innerHTML = `<div class="hm-h"><h3>📈 Value over time</h3><span>${d.n} of ${owned.length} cards have history</span></div><div id="hm-chbox" class="b6-chbox"></div>`; b6RangeBox($('hm-chbox'), d.d, d.v, { range: '6M', fmt: v => hmMoney(v), note: false }); };
+  if (cached && cached.day === b6Today() && cached.sig === sig) return draw(cached);
+  sec.hidden = false; sec.innerHTML = '<div class="hm-h"><h3>📈 Value over time</h3></div><div class="sk sk-ch"></div>';
+  const by = new Map(), lists = new Set();
+  owned.forEach(x => { const l = cardList(x.c), pid = String(hmPid(x.c) || ''); if (!l || !pid || x.c.source === 'custom') return; lists.add(l); by.set(l + '|' + pid, (by.get(l + '|' + pid) || 0) + 1); });
+  const got = {}; await Promise.all([...lists].map(async l => { got[l] = await loadTcgList(l).catch(() => null); }));
+  const sets = new Set(); by.forEach((n, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (e) sets.add(l + '|' + e[3]); });
+  const H = {}; await pool([...sets], 6, async k => { const [l, gid] = k.split('|'); H[k] = await histSet(l, gid).catch(() => null); });
+  const tot = {}; let n = 0;
+  by.forEach((q, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (!e) return; const h = H[l + '|' + e[3]], v = h && h.p[pid]; if (!v) return; n += q;
+    let last = null; h.dates.forEach((d, i) => { const x = (i < v[0].length ? v[0][i] : v[1][i - v[0].length]); if (x != null) last = x; if (last != null) tot[d] = (tot[d] || 0) + last * q; }); });
+  const d = Object.keys(tot).sort(); if (d.length < 2) { sec.hidden = true; return; }
+  const out = { day: b6Today(), sig, d, v: d.map(k => Math.round(tot[k] * 100) / 100), n };
+  try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+  draw(out);
+}
+
+
+// Home: the watchlist at a glance
+async function hmWatch() {
+  const sec = $('hm-watch'); if (!sec || peerUser) return; wlWatch();
+  for (let i = 0; i < 20 && WL.ref && !Object.keys(WL.items).length && !WL.loaded; i++) { await new Promise(r => setTimeout(r, 150)); }
+  const items = Object.values(WL.items); if (!items.length || $('home-page').hidden) { sec.hidden = true; return; }
+  const got = {}; await Promise.all([...new Set(items.map(o => o.list))].map(async l => { got[l] = { L: await loadTcgList(l).catch(() => null), S: await loadTcgList(l + '-sealed').catch(() => null), m: await loadMoves(l).catch(() => null) }; }));
+  items.forEach(o => { const g = got[o.list] || {}, e = (g.L && g.L.p[o.pid]) || (g.S && g.S.p[o.pid]); o.now = e ? e[0] : null; const m = g.m && g.m.p && g.m.p[o.pid]; o.w7 = m && m[1] > 0 && o.now != null ? (o.now - m[1]) / m[1] * 100 : null; });
+  items.sort((a, b) => Math.abs(b.w7 || 0) - Math.abs(a.w7 || 0));
+  sec.hidden = false;
+  sec.innerHTML = `<div class="hm-h"><h3>👁 Watchlist</h3><button type="button" class="hm-link" onclick="openWatch()">All ${items.length} ›</button></div>
+    <div class="hm-row">${items.slice(0, 8).map(o => `<button type="button" class="hm-card" onclick="b6Product('${o.list}','${o.pid}')"><span class="hm-ci"><img src="${tcgImg(o.pid, true)}" alt="" loading="lazy"></span><b>${esc(o.name)}</b><i>${fmt(o.now)}</i>${o.w7 != null ? `<small class="${o.w7 >= 0 ? 'up' : 'down'}">${o.w7 >= 0 ? '▲' : '▼'} ${Math.abs(o.w7).toFixed(0)}% · 7d</small>` : ''}</button>`).join('')}</div>`;
+}
+/* --- ⚙️ Settings and the pocket price chips --- */
+function stPaint() {
+  const v = pxMode(), th = THEMES.find(x => x[0] === themeNow()) || THEMES[0];
+  $('st-theme').textContent = `${th[1]} · ${th[2]}`;
+  document.querySelectorAll('#st-px button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+
 </script>
 </body>
 </html>
