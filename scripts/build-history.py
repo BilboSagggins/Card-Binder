@@ -16,7 +16,7 @@ the last weekly date, so the weekly history keeps growing by itself.
 
 Also writes hist/index.json: market indexes (Chase 100, Modern sealed 100) and every set's total value over time.
 """
-import datetime, glob, json, os, shutil, subprocess, sys, tempfile
+import datetime, glob, json, os, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "hist")
@@ -120,11 +120,16 @@ def archive_day(day, work):
     """{ game: { groupId: { productId: price } } } from TCGCSV's archive for `day`, or None."""
     tool = shutil.which("7z") or shutil.which("7zz") or shutil.which("7za")
     arc = os.path.join(work, "a.7z")
-    for n in range(3):
+    for n in range(6):
         r = subprocess.run(["curl", "-fsSL", "--max-time", "300", "-A", "card-binder-history (github.com/BilboSagggins/Card-Binder)",
                             "-o", arc, f"https://tcgcsv.com/archive/tcgplayer/prices-{day}.ppmd.7z"], capture_output=True, text=True)
         if r.returncode == 0:
             break
+        if "429" in r.stderr:   # asked to slow down: wait longer each time
+            print(f"  {day}: busy (429), waiting {60 * (n + 1)}s", flush=True)
+            time.sleep(60 * (n + 1))
+        else:
+            time.sleep(5)
     else:
         print(f"  {day}: download failed ({r.stderr.strip()[-100:]})", flush=True)
         return None
@@ -160,6 +165,8 @@ def backfill():
     work = tempfile.mkdtemp()
     for i, day in enumerate(days, 1):
         iso = day.isoformat()
+        if i > 1:
+            time.sleep(4)   # one archive at a time, gently
         data = archive_day(iso, work)
         if not data:
             continue
