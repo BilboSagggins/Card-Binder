@@ -1,48 +1,40 @@
 /usr/bin/7z
 /usr/bin/7z
 
-  2026-11-19: download failed (curl: (22) The requested URL returned error: 429)
-  2026-11-26: download failed (curl: (22) The requested URL returned error: 429)
-  2026-11-27: download failed (curl: (22) The requested URL returned error: 429)
-  2026-11-28: download failed (curl: (22) The requested URL returned error: 429)
-  2026-11-29: download failed (curl: (22) The requested URL returned error: 429)
-  2026-11-30: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-01: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-02: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-03: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-04: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-05: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-06: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-07: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-08: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-09: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-10: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-11: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-12: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-13: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-14: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-15: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-16: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-17: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-18: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-19: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-20: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-21: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-22: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-23: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-24: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-25: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-26: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-27: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-28: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-29: download failed (curl: (22) The requested URL returned error: 429)
-  2026-12-30: download failed (curl: (22) The requested URL returned error: 429)
-backfill: 405 set files
-index.json written
-61.18user 8.90system 1:12.75elapsed 96%CPU (0avgtext+0avgdata 678092maxresident)k
-5784inputs+857280outputs (31major+2488219minor)pagefaults 0swaps
-5.9M	hist
-406
 
-5.9M	hist
+  wrote 13953 pokemon cards with more than one printing
+  wrote 2187 pokemon-jp cards with more than one printing
+  wrote 20 onepiece cards with more than one printing
+-rw-r--r-- 1 runner runner    620 Dec 31 21:37 prices/onepiece-var.json
+-rw-r--r-- 1 runner runner  64407 Dec 31 21:37 prices/pokemon-jp-var.json
+-rw-r--r-- 1 runner runner 402735 Dec 31 21:35 prices/pokemon-var.json
+
+fill: 106 weekly points missing
+  filled 2024-12-19
+  filled 2024-12-26
+  filled 2025-01-02
+  filled 2025-01-09
+  filled 2025-01-16
+  filled 2025-01-23
+  filled 2025-01-30
+  filled 2025-02-06
+  filled 2025-02-13
+  filled 2025-02-20
+  filled 2025-02-27
+  filled 2025-03-06
+  filled 2025-03-13
+  2025-03-20: busy (429), stopping for now
+index.json written
+12.96user 1.53system 1:08.58elapsed 21%CPU (0avgtext+0avgdata 104916maxresident)k
+0inputs+518696outputs (0major+109157minor)pagefaults 0swaps
+8.4M	hist
+
+8.8M	hist
+index.json
+onepiece
+pokemon
+pokemon-jp
+var-onepiece.json
+var-pokemon-jp.json
+var-pokemon.json
 
