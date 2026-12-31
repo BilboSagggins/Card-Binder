@@ -1,6 +1,10 @@
 /usr/bin/7z
 /usr/bin/7z
 
+fatal: path 'scripts/build-history.py' exists on disk, but not in 'FETCH_HEAD'
+du: cannot access 'hist': No such file or directory
+ls: cannot access 'hist/*/': No such file or directory
 0
 
+cp: cannot stat 'site/hist': No such file or directory
 
