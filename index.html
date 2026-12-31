@@ -2327,7 +2327,7 @@ const SIGN_IN_MODE = 'pin';
 
 /* App version: bump this whenever a new version goes live. Phones that opened an older saved copy
    notice the change on launch and reload the new one. */
-const APP_VERSION = '2026-12-31.120';
+const APP_VERSION = '2026-12-31.121';
 
 /* ========================================================
    FIREBASE REALTIME DATABASE CONFIGURATION
@@ -10709,19 +10709,19 @@ const b6Now = (dates, vals) => { const lim = new Date(Date.now() - 4 * 864e5).to
 /* --- data --- */
 function histSet(list, gid) {
   const k = list + '|' + gid; if (B6.hist[k]) return Promise.resolve(B6.hist[k]);
-  if (!B6.histP[k]) B6.histP[k] = b6Get([`${B6_RAW}main/hist/${list}/${gid}.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/${list}/${gid}.json?d=${b6Today()}`])
+  if (!B6.histP[k]) B6.histP[k] = b6Get([`${B6_RAW}main/hist/${list}/${gid}.json?d=${b6Today()}`])
     .then(h => { B6.histP[k] = null; if (h && h.p) { h.dates = (h.w || []).concat(h.d || []); return (B6.hist[k] = h); } return null; });
   return B6.histP[k];
 }
 function histIndex() {
   if (B6.idx) return Promise.resolve(B6.idx);
-  if (!B6.idxP) B6.idxP = b6Get([`${B6_RAW}main/hist/index.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/index.json?d=${b6Today()}`], 30000).then(d => { B6.idxP = null; return (B6.idx = d); });
+  if (!B6.idxP) B6.idxP = b6Get([`${B6_RAW}main/hist/index.json?d=${b6Today()}`], 30000).then(d => { B6.idxP = null; return (B6.idx = d); });
   return B6.idxP;
 }
 function loadVars(list) {
   if (!list) return Promise.resolve(null);
   if (B6.vars[list]) return Promise.resolve(B6.vars[list]);
-  if (!B6.varP[list]) B6.varP[list] = b6Get([`${B6_RAW}main/prices/${list}-var.json?d=${b6Today()}`, `${B6_RAW}news-probe/hist/var-${list}.json?d=${b6Today()}`]).then(d => { B6.varP[list] = null; return (B6.vars[list] = d || { p: {} }); });
+  if (!B6.varP[list]) B6.varP[list] = b6Get([`${B6_RAW}main/prices/${list}-var.json?d=${b6Today()}`, `prices/${list}-var.json`]).then(d => { B6.varP[list] = null; return (B6.vars[list] = d || { p: {} }); });
   return B6.varP[list];
 }
 // Which set a product is in (cards first, then sealed)
