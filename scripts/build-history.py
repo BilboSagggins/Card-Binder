@@ -264,9 +264,59 @@ def indexes():
     print("index.json written", flush=True)
 
 
+def fill(n):
+    """Add up to n missing weekly points from the archive (oldest gaps first), a few a day, so a
+    backfill that was cut short (or rate-limited) completes itself gently over the following days."""
+    files = glob.glob(os.path.join(OUT, "*", "*.json"))
+    have = set()
+    for fp in files:
+        if "/pokemon/" in fp.replace(os.sep, "/"):
+            try:
+                have.update(json.load(open(fp))["w"])
+            except Exception:
+                pass
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    want, d = [], FIRST
+    while d < today - datetime.timedelta(days=DAYS + 3):
+        iso = d.isoformat()
+        if not any(abs((datetime.date.fromisoformat(h) - d).days) <= 3 for h in have):
+            want.append(iso)
+        d += datetime.timedelta(days=7)
+    print(f"fill: {len(want)} weekly points missing", flush=True)
+    work = tempfile.mkdtemp()
+    known = {g: set(cur) for g, cur in today_lists().items()}
+    for i, iso in enumerate(want[:n]):
+        if i:
+            time.sleep(4)
+        data = archive_day(iso, work)
+        if not data:
+            break   # busy or missing: try again tomorrow
+        for game, groups in data.items():
+            for gid, prices in groups.items():
+                prices = {k: v for k, v in prices.items() if k in known.get(game, ())}
+                if not prices:
+                    continue
+                h = load(game, gid)
+                if iso in h["w"]:
+                    continue
+                at = sum(1 for x in h["w"] if x < iso)
+                h["w"].insert(at, iso)
+                for pid, v in h["p"].items():
+                    v[0].insert(at, prices.get(pid))
+                for pid, price in prices.items():
+                    if pid not in h["p"]:
+                        row = [None] * len(h["w"]); row[at] = price
+                        h["p"][pid] = [row, [None] * len(h["d"])]
+                save(game, gid, h)
+        print(f"  filled {iso}", flush=True)
+    shutil.rmtree(work, ignore_errors=True)
+
+
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         backfill()
     elif "--index" not in sys.argv:
         daily()
+        if shutil.which("7z") or shutil.which("7zz") or shutil.which("7za"):
+            fill(int(os.environ.get("HIST_FILL", "6")))
     indexes()
