@@ -1572,6 +1572,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .lot-x { appearance: none; width: 1.9rem; height: 1.9rem; border-radius: 9px; border: 1px solid var(--line2); background: none; color: var(--mut); font-size: .75rem; }
 #se-sold .pd-row, #sold-body .pd-row { grid-template-columns: 2.4rem 1fr auto auto; }
 .se-more { margin-bottom: .4rem; }
+.hm-act span .ic { width: 24px; height: 24px; stroke: var(--ac-l); stroke-width: 1.8; }
 .b6-steps { margin: .4rem 0 .8rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .45rem; font: 500 .82rem/1.45 Inter, system-ui, sans-serif; color: #d6dbe8; }
 </style>
 </head>
@@ -4889,7 +4890,7 @@ async function renderHome() {
   const name = ($('who-name') && $('who-name').textContent) || 'Your binder';
   const top = owned.filter(x => +x.c.price > 0).sort((a, b) => b.c.price - a.c.price).slice(0, 10);
   const card = (x, extra = '') => `<button type="button" class="hm-card" onclick="hmOpen(${x.pi},${x.si})"><span class="hm-ci">${x.c.image ? `<img src="${esc(x.c.image)}" alt="" loading="lazy">` : ''}</span><b>${esc(x.c.name)}</b>${extra}</button>`;
-  const act = (k, on, icon, label, hide) => hide ? '' : `<button type="button" class="hm-act" data-act="${k}" onclick="${on}"><span>${icon}</span>${label}</button>`;
+  const act = (k, on, icon, label, hide) => hide ? '' : `<button type="button" class="hm-act" data-act="${k}" onclick="${on}"><span>${HM_IC[k] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${HM_IC[k]}</svg>` : icon}</span>${label}</button>`;
   body.innerHTML = `<h2 id="hm-title" class="sr-only">Home</h2>
     <div class="hm-top"><button type="button" class="hm-edit" onclick="hmCustomize()" aria-label="Customize Home">✏️ Customize</button></div>
     <div class="hm-blk" data-hm="hero"><section class="hm-hero">
@@ -4930,6 +4931,8 @@ async function renderHome() {
   if (on('news')) hmNews();
   if (on('chart') && owned.length) b6Load().then(() => hmValueChart(owned)).catch(() => { const x = $('hm-chart'); if (x) x.hidden = true; });
   if (on('watch') && mine) b6Load().then(() => hmWatch()).catch(() => {});
+  // a section still showing its placeholder after a while found nothing (or couldn't load): hide it
+  setTimeout(() => ['hm-movers', 'hm-rec', 'hm-sets'].forEach(id => { const x = $(id); if (x && x.querySelector('.sk')) x.hidden = true; }), 30000);
 }
 /* ===== Themes =====
    Five colour sets for the whole app; the choice is kept on this phone (applied before the page paints, so no flash) and with your
@@ -4976,6 +4979,7 @@ const HM_ACTS = [['add', '', '＋', 'Add a card', 1], ['coll', "tabGo('coll')", 
   ['story', 'openStoryPage()', '📅', 'Story', 1], ['qc', 'openQuickCompare()', '🔍', 'Quick compare'], ['packs', 'openPackPage()', '🎴', 'Pack log', 1],
   ['paid', 'openPaidPage()', '💵', 'What I paid', 1], ['sell', 'openSellPage()', '💸', 'Sell', 1], ['dups', 'openDuplicates()', '🔁', 'Duplicates', 1], ['news', 'openNewsPage()', '📰', 'News'], ['gifts', 'openGiftList()', '💝', 'Gifts'], ['sealed', 'openSealedPage()', '🎁', 'Sealed'],
   ['market', 'openMarket()', '📈', 'Market'], ['watch', 'openWatch()', '👁', 'Watchlist', 1], ['sold', 'openSold()', '✓', 'Sold', 1], ['lot', 'openQuickCompare()', '🧮', 'Lot value'], ['settings', 'openSettings()', '⚙️', 'Settings']];
+const HM_IC = {"add": "<path d=\"M12 5v14M5 12h14\"/>", "coll": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8\"/>", "photo": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "prices": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/>", "trade": "<path d=\"M7 7h12l-3-3M17 17H5l3 3\"/>", "share": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "sets": "<path d=\"M5 4h4v16H5zM10 4h4v16h-4z\"/><path d=\"M15 6.2l3.4-.9 3 13.5-3.4.9z\"/>", "match": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3 6\"/>", "grade": "<circle cx=\"12\" cy=\"14.5\" r=\"5.5\"/><path d=\"M8.5 9.8 6 3h4l2 4.2L14 3h4l-2.5 6.8\"/>", "need": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2\"/>", "shop": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "ideas": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M16.5 13.5v6M13.5 16.5h6\"/>", "story": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/>", "qc": "<path d=\"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3\"/><rect x=\"9\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/>", "packs": "<path d=\"M7 3h10l-1 3 1 3-1 3 1 3-1 3 1 3H7l1-3-1-3 1-3-1-3 1-3z\"/><path d=\"M10 9h4\"/>", "paid": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>", "sell": "<path d=\"M3.5 12V4h8l9 9-8 8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "dups": "<rect x=\"8\" y=\"8\" width=\"11\" height=\"12\" rx=\"2\"/><path d=\"M5 16V6a2 2 0 0 1 2-2h8\"/>", "news": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "gifts": "<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/>", "sealed": "<rect x=\"4\" y=\"9\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z\"/>", "market": "<path d=\"M3 17l6-6 4 4 7-8\"/><path d=\"M15 7h5v5\"/>", "watch": "<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "sold": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 12.5l2.7 2.7L16 9.8\"/>", "lot": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2\"/>", "settings": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>"};
 const HM_DEF = { order: HM_SECTIONS.map(x => x[0]), hide: [], acts: ['add', 'coll', 'photo', 'prices', 'market', 'trade', 'share', 'sets', 'match'] };
 const HMP = { v: null, ref: null, owner: '' };
 const hmPrefKey = () => 'cardBinder.home.' + ownerOf(currentUser);
@@ -5809,7 +5813,7 @@ function scOpen(k) {
     <div class="sc-miss">${miss.map((m, i) => `<div class="sc-m"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span><b>${esc(m.e[1])}</b><small>${esc(m.e[2])}${m.e[4] ? ' · ' + esc(m.e[4]) : ''}${m.main ? '' : ' · secret'}</small></span>
       <i>${m.e[0] != null ? fmt(m.e[0]) : '—'}</i>${peerUser ? '' : m.onNeed ? '<em>On Need</em>' : `<button type="button" data-i="${i}">＋ Need</button>`}</div>`).join('')}</div>
     ${x.missing.length > 80 ? `<p class="sub">…and ${x.missing.length - 80} more</p>` : ''}
-    <div class="lb-row"><button type="button" class="lb-btn" onclick="b6Master(${k})">🏆 Master set</button>${x.list === 'pokemon' ? `<button type="button" class="lb-btn" onclick="closeSheet(); openMarket(); setTimeout(() => mkSet(${x.gid}), 400)">🎲 Pack EV</button>` : ''}<button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
+    <div class="lb-row"><button type="button" class="lb-btn" onclick="b6Master(${k})">🏆 Master set</button>${x.list === 'pokemon' ? `<button type="button" class="lb-btn" onclick="closeSheet(); b6Load().then(() => { B6.mk.list = 'pokemon'; $('market-body').dataset.ok = ''; openMarket(); mkSet(${x.gid}); })">🎲 Pack EV</button>` : ''}<button type="button" class="lb-btn quiet" onclick="closeSheet()">Close</button></div>`);
   const mk = m => { const c = cardFromTcg(m.pid, game, L); if (c && x.list === 'pokemon-jp') c.lang = 'ja'; return c; };
   $('lb-sheet').onclick = ev => { if (ev.target === $('lb-sheet')) closeSheet(); };
   $('lb-sheet').querySelectorAll('.sc-m button[data-i]').forEach(b => b.onclick = () => { const m = miss[+b.dataset.i], c = mk(m); if (!c) return; addNeedCard(c); m.onNeed = true; b.outerHTML = '<em>On Need</em>'; toast(`${c.name} is on your Need list`); });
@@ -10906,7 +10910,7 @@ async function mkPaint() {
   });
   const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => s.era))];
   if (M.era && !eras.includes(M.era)) M.era = '';
-  const showSets = sets.filter(s => !M.era || s.era === M.era && !/promo|miscellaneous|prize pack|mcdonald|trick or trade/i.test(s.name) || M.era === s.era);
+  const showSets = sets.filter(s => M.era ? s.era === M.era : !/promo|miscellaneous|prize pack|mcdonald|trick or trade|championship|league/i.test(s.name));
   // indexes (English Pokémon only)
   const idx = M.list === 'pokemon' && I && I.idx ? Object.entries(I.idx) : [];
   const idxTile = ([k, x]) => { const v = x.v, now = v.filter(y => y != null).at(-1), i30 = x.d.findIndex(d => d >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)), was = v.slice(Math.max(0, i30)).find(y => y != null), pc = b6Pct(now, was);
@@ -10955,8 +10959,8 @@ function mkIndex(k) {
   b6RangeBox($('mki-ch'), x.d, x.v, { range: '1Y', note: false });
 }
 async function mkSet(gid) {
-  const list = B6.mk.list, L = await loadTcgList(list), I = await histIndex(), info = (L.sets || []).find(x => x[0] === gid) || [];
-  const cards = Object.entries(L.p).filter(([, e]) => e[3] === gid && e[0] != null).sort((a, b) => b[1][0] - a[1][0]);
+  const list = B6.mk.list, L = await loadTcgList(list), I = await histIndex(), info = (L.sets || []).find(x => String(x[0]) === String(gid)) || [];
+  const cards = Object.entries(L.p).filter(([, e]) => String(e[3]) === String(gid) && e[0] != null).sort((a, b) => b[1][0] - a[1][0]);
   const SI = I && I.sets && I.sets[list], ser = SI && SI.s[String(gid)];
   sheet(`<h2 id="lb-sheet-title">${esc(info[1] || 'Set')}</h2><p class="sub">${esc(info[3] || '')}${info[2] ? ' · ' + esc(b6Date(info[2], true)) : ''} · ${cards.length} cards · ${fmt(cards.reduce((a, [, e]) => a + e[0], 0))} for one of each</p>
     <div id="mks-ch" class="b6-chbox"></div>
@@ -10972,7 +10976,7 @@ async function mkSet(gid) {
 const EV_ODDS = [['Special Illustration Rare', 1 / 60], ['Hyper Rare', 1 / 110], ['Mega Hyper Rare', 1 / 900], ['Illustration Rare', 1 / 12], ['Ultra Rare', 1 / 15], ['Double Rare', 1 / 6], ['ACE SPEC Rare', 1 / 20], ['Shiny Rare', 1 / 15], ['Shiny Ultra Rare', 1 / 60], ['Black White Rare', 1 / 90]];
 async function packEV(gid) {
   const L = await loadTcgList('pokemon'), V = await loadVars('pokemon').catch(() => null), SL = await loadTcgList('pokemon-sealed').catch(() => null);
-  const cards = Object.entries(L.p).filter(([, e]) => e[3] === gid && e[0] != null && !/code card/i.test(e[1]));
+  const cards = Object.entries(L.p).filter(([, e]) => String(e[3]) === String(gid) && e[0] != null && !/code card/i.test(e[1]));
   const by = {}; cards.forEach(([pid, e]) => { (by[e[4]] = by[e[4]] || []).push({ pid, e }); });
   if (!by['Double Rare'] && !by['Illustration Rare']) return null;
   const avg = a => a && a.length ? a.reduce((s, x) => s + x.e[0], 0) / a.length : 0;
@@ -10982,7 +10986,7 @@ async function packEV(gid) {
   const com = avg(by.Common), unc = avg(by.Uncommon); ev += com * 4 + unc * 3; lines.push(['Commons ×4 + uncommons ×3', 1, com * 4 + unc * 3, 0]);
   const rev = [...(by.Common || []), ...(by.Uncommon || []), ...(by.Rare || [])].map(x => V && V.p[x.pid] && V.p[x.pid].R).filter(v => v != null);
   const ra = rev.length ? rev.reduce((a, b) => a + b, 0) / rev.length : 0; ev += ra * 1.5; lines.push(['Reverse holos (about 1.5)', 1, ra * 1.5, 0]);
-  const pack = SL ? Object.values(SL.p).filter(s => s[2] === gid && s[3] === 'Booster Pack' && s[0] && !/sleeved|art bundle|blister|bundle/i.test(s[1])).sort((a, b) => a[0] - b[0])[0] : null;
+  const pack = SL ? Object.values(SL.p).filter(s => String(s[2]) === String(gid) && s[3] === 'Booster Pack' && s[0] && !/sleeved|art bundle|blister|bundle/i.test(s[1])).sort((a, b) => a[0] - b[0])[0] : null;
   return { ev, lines, pack, gid };
 }
 function evHTML(x) {
