@@ -125,6 +125,9 @@ def archive_day(day, work):
                             "-o", arc, f"https://tcgcsv.com/archive/tcgplayer/prices-{day}.ppmd.7z"], capture_output=True, text=True)
         if r.returncode == 0:
             break
+        if "429" in r.stderr and os.environ.get("HIST_PATIENT", "1") == "0":
+            print(f"  {day}: busy (429), stopping for now", flush=True)
+            return None
         if "429" in r.stderr:   # asked to slow down: wait longer each time
             print(f"  {day}: busy (429), waiting {60 * (n + 1)}s", flush=True)
             time.sleep(60 * (n + 1))
