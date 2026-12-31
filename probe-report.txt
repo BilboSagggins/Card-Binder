@@ -1,40 +1,52 @@
-/usr/bin/7z
-/usr/bin/7z
+ok
 
+APP_VERSION = '2026-12-31.120
 
-  wrote 13953 pokemon cards with more than one printing
-  wrote 2187 pokemon-jp cards with more than one printing
-  wrote 20 onepiece cards with more than one printing
--rw-r--r-- 1 runner runner    620 Dec 31 21:37 prices/onepiece-var.json
--rw-r--r-- 1 runner runner  64407 Dec 31 21:37 prices/pokemon-jp-var.json
--rw-r--r-- 1 runner runner 402735 Dec 31 21:35 prices/pokemon-var.json
+lazy loaded before use: False
+detail chart: 1M 3M 6M 1Y All No price history for this one yet. It builds up a day at a time. Daily for the last 5 weeks, weekly before that · TCGplayer market price
+printing: hidden
+home chart: 📈 Value over time31 of 53 cards have history
+      1M3M6M1YAllNo price history for this one yet. It builds up a day at a time.
+      
+brief: ☀️ Market brief
+Thursday, Dec 31
+The Chase 100 is +69.9% this week, at $52864.00.
+Biggest jump since yesterday (cards $20+): Mew ex +3437.2% to $51.29.
+Hottest set this month: League & Championship Cards +1761.1%. Coolest: SV: Shrouded Fable −52.9%.
+Newest set: EX Trainer Kit 1: Latias & Latios (Dec 30, 2026). Its top card is Latias at $39.63.
+tiles: CHASE 100 $52864.00 +69.9% 30d | MODERN SEALED 100 $42449.00 +144.4% 30d
+set rows: 40
+ev: PACK EV
+$13.63
+PACK PRICE
+$13.86
+WORTH MORE SEALED
+−$0.23
+How it's worked out
+Special Illustration Rare (32 cards, avg $103.16)	1 in 60	$1.72
+Hyper Rare (5 cards, avg $13.54)	1 in 110	$0.12
+Ultra Rare (12 cards, avg $0.61)	1 in 15	$0.04
+Double Rare (25 cards, avg $1.91)	1 in 6	$0.32
+ACE SPEC Rare (6 cards, avg $0.39)	1 in 20	$0.02
+Rare (when no hit) (63 cards, avg $5.61)	1 in 1	$4.25
+Commons ×4 + uncommons ×3		$6.82
+Reverse holos (about 1.5)		$0.34
 
-fill: 106 weekly points missing
-  filled 2024-12-19
-  filled 2024-12-26
-  filled 2025-01-02
-  filled 2025-01-09
-  filled 2025-01-16
-  filled 2025-01-23
-  filled 2025-01-30
-  filled 2025-02-06
-  filled 2025-02-13
-  filled 2025-02-20
-  filled 2025-02-27
-  filled 2025-03-06
-  filled 2025-03-13
-  2025-03-20: busy (429), stopping for now
-index.json written
-12.96user 1.53system 1:08.58elapsed 21%CPU (0avgtext+0avgdata 104916maxresident)k
-0inputs+518696outputs (0major+109157minor)pagefaults 0swaps
-8.4M	hist
+A rough guide: typical odds for modern English packs, valued at today's market prices. Real pull rates differ from set to set, and selling cards costs fees.
+master: 21 of 272 printings · $182.26 to finish every printing
+rates: Your pull rates
+36 English packs logged
+RARITY	PULLED	YOU	TYPICAL
+Special Illustration Rare	1	1 in 36	1 in 60
+Illustration Rare	3	1 in 12	1 in 12
+Ultra Rare	1	1 in 36	1 in 15
+Double Rare	5	1 in 7.2	1 in 6
 
-8.8M	hist
-index.json
-onepiece
-pokemon
-pokemon-jp
-var-onepiece.json
-var-pokemon-jp.json
-var-pokemon.json
+Green means you're pulling it more often than usual.
+csv rows: 86 | Page,Pocket,Page name,Status,Name,Set,Number,Rarity,Language,Printing,Market price,Paid,Graded,Graded value,Note,TCGplay | 1,1,Page 1,Owned,Charizard (Celebrations Metal Card),Collection,—,—,en,,250.02,,,,,https://www.tcgplayer.com/product/252517
+ebay: Action(SiteID=US|Country=US|Currency=USD|Version=1193|CC=UTF-8),Custom label (SKU),Category ID,Title,UPC,Price,Quantity,Item photo URL,Condition ID,Description,Format
+Draft,252517-,183454,Pokemon Charizard (Celebrations Metal Card) Collection —,,225.00,1,https://public.getcollectr.com/public-assets/products/product_252517.jpg?optimizer=image&format=webp&width=400&q
+Draft,285378-,183454,Pokemon Charizard VMAX Collection —,,32.00,1,https://public.getcollectr.com/public-assets/products/product_285378.jpg?optimizer=image&format=webp&width=400&quality=80&strip=metada
+errors: ['CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()']
+
 
