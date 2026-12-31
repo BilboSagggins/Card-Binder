@@ -49,6 +49,22 @@ def pick_price(rows):
     return None
 
 
+SUB = {"Normal": "N", "Holofoil": "H", "Reverse Holofoil": "R", "1st Edition Holofoil": "1H", "1st Edition": "1N",
+       "Unlimited Holofoil": "UH", "Unlimited": "U", "Foil": "F", "1st Edition Normal": "1N"}
+VARIANTS = {}   # game -> { productId: { printing code: price } } for cards sold in more than one printing
+
+
+def printings(rows):
+    """Every printing's price for one product (market price, else the middle listing)."""
+    out = {}
+    for r in rows:
+        v = r.get("marketPrice") if r.get("marketPrice") is not None else r.get("midPrice")
+        if v is None:
+            continue
+        out[SUB.get(r.get("subTypeName") or "", r.get("subTypeName") or "?")] = round(float(v), 2)
+    return out
+
+
 def build(game, cats):
     """Single cards into one list, sealed product into a second (prices/<game>-sealed.json)."""
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -123,6 +139,9 @@ def add_category(game, cat, out, sealed):
             if name.endswith(" - " + number):
                 name = name[: -len(" - " + number)]
             out["p"][str(p["productId"])] = [pick_price(prices.get(p["productId"], [])), name, number, gid, (ext.get("Rarity") or "").strip()]
+            pv = printings(prices.get(p["productId"], []))
+            if len(pv) > 1:
+                VARIANTS.setdefault(game, {})[str(p["productId"])] = pv
             CURRENT[str(p["productId"])] = out["p"][str(p["productId"])][0]
             kept += 1
         if kept_sealed:
@@ -292,6 +311,11 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         print(f"  wrote {n} {game} cards to {os.path.relpath(path)}", flush=True)
+        var = VARIANTS.get(game)
+        if var:
+            with open(os.path.join(OUT, f"{game}-var.json"), "w", encoding="utf-8") as f:
+                json.dump({"updated": data["updated"], "p": var}, f, separators=(",", ":"))
+            print(f"  wrote {len(var)} {game} cards with more than one printing", flush=True)
         sealed = SEALED.get(game)
         if sealed and len(sealed["p"]) >= 20:
             spath = os.path.join(OUT, f"{game}-sealed.json")
