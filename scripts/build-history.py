@@ -289,12 +289,16 @@ def fill(n):
     work = tempfile.mkdtemp()
     known = {g: set(cur) for g, cur in today_lists().items()}
     stop = time.time() + float(os.environ.get("HIST_DEADLINE", "1e9"))
+    want.reverse()   # newest first: recent history matters most
     for i, iso in enumerate(want[:n]):
         if time.time() > stop:
             break
         if i:
             time.sleep(4)
         data = archive_day(iso, work)
+        while not data and time.time() + 660 < stop:   # busy: rest ten minutes, then try again
+            time.sleep(600)
+            data = archive_day(iso, work)
         if not data:
             break   # busy or missing: try again tomorrow
         for game, groups in data.items():
