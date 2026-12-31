@@ -5,19 +5,27 @@ APP_VERSION = '2026-12-31.120
 lazy loaded before use: True
 detail chart: ▲ $140.02 +127.3% since Feb 24 1M 3M 6M 1Y All $250.02 Dec 31, 2026 Feb 24 High $250.02 · Low $79.93 Dec 26 Daily for the last 5 weeks, weekly before that · TCGplayer market price
 printing: hidden
-home chart: 📈 Value over time31 of 53 cards have history▲ $3,323 +262.0%since Feb 24
-      1M3M6M1YAll$4,591Dec 31, 2026
-    
-      
-    Feb 24High $4,591 · Low $1,185Dec 26
-      
-home blocks: hero chart(sec hidden) acts watch(sec hidden) story(hidden) news sets(hidden)(sec hidden) rec ideas movers top need pages | prefs {"order":["hero","chart","acts","watch","story","news","sets","rec","ideas","movers","top","need","pages"],"hide":["story","sets"],"acts":["add","coll","photo","prices","trade","share","sets","match","grade"]}
+home chart: 📈 Value over time
+31 of 53 cards have history
+▲ $3,323 +262.0%
+since Feb 24
+1M
+3M
+6M
+1Y
+All
+$4,591
+Dec 31, 2026
+Feb 24
+High $4,591 · Low $1,185
+Dec 26
+home blocks: hero chart acts watch(sec hidden) story(hidden) news sets(hidden)(sec hidden) rec ideas movers top need pages | prefs {"order":["hero","chart","acts","watch","story","news","sets","rec","ideas","movers","top","need","pages"],"hide":["story","sets"],"acts":["add","coll","photo","prices","trade","share","sets","match","grade"]}
 brief: ☀️ Market brief
 Thursday, Dec 31
 Biggest jump since yesterday (cards $20+): Combusken - 13/111 (Arena Cup Championships) +61.1% to $56.87.
 Newest set: ME06: Delta Reign (Nov 6, 2026). Its top card is Mega Rayquaza ex at $245.29.
-tiles: CHASE 100 $52,864 30-day change soon | MODERN SEALED 100 $42,449 30-day change soon
-set rows: 0
+tiles: CHASE 100 $225,392 30-day change soon | MODERN SEALED 100 $92,379 30-day change soon
+set rows: 40
 ev: PACK EV
 $3.54
 PACK PRICE
