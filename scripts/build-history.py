@@ -330,5 +330,7 @@ if __name__ == "__main__":
     elif "--index" not in sys.argv:
         daily()
         if shutil.which("7z") or shutil.which("7zz") or shutil.which("7za"):
+            # a few missing weeks a day, never holding up the price update: give up at the first "slow down"
+            os.environ["HIST_PATIENT"] = "0"; os.environ.setdefault("HIST_DEADLINE", "300")
             fill(int(os.environ.get("HIST_FILL", "6")))
     indexes()

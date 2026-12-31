@@ -43,7 +43,7 @@ jobs:
       - name: Work out price moves (1, 7 and 30 days)
         run: python3 scripts/build-moves.py
       - name: Add today to the price history (charts)
-        run: python3 scripts/build-history.py || echo "history step failed; prices still saved"
+        run: timeout 900 python3 scripts/build-history.py || echo "history step failed or ran long; prices still saved"
       - name: Keep today's prices for next week
         if: always()
         uses: actions/cache/save@v4
