@@ -10698,6 +10698,12 @@ async function b6Get(urls, ms = 25000) { for (const u of urls) { try { const d =
 const b6Date = (d, long) => { const t = new Date(String(d).slice(0, 10) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString([], long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', year: '2-digit' }); };
 const b6Pct = (a, b) => b > 0 ? (a - b) / b * 100 : 0;
 const b6Sign = v => (v >= 0 ? '+' : '−');
+// value at the start of a window: the last point on or before `days` ago (null if the history doesn't reach back that far, or is stale)
+function b6Was(dates, vals, days) {
+  const cut = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10), slack = new Date(Date.now() - (days + 10) * 864e5).toISOString().slice(0, 10);
+  let w = null; dates.forEach((d, i) => { if (d <= cut && d >= slack && vals[i] != null) w = vals[i]; }); return w;
+}
+const b6Now = (dates, vals) => { const lim = new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10); for (let i = vals.length - 1; i >= 0; i--) if (vals[i] != null) return dates[i] >= lim ? vals[i] : null; return null; };
 
 /* --- data --- */
 function histSet(list, gid) {
@@ -10726,7 +10732,9 @@ async function b6Gid(list, pid) {
 async function histOf(list, pid) {
   const gid = await b6Gid(list, pid); if (gid == null) return null;
   const h = await histSet(list, gid), v = h && h.p[pid]; if (!v) return null;
-  return { dates: h.dates, vals: v[0].concat(v[1]) };
+  const dates = h.dates.slice(), vals = v[0].concat(v[1]), x = await b6Entry(list, pid), t = b6Today();
+  if (x && x.price != null && (!dates.length || dates.at(-1) < t)) { dates.push(t); vals.push(x.price); }
+  return { dates, vals };
 }
 async function b6Entry(list, pid) {   // { name, set, num, rarity, price, sealed }
   const L = await loadTcgList(list).catch(() => null), e = L && L.p && L.p[pid];
@@ -10771,6 +10779,8 @@ function b6Wire(id) {
 const B6_RANGES = [['1M', 31], ['3M', 92], ['6M', 183], ['1Y', 366], ['All', 1e5]];
 function b6RangeBox(box, dates, vals, o = {}) {
   let rg = o.range || '3M'; const f = o.fmt || fmt;
+  { const has = k => { const cut = new Date(Date.now() - B6_RANGES.find(r => r[0] === k)[1] * 864e5).toISOString().slice(0, 10); return dates.filter((d, i) => d >= cut && vals[i] != null).length >= 3; };
+    for (let i = B6_RANGES.findIndex(r => r[0] === rg); i < B6_RANGES.length && !has(rg); i++) rg = B6_RANGES[i][0]; }
   const paint = () => {
     const days = B6_RANGES.find(r => r[0] === rg)[1], cut = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
     const ds = [], vs = []; dates.forEach((d, i) => { if (d >= cut) { ds.push(d); vs.push(vals[i]); } });
@@ -10898,29 +10908,28 @@ async function mkPaint() {
   if (!L) { body.innerHTML = '<div class="id-wait">Couldn\'t load today\'s prices. Check your connection.</div>'; return; }
   body.dataset.ok = 1;
   const w = [1, 7, 30].indexOf(M.win), movers = [];
-  for (const pid in (mv && mv.p) || {}) { const e = L.p[pid]; if (!e || !(e[0] >= M.min)) continue; const old = mv.p[pid][w]; if (!(old > 0)) continue; movers.push({ pid, e, old, d: e[0] - old, pct: (e[0] - old) / old * 100 }); }
+  for (const pid in (mv && mv.p) || {}) { const e = L.p[pid]; if (!e || !(e[0] >= M.min)) continue; const old = mv.p[pid][w]; if (!(old >= Math.max(1, M.min * 0.4)) || e[0] / old > 8 || old / e[0] > 8) continue; movers.push({ pid, e, old, d: e[0] - old, pct: (e[0] - old) / old * 100 }); }
   const up = movers.filter(m => m.d > 0).sort((a, b) => b.pct - a.pct).slice(0, 12), down = movers.filter(m => m.d < 0).sort((a, b) => a.pct - b.pct).slice(0, 12);
   // sets: value now, and its change over 30 days, from the index file
   const SI = I && I.sets && I.sets[M.list], sets = [];
   (L.sets || []).forEach(x => {
     const ser = SI && SI.s[String(x[0])]; if (!ser) return; const ds = SI.d, v = ser;
-    const now = v.at(-1), cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10); let i30 = ds.findIndex(d => d >= cut); if (i30 < 0) i30 = 0;
-    const was = v.slice(i30).find(y => y != null); if (!(now > 0)) return;
-    sets.push({ gid: x[0], name: x[1], date: x[2], code: x[3], now, was, pct: was ? b6Pct(now, was) : 0, era: b6Era(M.list, x[2]), spark: v.slice(Math.max(0, v.length - 40)) });
+    const now = b6Now(ds, v), was = b6Was(ds, v, 30); if (!(now > 0)) return;
+    sets.push({ gid: x[0], name: x[1], date: x[2], code: x[3], now, was, pct: was ? b6Pct(now, was) : null, era: b6Era(M.list, x[2]), spark: v.slice(Math.max(0, v.length - 40)) });
   });
   const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => s.era))];
   if (M.era && !eras.includes(M.era)) M.era = '';
   const showSets = sets.filter(s => M.era ? s.era === M.era : !/promo|miscellaneous|prize pack|mcdonald|trick or trade|championship|league/i.test(s.name));
   // indexes (English Pokémon only)
   const idx = M.list === 'pokemon' && I && I.idx ? Object.entries(I.idx) : [];
-  const idxTile = ([k, x]) => { const v = x.v, now = v.filter(y => y != null).at(-1), i30 = x.d.findIndex(d => d >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)), was = v.slice(Math.max(0, i30)).find(y => y != null), pc = b6Pct(now, was);
-    return `<button type="button" class="mk-tile" onclick="mkIndex('${k}')"><small>${esc(x.name)}</small><b>${fmt(now)}</b><em class="${pc >= 0 ? 'up' : 'down'}">${b6Sign(pc)}${Math.abs(pc).toFixed(1)}% <i>30d</i></em>${b6Spark(v.slice(-40), 140, 34)}</button>`; };
+  const idxTile = ([k, x]) => { const v = x.v, now = v.filter(y => y != null).at(-1), was = b6Was(x.d, v, 30), pc = was ? b6Pct(now, was) : null;
+    return `<button type="button" class="mk-tile" onclick="mkIndex('${k}')"><small>${esc(x.name)}</small><b>${hmMoney(now)}</b>${pc == null ? '<em><i>30-day change soon</i></em>' : `<em class="${pc >= 0 ? 'up' : 'down'}">${b6Sign(pc)}${Math.abs(pc).toFixed(1)}% <i>30d</i></em>`}${b6Spark(v.slice(-40), 140, 34)}</button>`; };
   // daily brief
   const brief = mkBrief(I, L, mv, sets);
   const row = m => `<button type="button" class="pd-row mk-row" onclick="b6Product('${M.list}','${m.pid}')"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(m.e[1])}</b><small>${esc(shortSet((L.groups && L.groups[m.e[3]]) || ''))}${m.e[2] ? ' · ' + esc(m.e[2]) : ''}</small></span>
     <span class="pd-g ${m.d >= 0 ? 'up' : 'down'}">${fmt(m.e[0])}<i>${m.d >= 0 ? '▲' : '▼'} ${Math.abs(m.pct).toFixed(0)}% · was ${fmt(m.old)}</i></span></button>`;
   const lists = [['pokemon', 'Pokémon'], ['pokemon-jp', 'Japanese'], ['onepiece', 'One Piece']];
-  body.innerHTML = `<div class="tk-tabs mk-games">${lists.map(([k, l]) => `<button type="button" class="${M.list === k ? 'on' : ''}" onclick="B6.mk.list='${k}';B6.mk.era='';$('market-body').dataset.ok='';mkPaint()">${l}</button>`).join('')}</div>
+  body.innerHTML = `<div class="tk-tabs mk-games">${lists.map(([k, l]) => `<button type="button" aria-selected="${M.list === k}" onclick="B6.mk.list='${k}';B6.mk.era='';$('market-body').dataset.ok='';mkPaint()">${l}</button>`).join('')}</div>
     ${brief ? `<section class="mk-brief"><h3>☀️ Market brief <small>${esc(new Date().toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}</small></h3><ul>${brief.map(b => `<li>${b}</li>`).join('')}</ul></section>` : ''}
     ${idx.length ? `<div class="mk-tiles">${idx.map(idxTile).join('')}</div>` : ''}
     <section class="mk-sec"><div class="hm-h"><h3>Top gainers & losers</h3></div>
@@ -10931,20 +10940,20 @@ async function mkPaint() {
     <section class="mk-sec"><div class="hm-h"><h3>Set values</h3><span>All cards in the set, added up</span></div>
       ${sets.length ? `<div class="hc-acts mk-eras"><button type="button" class="hc-a${!M.era ? ' on' : ''}" onclick="B6.mk.era='';mkPaint()">All</button>${eras.map(e => `<button type="button" class="hc-a${M.era === e ? ' on' : ''}" onclick="B6.mk.era='${esc(e)}';mkPaint()">${esc(e)}</button>`).join('')}</div>
       <div class="pd-list">${showSets.slice(0, M.era ? 200 : 40).map(s => `<button type="button" class="pd-row mk-set" onclick="mkSet(${s.gid})"><span class="pd-t"><b>${esc(s.name)}</b><small>${esc(s.code ? s.code + ' · ' : '')}${esc(String(s.date).slice(0, 7))}</small></span>${b6Spark(s.spark)}
-        <span class="pd-g ${s.pct >= 0 ? 'up' : 'down'}">${fmt(s.now)}<i>${b6Sign(s.pct)}${Math.abs(s.pct).toFixed(1)}% · 30d</i></span></button>`).join('')}</div>` : '<p class="id-lead">Set values appear once the price history is in.</p>'}</section>
+        <span class="pd-g ${s.pct == null ? '' : s.pct >= 0 ? 'up' : 'down'}">${hmMoney(s.now)}<i>${s.pct == null ? 'new' : b6Sign(s.pct) + Math.abs(s.pct).toFixed(1) + '% · 30d'}</i></span></button>`).join('')}</div>` : '<p class="id-lead">Set values appear once the price history is in.</p>'}</section>
     <p class="hm-foot">TCGplayer market prices, updated daily. Indexes add up a fixed basket of cards; set values add up every card in the set.</p>`;
 }
 function mkBrief(I, L, mv, sets) {
   const out = [], fmtPct = v => `<b class="${v >= 0 ? 'up' : 'down'}">${b6Sign(v)}${Math.abs(v).toFixed(1)}%</b>`;
   if (B6.mk.list === 'pokemon' && I && I.idx && I.idx.chase100) {
-    const x = I.idx.chase100, v = x.v.filter(y => y != null), now = v.at(-1), i7 = x.d.findIndex(d => d >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)), was = x.v.slice(Math.max(0, i7)).find(y => y != null);
-    if (now && was) out.push(`The Chase 100 is ${fmtPct(b6Pct(now, was))} this week, at ${fmt(now)}.`);
+    const x = I.idx.chase100, now = b6Now(x.d, x.v), was = b6Was(x.d, x.v, 7);
+    if (now && was) out.push(`The Chase 100 is ${fmtPct(b6Pct(now, was))} this week, at ${hmMoney(now)}.`);
   }
-  if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o > 0)) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
+  if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o >= 10) || e[0] / o > 4) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
     if (best && best.pc > 1) out.push(`Biggest jump since yesterday (cards $20+): <a href="#" onclick="b6Product('${B6.mk.list}','${best.pid}');return false">${esc(best.e[1])}</a> ${fmtPct(best.pc)} to ${fmt(best.e[0])}.`); }
-  const hot = sets.filter(s => s.now >= 200 && !/promo/i.test(s.name)).sort((a, b) => b.pct - a.pct);
+  const hot = sets.filter(s => s.now >= 200 && s.pct != null && !RC_GROUP.test(s.name)).sort((a, b) => b.pct - a.pct);
   if (hot.length) out.push(`Hottest set this month: <a href="#" onclick="mkSet(${hot[0].gid});return false">${esc(hot[0].name)}</a> ${fmtPct(hot[0].pct)}. Coolest: ${esc(hot.at(-1).name)} ${fmtPct(hot.at(-1).pct)}.`);
-  const newest = (L.sets || []).filter(x => x[2] && x[2] <= b6Today() && !/promo|miscellaneous|prize/i.test(x[1])).sort((a, b) => String(b[2]).localeCompare(String(a[2])))[0];
+  const newest = (L.sets || []).filter(x => x[2] && x[2] <= b6Today() && x[4] >= 60 && !RC_GROUP.test(x[1]) && !/kit|promo/i.test(x[1])).sort((a, b) => String(b[2]).localeCompare(String(a[2])))[0];
   if (newest) { const top = Object.entries(L.p).filter(([, e]) => e[3] === newest[0] && e[0]).sort((a, b) => b[1][0] - a[1][0])[0];
     if (top) out.push(`Newest set: ${esc(newest[1])} (${esc(b6Date(newest[2], true))}). Its top card is <a href="#" onclick="b6Product('${B6.mk.list}','${top[0]}');return false">${esc(top[1][1])}</a> at ${fmt(top[1][0])}.`); }
   return out;
@@ -10980,12 +10989,13 @@ async function packEV(gid) {
   const by = {}; cards.forEach(([pid, e]) => { (by[e[4]] = by[e[4]] || []).push({ pid, e }); });
   if (!by['Double Rare'] && !by['Illustration Rare']) return null;
   const avg = a => a && a.length ? a.reduce((s, x) => s + x.e[0], 0) / a.length : 0;
+  const med = a => { const v = (a || []).filter(x => !/ball pattern|master ball|poke ball|energy symbol/i.test(x.e[1])).map(x => x.e[0]).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : 0; };
   const lines = []; let ev = 0, hitP = 0;
   EV_ODDS.forEach(([r, p]) => { if (!by[r]) return; const a = avg(by[r]); ev += a * p; lines.push([r, p, a, by[r].length]); if (!/ACE|Illustration/.test(r)) hitP += p; });
-  const rare = avg(by.Rare); ev += rare * Math.max(0, 1 - hitP); lines.push(['Rare (when no hit)', Math.max(0, 1 - hitP), rare, (by.Rare || []).length]);
-  const com = avg(by.Common), unc = avg(by.Uncommon); ev += com * 4 + unc * 3; lines.push(['Commons ×4 + uncommons ×3', 1, com * 4 + unc * 3, 0]);
+  const rare = med(by.Rare); ev += rare * Math.max(0, 1 - hitP); lines.push(['Rare (when no hit, typical)', Math.max(0, 1 - hitP), rare, (by.Rare || []).length]);
+  const com = med(by.Common), unc = med(by.Uncommon); ev += com * 4 + unc * 3; lines.push(['Commons ×4 + uncommons ×3', 1, com * 4 + unc * 3, 0]);
   const rev = [...(by.Common || []), ...(by.Uncommon || []), ...(by.Rare || [])].map(x => V && V.p[x.pid] && V.p[x.pid].R).filter(v => v != null);
-  const ra = rev.length ? rev.reduce((a, b) => a + b, 0) / rev.length : 0; ev += ra * 1.5; lines.push(['Reverse holos (about 1.5)', 1, ra * 1.5, 0]);
+  rev.sort((a, b) => a - b); const ra = rev.length ? rev[Math.floor(rev.length / 2)] : 0; ev += ra * 1.5; lines.push(['Reverse holos (about 1.5)', 1, ra * 1.5, 0]);
   const pack = SL ? Object.values(SL.p).filter(s => String(s[2]) === String(gid) && s[3] === 'Booster Pack' && s[0] && !/sleeved|art bundle|blister|bundle/i.test(s[1])).sort((a, b) => a[0] - b[0])[0] : null;
   return { ev, lines, pack, gid };
 }
@@ -11043,7 +11053,7 @@ function lotPaint() {
   const tot = LOT.cards.reduce((a, c) => a + c.price, 0), offer = tot * LOT.pct / 100;
   box.innerHTML = `<section class="lot"><div class="hm-h"><h3>🧮 Lot · ${n} card${n === 1 ? '' : 's'}</h3><button type="button" class="hm-link" id="lot-clr">Clear</button></div>
     <div class="pd-sum"><span><small>Market total</small><b>${fmt(tot)}</b></span><span class="up"><small>Offer at ${LOT.pct}%</small><b>${fmt(offer)}</b></span></div>
-    <label class="se-pct">Offer <b id="lot-pv">${LOT.pct}%</b> of market<input type="range" min="30" max="100" step="5" value="${LOT.pct}" id="lot-pct"></label>
+    <label class="se-pct"><span>Offer <b id="lot-pv">${LOT.pct}%</b> of market</span><input type="range" min="30" max="100" step="5" value="${LOT.pct}" id="lot-pct"></label>
     <div class="pd-list">${LOT.cards.map((c, i) => `<div class="pd-row"><img src="${esc(c.img)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(c.name)}</b><small>${esc(shortSet(c.set))}${c.number ? ' · ' + esc(c.number) : ''}</small></span><span class="pd-g">${fmt(c.price)}</span><button type="button" class="lot-x" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>
     <div class="lb-row"><button type="button" class="lb-btn" id="lot-copy">📋 Copy the lot</button></div></section>`;
   $('lot-pct').oninput = e => { LOT.pct = +e.target.value; lotSave(); clearTimeout(LOT.t); LOT.t = setTimeout(lotPaint, 120); $('lot-pv').textContent = LOT.pct + '%'; };
@@ -11068,7 +11078,7 @@ function ebayCSV() {
   const all = []; getPagesArray().forEach((pg, p) => (pg.cards || []).forEach((c, s) => { if (c && SE.pick.has(p + ':' + s)) all.push(c); }));
   if (!all.length) return toast('Tick the cards to list first', 'error');
   const game = c => (c.game || S.game) === 'onepiece' ? 'One Piece Card Game' : 'Pokémon TCG';
-  const title = c => `${game(c) === 'Pokémon TCG' ? 'Pokemon' : 'One Piece'} ${c.name} ${c.number && c.number !== '—' ? c.number : ''} ${shortSet(c.set)} ${c.rarity && !/^(common|uncommon)$/i.test(c.rarity) ? c.rarity : ''}${c.lang === 'ja' ? ' Japanese' : ''}`.replace(/\s+/g, ' ').trim().slice(0, 80);
+  const title = c => `${game(c) === 'Pokémon TCG' ? 'Pokemon' : 'One Piece'} ${c.name} ${c.number && c.number !== '—' ? c.number : ''} ${shortSet(c.set)} ${c.rarity && !/^(common|uncommon|—|-|unknown)$/i.test(c.rarity) ? c.rarity : ''}${c.lang === 'ja' ? ' Japanese' : ''}`.replace(/\s+/g, ' ').trim().slice(0, 80);
   const head = ['Action(SiteID=US|Country=US|Currency=USD|Version=1193|CC=UTF-8)', 'Custom label (SKU)', 'Category ID', 'Title', 'UPC', 'Price', 'Quantity', 'Item photo URL', 'Condition ID', 'Description', 'Format'];
   const rows = all.map(c => ['Draft', `${String(hmPid(c) || '')}-${(c.number || '').replace(/\W+/g, '')}`.slice(0, 50), '183454', title(c), '', seAsk(c.price).toFixed(2), '1', /^https:/.test(c.image || '') ? c.image : '', 'Ungraded',
     `${c.name}${c.number && c.number !== '—' ? ' ' + c.number : ''} from ${c.set}${c.rarity ? ' (' + c.rarity + ')' : ''}. ${game(c)}${c.lang === 'ja' ? ', Japanese' : ''}. Ungraded, from a collection kept in sleeves.`, 'FixedPrice']);
@@ -11137,9 +11147,10 @@ async function hmValueChart(owned) {
   const got = {}; await Promise.all([...lists].map(async l => { got[l] = await loadTcgList(l).catch(() => null); }));
   const sets = new Set(); by.forEach((n, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (e) sets.add(l + '|' + e[3]); });
   const H = {}; await pool([...sets], 6, async k => { const [l, gid] = k.split('|'); H[k] = await histSet(l, gid).catch(() => null); });
-  const tot = {}; let n = 0;
-  by.forEach((q, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (!e) return; const h = H[l + '|' + e[3]], v = h && h.p[pid]; if (!v) return; n += q;
+  const tot = {}; let n = 0, nowTot = 0;
+  by.forEach((q, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (!e) return; const h = H[l + '|' + e[3]], v = h && h.p[pid]; if (!v) return; n += q; nowTot += (+e[0] || 0) * q;
     let last = null; h.dates.forEach((d, i) => { const x = (i < v[0].length ? v[0][i] : v[1][i - v[0].length]); if (x != null) last = x; if (last != null) tot[d] = (tot[d] || 0) + last * q; }); });
+  if (Object.keys(tot).length && !tot[b6Today()]) tot[b6Today()] = nowTot;
   const d = Object.keys(tot).sort(); if (d.length < 2) { sec.hidden = true; return; }
   const out = { day: b6Today(), sig, d, v: d.map(k => Math.round(tot[k] * 100) / 100), n };
   try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
