@@ -10911,10 +10911,11 @@ async function mkPaint() {
   for (const pid in (mv && mv.p) || {}) { const e = L.p[pid]; if (!e || !(e[0] >= M.min)) continue; const old = mv.p[pid][w]; if (!(old >= Math.max(1, M.min * 0.4)) || e[0] / old > 8 || old / e[0] > 8) continue; movers.push({ pid, e, old, d: e[0] - old, pct: (e[0] - old) / old * 100 }); }
   const up = movers.filter(m => m.d > 0).sort((a, b) => b.pct - a.pct).slice(0, 12), down = movers.filter(m => m.d < 0).sort((a, b) => a.pct - b.pct).slice(0, 12);
   // sets: value now, and its change over 30 days, from the index file
-  const SI = I && I.sets && I.sets[M.list], sets = [];
+  const SI = I && I.sets && I.sets[M.list], sets = [], live = {};
+  for (const pid in L.p) { const e = L.p[pid]; if (e[0]) live[e[3]] = (live[e[3]] || 0) + e[0]; }
   (L.sets || []).forEach(x => {
     const ser = SI && SI.s[String(x[0])]; if (!ser) return; const ds = SI.d, v = ser;
-    const now = b6Now(ds, v), was = b6Was(ds, v, 30); if (!(now > 0)) return;
+    const now = b6Now(ds, v) ?? Math.round(live[x[0]] || 0), was = b6Was(ds, v, 30); if (!(now > 0)) return;
     sets.push({ gid: x[0], name: x[1], date: x[2], code: x[3], now, was, pct: was ? b6Pct(now, was) : null, era: b6Era(M.list, x[2]), spark: v.slice(Math.max(0, v.length - 40)) });
   });
   const eras = [...new Set(sets.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => s.era))];
@@ -10922,10 +10923,12 @@ async function mkPaint() {
   const showSets = sets.filter(s => M.era ? s.era === M.era : !/promo|miscellaneous|prize pack|mcdonald|trick or trade|championship|league/i.test(s.name));
   // indexes (English Pokémon only)
   const idx = M.list === 'pokemon' && I && I.idx ? Object.entries(I.idx) : [];
-  const idxTile = ([k, x]) => { const v = x.v, now = v.filter(y => y != null).at(-1), was = b6Was(x.d, v, 30), pc = was ? b6Pct(now, was) : null;
+  const ent = pid => L.p[pid] || (SL && SL.p[pid]);
+  const idxNow = x => b6Now(x.d, x.v) ?? Math.round(x.pids.reduce((a, pid) => a + ((ent(pid) || [])[0] || 0), 0));
+  const idxTile = ([k, x]) => { const v = x.v, now = idxNow(x), was = b6Was(x.d, v, 30), pc = was ? b6Pct(now, was) : null;
     return `<button type="button" class="mk-tile" onclick="mkIndex('${k}')"><small>${esc(x.name)}</small><b>${hmMoney(now)}</b>${pc == null ? '<em><i>30-day change soon</i></em>' : `<em class="${pc >= 0 ? 'up' : 'down'}">${b6Sign(pc)}${Math.abs(pc).toFixed(1)}% <i>30d</i></em>`}${b6Spark(v.slice(-40), 140, 34)}</button>`; };
   // daily brief
-  const brief = mkBrief(I, L, mv, sets);
+  const brief = mkBrief(I, L, mv, sets, idx.length ? idxNow(I.idx.chase100) : null);
   const row = m => `<button type="button" class="pd-row mk-row" onclick="b6Product('${M.list}','${m.pid}')"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(m.e[1])}</b><small>${esc(shortSet((L.groups && L.groups[m.e[3]]) || ''))}${m.e[2] ? ' · ' + esc(m.e[2]) : ''}</small></span>
     <span class="pd-g ${m.d >= 0 ? 'up' : 'down'}">${fmt(m.e[0])}<i>${m.d >= 0 ? '▲' : '▼'} ${Math.abs(m.pct).toFixed(0)}% · was ${fmt(m.old)}</i></span></button>`;
   const lists = [['pokemon', 'Pokémon'], ['pokemon-jp', 'Japanese'], ['onepiece', 'One Piece']];
@@ -10943,10 +10946,10 @@ async function mkPaint() {
         <span class="pd-g ${s.pct == null ? '' : s.pct >= 0 ? 'up' : 'down'}">${hmMoney(s.now)}<i>${s.pct == null ? 'new' : b6Sign(s.pct) + Math.abs(s.pct).toFixed(1) + '% · 30d'}</i></span></button>`).join('')}</div>` : '<p class="id-lead">Set values appear once the price history is in.</p>'}</section>
     <p class="hm-foot">TCGplayer market prices, updated daily. Indexes add up a fixed basket of cards; set values add up every card in the set.</p>`;
 }
-function mkBrief(I, L, mv, sets) {
+function mkBrief(I, L, mv, sets, chaseNow) {
   const out = [], fmtPct = v => `<b class="${v >= 0 ? 'up' : 'down'}">${b6Sign(v)}${Math.abs(v).toFixed(1)}%</b>`;
   if (B6.mk.list === 'pokemon' && I && I.idx && I.idx.chase100) {
-    const x = I.idx.chase100, now = b6Now(x.d, x.v), was = b6Was(x.d, x.v, 7);
+    const x = I.idx.chase100, now = chaseNow, was = b6Was(x.d, x.v, 7);
     if (now && was) out.push(`The Chase 100 is ${fmtPct(b6Pct(now, was))} this week, at ${hmMoney(now)}.`);
   }
   if (mv && mv.p) { let best = null; for (const pid in mv.p) { const e = L.p[pid], o = mv.p[pid][0]; if (!e || !(e[0] >= 20) || !(o >= 10) || e[0] / o > 4) continue; const pc = b6Pct(e[0], o); if (!best || pc > best.pc) best = { pid, e, pc }; }
@@ -10965,7 +10968,8 @@ function mkIndex(k) {
   sheet(`<h2 id="lb-sheet-title">${esc(x.name)}</h2><p class="sub">${esc(x.about)}. The index is their prices added up.</p><div id="mki-ch" class="b6-chbox"></div>
     <h3 class="hc-h" style="margin-top:1rem">Biggest in the basket</h3><div class="pd-list">${mem.map(m => `<button type="button" class="pd-row" onclick="b6Product('pokemon','${m.pid}')"><img src="${tcgImg(m.pid, true)}" alt="" loading="lazy"><span class="pd-t"><b>${esc(m.e[1])}</b></span><span class="pd-g">${fmt(m.e[0])}</span></button>`).join('')}</div>
     <div class="lb-row"><button type="button" class="lb-btn primary" onclick="closeSheet()">Done</button></div>`);
-  b6RangeBox($('mki-ch'), x.d, x.v, { range: '1Y', note: false });
+  const now = Math.round(x.pids.reduce((a, pid) => a + ((ent(pid) || [])[0] || 0), 0)), d = x.d.slice(), v = x.v.slice(); if (d.at(-1) < b6Today()) { d.push(b6Today()); v.push(now); }
+  b6RangeBox($('mki-ch'), d, v, { range: '1Y', note: false, fmt: y => hmMoney(y) });
 }
 async function mkSet(gid) {
   const list = B6.mk.list, L = await loadTcgList(list), I = await histIndex(), info = (L.sets || []).find(x => String(x[0]) === String(gid)) || [];
@@ -11139,7 +11143,7 @@ async function hmValueChart(owned) {
   const sec = $('hm-chart'); if (!sec) return;
   const key = 'cardBinder.valHist.' + currentUser, sig = owned.map(x => hmPid(x.c) + (x.c.printing || '')).sort().join(',').length + ':' + owned.length;
   let cached = null; try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
-  const draw = d => { if ($('home-page').hidden) return; sec.hidden = false; sec.innerHTML = `<div class="hm-h"><h3>📈 Value over time</h3><span>${d.n} of ${owned.length} cards have history</span></div><div id="hm-chbox" class="b6-chbox"></div>`; b6RangeBox($('hm-chbox'), d.d, d.v, { range: '6M', fmt: v => hmMoney(v), note: false }); };
+  const draw = d => { const el = $('hm-chart'); if (!el || $('home-page').hidden) return; el.hidden = false; el.innerHTML = `<div class="hm-h"><h3>📈 Value over time</h3><span>${d.n} of ${owned.length} cards have history</span></div><div class="b6-chbox"></div>`; b6RangeBox(el.querySelector('.b6-chbox'), d.d, d.v, { range: '6M', fmt: v => hmMoney(v), note: false }); };
   if (cached && cached.day === b6Today() && cached.sig === sig) return draw(cached);
   sec.hidden = false; sec.innerHTML = '<div class="hm-h"><h3>📈 Value over time</h3></div><div class="sk sk-ch"></div>';
   const by = new Map(), lists = new Set();
@@ -11151,7 +11155,7 @@ async function hmValueChart(owned) {
   by.forEach((q, k) => { const [l, pid] = k.split('|'), e = got[l] && got[l].p[pid]; if (!e) return; const h = H[l + '|' + e[3]], v = h && h.p[pid]; if (!v) return; n += q; nowTot += (+e[0] || 0) * q;
     let last = null; h.dates.forEach((d, i) => { const x = (i < v[0].length ? v[0][i] : v[1][i - v[0].length]); if (x != null) last = x; if (last != null) tot[d] = (tot[d] || 0) + last * q; }); });
   if (Object.keys(tot).length && !tot[b6Today()]) tot[b6Today()] = nowTot;
-  const d = Object.keys(tot).sort(); if (d.length < 2) { sec.hidden = true; return; }
+  const d = Object.keys(tot).sort(); if (d.length < 2) { const el = $('hm-chart'); if (el) el.hidden = true; return; }
   const out = { day: b6Today(), sig, d, v: d.map(k => Math.round(tot[k] * 100) / 100), n };
   try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
   draw(out);
