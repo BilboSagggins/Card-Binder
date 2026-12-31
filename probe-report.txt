@@ -1,10 +1,48 @@
 /usr/bin/7z
 /usr/bin/7z
 
-fatal: path 'scripts/build-history.py' exists on disk, but not in 'FETCH_HEAD'
-du: cannot access 'hist': No such file or directory
-ls: cannot access 'hist/*/': No such file or directory
-0
+  2026-11-19: download failed (curl: (22) The requested URL returned error: 429)
+  2026-11-26: download failed (curl: (22) The requested URL returned error: 429)
+  2026-11-27: download failed (curl: (22) The requested URL returned error: 429)
+  2026-11-28: download failed (curl: (22) The requested URL returned error: 429)
+  2026-11-29: download failed (curl: (22) The requested URL returned error: 429)
+  2026-11-30: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-01: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-02: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-03: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-04: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-05: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-06: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-07: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-08: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-09: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-10: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-11: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-12: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-13: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-14: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-15: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-16: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-17: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-18: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-19: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-20: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-21: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-22: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-23: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-24: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-25: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-26: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-27: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-28: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-29: download failed (curl: (22) The requested URL returned error: 429)
+  2026-12-30: download failed (curl: (22) The requested URL returned error: 429)
+backfill: 405 set files
+index.json written
+61.18user 8.90system 1:12.75elapsed 96%CPU (0avgtext+0avgdata 678092maxresident)k
+5784inputs+857280outputs (31major+2488219minor)pagefaults 0swaps
+5.9M	hist
+406
 
-cp: cannot stat 'site/hist': No such file or directory
+5.9M	hist
 
