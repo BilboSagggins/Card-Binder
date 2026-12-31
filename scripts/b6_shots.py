@@ -47,6 +47,7 @@ async def main():
         await pg.evaluate("tabGo('home')"); await pg.wait_for_timeout(250); await pg.screenshot(path='ui/11-home-loading.png')
         await pg.wait_for_timeout(12000); await pg.screenshot(path='ui/12-home.png')
         await say('home chart:', "(document.getElementById('hm-chart')||{}).innerText")
+        await say('home blocks:', "[...document.querySelectorAll('#hm-body .hm-blk')].map(b => b.dataset.hm + (b.hidden ? '(hidden)' : '') + (b.firstElementChild && b.firstElementChild.hidden ? '(sec hidden)' : '')).join(' ') + ' | prefs ' + JSON.stringify(hmPrefs())")
         await pg.evaluate("document.getElementById('hm-chart') && document.getElementById('hm-chart').scrollIntoView()"); await pg.wait_for_timeout(500); await pg.screenshot(path='ui/13-home-chart.png')
         # market
         await shot('14-market', "openMarket()", 9000)
@@ -69,7 +70,8 @@ async def main():
         await shot('23-master', "scOpen(0); setTimeout(() => b6Master(0), 600)", 6000)
         await say('master:', "(document.querySelector('#lb-sheet .sub')||{}).innerText")
         # sell + sold history
-        await pg.evaluate("""(() => { closeSheet(); closeSetsPage(); soldWatch(); SOLD.list = { a: { name: 'Pikachu ex', set: 'Surging Sparks', num: '238/191', sold: 310, market: 295, paid: 180, date: '2026-12-20', where: 'eBay', at: 1 }, b: { name: 'Mew ex', set: '151', num: '205/165', sold: 42, market: 45, paid: null, date: '2026-12-02', where: 'show', at: 2 } }; })()""")
+        await pg.evaluate("closeSheet(); closeSetsPage(); soldWatch()"); await pg.wait_for_timeout(2500)
+        await pg.evaluate("""(() => { SOLD.list = { a: { name: 'Pikachu ex', set: 'Surging Sparks', num: '238/191', sold: 310, market: 295, paid: 180, date: '2026-12-20', where: 'eBay', at: 1 }, b: { name: 'Mew ex', set: '151', num: '205/165', sold: 42, market: 45, paid: null, date: '2026-12-02', where: 'show', at: 2 } }; })()""")
         await shot('24-sell', "openSellPage(); (() => { const ps = getPagesArray(); let k = 0; ps.forEach((pg, p) => pg.cards.forEach((c, s) => { if (c && c.status !== 'needed' && k < 3) { SE.pick.add(p + ':' + s); k++; } })); sePaint(); })()", 2500)
         await pg.evaluate("document.getElementById('se-sold').scrollIntoView()"); await pg.wait_for_timeout(500); await pg.screenshot(path='ui/25-sold-history.png')
         await shot('26-mark-sold', "b6MarkSold()", 1200)
