@@ -1,62 +1,11 @@
 ok
 
-APP_VERSION = '2026-12-31.120
+APP_VERSION = '2027-01-02.122
 
-lazy loaded before use: True
-detail chart: ▲ $140.02 +127.3% since Feb 24 1M 3M 6M 1Y All $250.02 Dec 31, 2026 Feb 24 High $250.02 · Low $79.93 Dec 26 Daily for the last 5 weeks, weekly before that · TCGplayer market price
-printing: hidden
-home chart: 📈 Value over time
-31 of 53 cards have history
-▲ $3,323 +262.0%
-since Feb 24
-1M
-3M
-6M
-1Y
-All
-$4,591
-Dec 31, 2026
-Feb 24
-High $4,591 · Low $1,185
-Dec 26
-home blocks: hero chart acts watch(sec hidden) story(hidden) news sets(hidden)(sec hidden) rec ideas movers top need pages | prefs {"order":["hero","chart","acts","watch","story","news","sets","rec","ideas","movers","top","need","pages"],"hide":["story","sets"],"acts":["add","coll","photo","prices","trade","share","sets","match","grade"]}
-brief: ☀️ Market brief
-Thursday, Dec 31
-Biggest jump since yesterday (cards $20+): Combusken - 13/111 (Arena Cup Championships) +61.1% to $56.87.
-Newest set: ME06: Delta Reign (Nov 6, 2026). Its top card is Mega Rayquaza ex at $245.29.
-tiles: CHASE 100 $225,392 30-day change soon | MODERN SEALED 100 $92,379 30-day change soon
-set rows: 40
-ev: PACK EV
-$3.54
-PACK PRICE
-$13.86
-WORTH MORE SEALED
-−$10.32
-How it's worked out
-Special Illustration Rare (32 cards, avg $103.16)	1 in 60	$1.72
-Hyper Rare (5 cards, avg $13.54)	1 in 110	$0.12
-Ultra Rare (12 cards, avg $0.61)	1 in 15	$0.04
-Double Rare (25 cards, avg $1.91)	1 in 6	$0.32
-ACE SPEC Rare (6 cards, avg $0.39)	1 in 20	$0.02
-Rare (when no hit, typical) (63 cards, avg $0.20)	1 in 1	$0.15
-Commons ×4 + uncommons ×3		$0.87
-Reverse holos (about 1.5)		$0.30
-
-A rough guide: typical odds for modern English packs, valued at today's market prices. Real pull rates differ from set to set, and selling cards costs fees.
-master: 21 of 272 printings · $182.26 to finish every printing
-rates: Your pull rates
-36 English packs logged
-RARITY	PULLED	YOU	TYPICAL
-Special Illustration Rare	1	1 in 36	1 in 60
-Illustration Rare	3	1 in 12	1 in 12
-Ultra Rare	1	1 in 36	1 in 15
-Double Rare	5	1 in 7.2	1 in 6
-
-Green means you're pulling it more often than usual.
-csv rows: 86 | Page,Pocket,Page name,Status,Name,Set,Number,Rarity,Language,Printing,Market price,Paid,Graded,Graded value,Note,TCGplay | 1,1,Page 1,Owned,Charizard (Celebrations Metal Card),Collection,—,—,en,,250.02,,,,,https://www.tcgplayer.com/product/252517
-ebay: Action(SiteID=US|Country=US|Currency=USD|Version=1193|CC=UTF-8),Custom label (SKU),Category ID,Title,UPC,Price,Quantity,Item photo URL,Condition ID,Description,Format
-Draft,252517-,183454,Pokemon Charizard (Celebrations Metal Card) Collection,,225.00,1,https://public.getcollectr.com/public-assets/products/product_252517.jpg?optimizer=image&format=webp&width=400&qua
-Draft,285378-,183454,Pokemon Charizard VMAX Collection,,32.00,1,https://public.getcollectr.com/public-assets/products/product_285378.jpg?optimizer=image&format=webp&width=400&quality=80&strip=metadata
-errors: ['CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()', 'CONSOLE Failed to load resource: the server responded with a status of 404 ()']
+card after pulled: {"paid":0,"pulled":1} | 💵 You paid $ $0 🎴 Pulled +$247.66 all profit
+card after $0: {"paid":0}
+typed 0: 0
+paid page: YOU PAID $269.00 WORTH NOW $2121.20 UP +$1852.20 688.6% Counts the 6 of your 54 cards in this binder that have a paid price. Sort Biggest gain Biggest loss % gain Value Pikachu EX Paid $90.00 · now $639.59 +$549.59 ▲ 611% Mega Charizard X ex Pulled · now $510.44 +$510.44 all profit Charizard EX Paid $60.00 · now $328.80 +$268.80 ▲ 448% Mew EX (Full Art) Paid $87.00 · now $342.61 +$255.61 ▲ 294% 
+errors: []
 
 
